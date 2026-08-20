@@ -44,7 +44,69 @@
 
     const navEl = document.querySelector('nav');
 
+
+    /* 
+      -- TEMPORARILY DISABLED (Replaced by Batching System in nav.js) --
+    */
+    window.ScrollReads = window.ScrollReads || [];
+    window.ScrollWrites = window.ScrollWrites || [];
+
+    window.ScrollReads.push(() => {
+      const scrollY = window.scrollY;
+      let navScrolled = false;
+      let navFloating = false;
+      if (navEl) {
+        if (scrollY > window.innerHeight * 0.75) {
+          navFloating = true;
+          navScrolled = true;
+        } else if (scrollY > 20) {
+          navScrolled = true;
+        }
+      }
+
+      const sectionsData = sectionsToScale.map(sec => {
+        const top = sec.offsetTop;
+        const height = sec.offsetHeight || window.innerHeight;
+        return { sec, top, height, scrollY };
+      });
+
+      return { navScrolled, navFloating, sectionsData };
+    });
+
+    window.ScrollWrites.push((state) => {
+      if (navEl) {
+        if (state.navFloating) navEl.classList.add('floating');
+        else navEl.classList.remove('floating');
+        
+        if (state.navScrolled) navEl.classList.add('scrolled');
+        else navEl.classList.remove('scrolled');
+      }
+
+      state.sectionsData.forEach(data => {
+        if (data.scrollY > data.top) {
+          const progress = Math.min((data.scrollY - data.top) / data.height, 1);
+          const scale = 1 - (progress * 0.06);
+          const borderRadius = progress * 40;
+
+          data.sec.style.transform = "scale(" + scale + ")";
+          data.sec.style.borderRadius = "0 0 " + borderRadius + "px " + borderRadius + "px";
+
+          if (progress > 0.01) {
+            data.sec.style.boxShadow = "0 20px 80px rgba(0, 0, 0, " + (progress * 0.65) + ")";
+          } else {
+            data.sec.style.boxShadow = 'none';
+          }
+        } else {
+          data.sec.style.transform = 'scale(1)';
+          data.sec.style.borderRadius = '0px';
+          data.sec.style.boxShadow = 'none';
+        }
+      });
+    });
+
+    /* -- COMMENTING OUT OLD LISTENER
     window.addEventListener('scroll', () => {
+
       const scrollY = window.scrollY;
 
       // Navbar Scrolled Glassmorphism State
@@ -90,9 +152,12 @@
           sec.style.boxShadow = 'none';
         }
       });
-    }, { passive: true });
+  
+  }, { passive: true });
+    -- END COMMENTED OUT OLD LISTENER */
 
     // 3. Name Reveal Animation
+
     function animateName() {
       const hname = document.querySelector('.hname');
       if (!hname) return;

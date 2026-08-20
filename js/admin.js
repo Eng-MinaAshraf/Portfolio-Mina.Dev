@@ -4,6 +4,8 @@ const APASS = '1392005';
 let adminOpen = false;
 let editingId = null;
 
+/* 
+  -- TEMPORARILY DISABLED (Moved to index.html loader) --
 // Open via hash #admin OR Ctrl+Shift+A
 function checkAdminHash() {
   if (location.hash === '#admin') openAdmin();
@@ -27,6 +29,7 @@ window.handleLogoClick = function () {
     logoClickTimeout = setTimeout(() => { logoClickCount = 0; }, 1500);
   }
 };
+*/
 
 window.openAdmin = function () {
   if (sessionStorage.getItem('admin_ok')) {
@@ -1014,3 +1017,4 @@ async function renderExtraCertificates() {
 document.addEventListener('DOMContentLoaded', () => {
   if (typeof renderExtraCertificates === 'function') renderExtraCertificates();
 });
+

@@ -136,8 +136,85 @@
       }
     }
 
-    window.addEventListener('scroll', updateScrollBtnState, { passive: true });
-    updateScrollBtnState();
+
+    /* 
+      -- TEMPORARILY DISABLED (Replaced by Batching System) --
+      window.addEventListener('scroll', updateScrollBtnState, { passive: true });
+    */
+    window.ScrollReads = window.ScrollReads || [];
+    window.ScrollWrites = window.ScrollWrites || [];
+    let isGlobalScrollTicking = false;
+
+    /*
+      IMPORTANT NOTE FOR FUTURE DEVS: 
+      This batching system matches Reads and Writes purely by index. 
+      Every push to window.ScrollReads MUST have a corresponding push to window.ScrollWrites in the exact same order.
+      Do not push a Read without a matching Write or vice versa.
+    */
+    window.addEventListener('scroll', () => {
+      if (!isGlobalScrollTicking) {
+        window.requestAnimationFrame(() => {
+          const results = window.ScrollReads.map(fn => fn());
+          window.ScrollWrites.forEach((fn, idx) => fn(results[idx]));
+          isGlobalScrollTicking = false;
+        });
+        isGlobalScrollTicking = true;
+      }
+    }, { passive: true });
+
+    window.runGlobalScroll = () => {
+      const results = window.ScrollReads.map(fn => fn());
+      window.ScrollWrites.forEach((fn, idx) => fn(results[idx]));
+    };
+
+    window.ScrollReads.push(() => {
+      const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      const winHeight = window.innerHeight;
+      const isNearBottom = (scrollY + winHeight) >= (docHeight - 200);
+      const ctaRect = ctaSection ? ctaSection.getBoundingClientRect() : null;
+      const ctaVisible = ctaRect && ctaRect.top < winHeight * 0.5;
+      let overlap = 0;
+      let hasFooterOverlap = false;
+
+      if (footerEl && scrollTopBtn) {
+        const footerRect = footerEl.getBoundingClientRect();
+        if (footerRect.top < winHeight) {
+          overlap = winHeight - footerRect.top;
+          hasFooterOverlap = true;
+        }
+      }
+      return { scrollY, isNearBottom, ctaVisible, hasFooterOverlap, overlap };
+    });
+
+    window.ScrollWrites.push((state) => {
+      if (!state) return;
+      if (state.scrollY > 300) scrollTopBtn.classList.add('visible');
+      else scrollTopBtn.classList.remove('visible');
+
+      if (state.isNearBottom || state.ctaVisible) {
+        if (scrollBtnMode !== 'up') {
+          scrollBtnMode = 'up';
+          scrollTopBtn.classList.remove('scroll-down');
+          scrollTopBtn.setAttribute('aria-label', 'Scroll to top');
+          scrollTopBtn.setAttribute('title', 'Go to Top');
+        }
+      } else {
+        if (scrollBtnMode !== 'down') {
+          scrollBtnMode = 'down';
+          scrollTopBtn.classList.add('scroll-down');
+          scrollTopBtn.setAttribute('aria-label', 'Scroll to bottom');
+          scrollTopBtn.setAttribute('title', 'Go to Bottom');
+        }
+      }
+
+      if (state.hasFooterOverlap) {
+        scrollTopBtn.style.bottom = (24 + state.overlap) + 'px';
+      } else {
+        scrollTopBtn.style.bottom = '24px';
+      }
+    });
+
 
     // Click handler — smart direction
     scrollTopBtn.addEventListener('click', function () {
@@ -178,9 +255,35 @@
       }
     };
 
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
-    window.addEventListener('resize', updateScrollProgress, { passive: true });
-    updateScrollProgress(); // Initial run
+
+    /* 
+      -- TEMPORARILY DISABLED (Replaced by Batching System) --
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    */
+    window.ScrollReads.push(() => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      let scrollPercent = 0;
+      if (docHeight > 0) {
+        scrollPercent = Math.round((scrollTop / docHeight) * 100);
+      }
+      return scrollPercent;
+    });
+
+    window.ScrollWrites.push((percent) => {
+      const bar = document.getElementById('scrollProgressBar');
+      if (bar) {
+        bar.style.width = percent + '%';
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if(window.runGlobalScroll) window.requestAnimationFrame(window.runGlobalScroll);
+    }, { passive: true });
+    
+    // Initial run
+    if(window.runGlobalScroll) window.runGlobalScroll();
+
 
     // 1.1 Active Navigation Link Indicator (Intersection Observer)
     const activeSections = document.querySelectorAll('section[id]');

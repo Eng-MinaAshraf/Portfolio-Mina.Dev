@@ -94,9 +94,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&amp;family=Barlow+Condensed:ital,wght@0,300;0,400;0,700;0,800;0,900;1,700&amp;family=DM+Mono:wght@300;400;500&amp;family=Sora:wght@300;400;500;600;700&amp;family=Cairo:wght@400;500;600;700;800;900&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&amp;family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&amp;family=DM+Mono:wght@400;500&amp;family=Sora:wght@300;400;500;600;700&amp;family=Cairo:wght@400;500;600;700;800;900&amp;display=swap"
     rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.447.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.447.0/dist/umd/lucide.min.js" defer></script>
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/main.css">
@@ -2630,11 +2630,63 @@
   <script src="js/certificates.js" defer></script>
   <script src="js/freelance.js" defer></script>
   <script src="js/contact-form.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js" defer></script>
-  <script src="https://widget.cloudinary.com/v2.0/global/all.js" type="text/javascript"></script>
-  <script src="js/admin.js" defer></script>
+  <script>
+    (function initAdminLoader() {
+      let adminLoaded = false;
+      function loadAdminPanel() {
+        if (adminLoaded) {
+          if (window.openAdmin) window.openAdmin();
+          return;
+        }
+        adminLoaded = true;
+        const scripts = [
+          "https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js",
+          "https://cdn.jsdelivr.net/npm/marked/marked.min.js",
+          "https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js",
+          "https://widget.cloudinary.com/v2.0/global/all.js",
+          "js/admin.js"
+        ];
+        let loaded = 0;
+        scripts.forEach(src => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.onload = () => {
+            loaded++;
+            if (loaded === scripts.length && window.openAdmin) {
+              window.openAdmin();
+            }
+          };
+          document.body.appendChild(s);
+        });
+      }
+
+      function checkHash() {
+        if (location.hash === '#admin') loadAdminPanel();
+      }
+      window.addEventListener('hashchange', checkHash);
+      if (location.hash === '#admin') checkHash();
+
+      document.addEventListener('keydown', e => {
+        if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+          e.preventDefault();
+          loadAdminPanel();
+        }
+      });
+
+      let logoClickCount = 0;
+      let logoClickTimeout;
+      window.handleLogoClick = function () {
+        logoClickCount++;
+        clearTimeout(logoClickTimeout);
+        if (logoClickCount >= 5) {
+          logoClickCount = 0;
+          loadAdminPanel();
+        } else {
+          logoClickTimeout = setTimeout(() => { logoClickCount = 0; }, 1500);
+        }
+      };
+    })();
+  </script>
   <script src="js/splash.js" defer></script>
 
   <template id="admin-list-item-template">
@@ -2714,3 +2766,6 @@
 </body>
 
 </html>
+
+
+

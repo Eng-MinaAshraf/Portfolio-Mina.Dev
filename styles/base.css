@@ -1,0 +1,39 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0
+}
+
+html,
+body {
+  font-family: "Sora", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  scroll-behavior: smooth
+}
+
+html[lang="ar"],
+html[lang="ar"] body {
+  font-family: var(--font-arabic-marketing)
+}
+
+::selection {
+  background: var(--accent);
+  color: #000
+}
+
+::-webkit-scrollbar {
+  width: 4px
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent2);
+  border-radius: 2px
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none
+  }
+}

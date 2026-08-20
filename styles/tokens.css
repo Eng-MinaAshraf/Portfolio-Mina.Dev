@@ -1,0 +1,139 @@
+/* ═══ DESIGN SYSTEM TOKENS ═══ */
+
+:root {
+  /* ═══ PHASE 3: COLOR TOKENS ═══ */
+  --color-primary: #00ff87;
+  --color-primary-dark: #00c96a;
+--color-danger: #ff4d6a;
+  --color-warning: #e9a84c;
+  --color-info: #00d4ff;
+  
+  --glow-blue: 0, 153, 255;
+  --glow-cyan: 0, 255, 255;
+  --glow-orange: 255, 110, 0;
+  --glow-yellow: 255, 215, 0;
+  --glow-pink: 255, 20, 147;
+  --glow-green: 0, 255, 135;
+  --glow-purple: 186, 85, 211;
+
+  --bg-light: #131c16;
+  
+  --bg-surface: #080c0a;
+  --bg-surface-2: #0d1410;
+  --bg-surface-3: #111a14;
+  
+  --bg-card: #131c16;
+  --bg-card-2: #172019;
+  
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.75);
+  --text-tertiary: rgba(255, 255, 255, 0.45);
+  
+  --border-subtle: rgba(0, 255, 135, 0.06);
+  --border-strong: rgba(0, 255, 135, 0.12);
+  
+  --overlay-dim: rgba(0, 255, 135, 0.08);
+  --overlay-dim-2: rgba(0, 255, 135, 0.15);
+
+  /* ═══ PHASE 4: TYPOGRAPHY TOKENS ═══ */
+  --font-xs: 0.6875rem;
+  --font-sm: 0.78125rem;
+  --font-md: 0.875rem;
+  --font-lg: 1rem;
+  --font-xl: 1.25rem;
+  --font-2xl: 2.125rem;
+  --font-arabic-marketing: "Alexandria", "Cairo", sans-serif;
+  
+  --font-weight-light: 300;
+--font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-black: 800;
+
+  /* ═══ PHASE 5: SPACING TOKENS ═══ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 80px;
+
+  /* ═══ PHASE 6: RADIUS & SHADOW TOKENS ═══ */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 6px 24px rgba(0, 255, 135, 0.15);
+
+  /* ═══ PHASE 7: BREAKPOINT TOKENS (For reference in JS/Calc if needed) ═══ */
+/* ═══ PHASE 8: MOTION TOKENS ═══ */
+  --duration-fast: 0.15s;
+  --duration-normal: 0.3s;
+  --duration-slow: 0.5s;
+  
+  --ease-standard: ease;
+  --ease-emphasized: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --ease-decelerate: ease-out;
+  --ease-accelerate: ease-in;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Semantic Aliases */
+      --bg: var(--bg-surface);
+      --bg2: var(--bg-surface-2);
+      --bg3: var(--bg-surface-3);
+      --card: var(--bg-card);
+      --card2: var(--bg-card-2);
+      --accent: var(--color-primary);
+      --accent2: var(--color-primary-dark);
+      --adim: var(--overlay-dim);
+      --adim2: var(--overlay-dim-2);
+      --text: var(--text-primary);
+      /* Bright white for high contrast */
+      --text2: var(--text-secondary);
+      /* 75% opacity white for secondary text */
+      --text3: var(--text-tertiary);
+      /* 45% opacity white for tertiary text */
+      --brd: var(--border-strong);
+      --brd2: var(--border-subtle);
+      --amber: var(--color-warning);
+      --cyan: var(--color-info);
+
+}
+
+/* ═══ LIGHT THEME TOKENS ═══ */
+html[data-theme="light"] {
+  --bg-light: #ffffff;
+  --bg-surface: #f0f4f1;
+  --bg-surface-2: #e8ede9;
+  --bg-surface-3: #dde4df;
+  
+  --bg-card: #ffffff;
+  --bg-card-2: #f5f8f6;
+  
+  --color-primary: #059669;
+  --color-primary-dark: #037a54;
+  --color-danger: #d93025; /* Higher contrast red for light mode */
+  
+  --text-primary: #0f1f16;
+  --text-secondary: #2d4a3a;
+  --text-tertiary: #5a7d6a;
+  
+  --border-subtle: rgba(5, 150, 105, 0.12);
+  --border-strong: rgba(5, 150, 105, 0.25);
+  
+  --overlay-dim: rgba(5, 150, 105, 0.10);
+  --overlay-dim-2: rgba(5, 150, 105, 0.18);
+  
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.12);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.18);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.22);
+  --shadow-glow: 0 6px 24px rgba(5, 150, 105, 0.15);
+}

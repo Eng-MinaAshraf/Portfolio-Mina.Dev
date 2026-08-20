@@ -1,0 +1,208 @@
+    // ══ SCROLL REVEAL ══
+    const obs = new IntersectionObserver(entries => {
+      const projCardsToReveal = [];
+
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          if (e.target.classList.contains('proj-card')) {
+            projCardsToReveal.push(e.target);
+          } else {
+            e.target.classList.add('visible');
+            obs.unobserve(e.target);
+          }
+        }
+      });
+
+      if (projCardsToReveal.length > 0) {
+        projCardsToReveal.forEach((card, idx) => {
+          setTimeout(() => {
+            card.classList.add('visible');
+          }, idx * 180); // 180ms stagger delay
+          obs.unobserve(card);
+        });
+      }
+    }, { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // ═══ CUSTOM HERO ANIMATIONS & EFFECTS ═══
+
+    // 1. Curvy Scale-Down Scroll Effect & Navbar Glassmorphism
+    const sectionsToScale = [
+      'hero',
+      'about',
+      'skills',
+      'experience',
+      'education',
+      'certifications',
+      'projects',
+      'services',
+      'freelance',
+      'testimonials',
+      'contact',
+      'cta'
+    ].map(id => document.getElementById(id)).filter(Boolean);
+
+    const navEl = document.querySelector('nav');
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+
+      // Navbar Scrolled Glassmorphism State
+      if (navEl) {
+        if (scrollY > window.innerHeight * 0.75) {
+          navEl.classList.add('floating');
+          navEl.classList.add('scrolled');
+        } else {
+          navEl.classList.remove('floating');
+          if (scrollY > 20) {
+            navEl.classList.add('scrolled');
+          } else {
+            navEl.classList.remove('scrolled');
+          }
+        }
+      }
+
+      // Curvy scale-down effect for all sections
+      sectionsToScale.forEach(sec => {
+        const top = sec.offsetTop;
+        const height = sec.offsetHeight || window.innerHeight;
+
+        if (scrollY > top) {
+          const progress = Math.min((scrollY - top) / height, 1);
+
+          // Scale from 1 down to 0.94
+          const scale = 1 - (progress * 0.06);
+          // Border radius from 0px up to 40px
+          const borderRadius = progress * 40;
+
+          sec.style.transform = `scale(${scale})`;
+          sec.style.borderRadius = `0 0 ${borderRadius}px ${borderRadius}px`;
+
+          // Shadow depth
+          if (progress > 0.01) {
+            sec.style.boxShadow = `0 20px 80px rgba(0, 0, 0, ${progress * 0.65})`;
+          } else {
+            sec.style.boxShadow = 'none';
+          }
+        } else {
+          sec.style.transform = 'scale(1)';
+          sec.style.borderRadius = '0px';
+          sec.style.boxShadow = 'none';
+        }
+      });
+    }, { passive: true });
+
+    // 3. Name Reveal Animation
+    function animateName() {
+      const hname = document.querySelector('.hname');
+      if (!hname) return;
+      const html = hname.innerHTML;
+      const lines = html.split(/<br\s*\/?>/i);
+      hname.innerHTML = lines.map(line => {
+        return `<span class="reveal-line"><span class="reveal-word">${line}</span></span>`;
+      }).join('<br>');
+    }
+
+    // 4. Role Typing Animation
+    const rolesEn = [
+      "Full Stack .NET Developer",
+      "Cross-Platform Flutter Developer",
+      "Data Analyst & Power BI",
+      "UI/UX Design Enthusiast"
+    ];
+    const rolesAr = [
+      "مطور Full Stack .NET",
+      "مطور تطبيقات Flutter",
+      "محلل بيانات و Power BI",
+      "مهتم بتصميم واجهات UI/UX"
+    ];
+
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typingTimer = null;
+
+    function typeRole() {
+      const roleContainer = document.querySelector('.hero-role span');
+      if (!roleContainer) return;
+
+      const isArActive = document.documentElement.lang === 'ar';
+      const currentRoles = isArActive ? rolesAr : rolesEn;
+      const currentRole = currentRoles[roleIndex];
+
+      if (isDeleting) {
+        charIndex--;
+      } else {
+        charIndex++;
+      }
+
+      roleContainer.innerHTML = currentRole.substring(0, charIndex) + '<span class="typing-cursor">|</span>';
+
+      let typingSpeed = 80;
+      if (isDeleting) {
+        typingSpeed = 40;
+      }
+
+      if (!isDeleting && charIndex === currentRole.length) {
+        typingSpeed = 2200; // Pause at the end
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % currentRoles.length;
+        typingSpeed = 400; // Pause before typing next role
+      }
+
+      typingTimer = setTimeout(typeRole, typingSpeed);
+    }
+
+    function startTyping() {
+      if (typingTimer) clearTimeout(typingTimer);
+      charIndex = 0;
+      isDeleting = false;
+      typeRole();
+    }
+
+    // 5. Stats Number Counter Animation
+    window.countersAnimated = false;
+    function animateCounters() {
+      if (window.countersAnimated) return;
+      window.countersAnimated = true;
+
+      const isArActive = document.documentElement.lang === 'ar';
+      const counters = document.querySelectorAll('.hs-val');
+      counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'), 10);
+        if (isNaN(target)) return;
+
+        const suffix = counter.getAttribute('data-target') === '840' ? '+' : '';
+        const duration = 2000; // 2 seconds
+        const startTime = performance.now();
+
+        function updateCount(currentTime) {
+          const elapsedTime = currentTime - startTime;
+          const progress = Math.min(elapsedTime / duration, 1);
+
+          // Easing out quadratic
+          const easedProgress = progress * (2 - progress);
+          const currentCount = Math.floor(easedProgress * target);
+
+          const rawVal = currentCount + suffix;
+          counter.innerText = window.translateNum(rawVal, isArActive);
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCount);
+          } else {
+            counter.innerText = window.translateNum(target + suffix, isArActive);
+          }
+        }
+
+        requestAnimationFrame(updateCount);
+      });
+    }
+
+    // Expose animations globally
+    window.animateName = animateName;
+    window.startTyping = startTyping;
+    window.animateCounters = animateCounters;
+
+

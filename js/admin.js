@@ -104,18 +104,26 @@ async function showAdminPanel() {
 
 async function fetchAnalytics() {
   try {
-    const res = await fetch('/api/analytics');
-    if (!res.ok) throw new Error('API failed');
-    const data = await res.json();
-    const el = (id) => document.getElementById(id);
-    if (el('stat-pageviews')) el('stat-pageviews').textContent = (data.pageviews || '--').toLocaleString();
-    if (el('stat-visitors')) el('stat-visitors').textContent = (data.visitors || '--').toLocaleString();
-    if (el('stat-cv')) el('stat-cv').textContent = (data.cvDownloads || '--').toLocaleString();
-    if (el('stat-demo')) el('stat-demo').textContent = (data.demoClicks || '--').toLocaleString();
+    if (useSupabase && SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/portfolio_stats?id=eq.1&select=*', {
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY
+        }
+      });
+      if (!res.ok) throw new Error('Supabase API failed');
+      const dataArray = await res.json();
+      const data = dataArray[0] || {};
+      
+      const el = (id) => document.getElementById(id);
+      if (el('stat-pageviews')) el('stat-pageviews').textContent = (data.pageviews || '--').toLocaleString();
+      if (el('stat-visitors')) el('stat-visitors').textContent = (data.visitors || '--').toLocaleString();
+      if (el('stat-cv')) el('stat-cv').textContent = (data.cv_downloads || '--').toLocaleString();
+      if (el('stat-demo')) el('stat-demo').textContent = (data.demo_clicks || '--').toLocaleString();
+    }
   } catch (e) {
-    console.error('Failed to load analytics:', e);
+    console.error('Failed to load analytics from Supabase:', e);
   }
-
 }
 
 function closeAdmin() {
@@ -1017,4 +1025,5 @@ async function renderExtraCertificates() {
 document.addEventListener('DOMContentLoaded', () => {
   if (typeof renderExtraCertificates === 'function') renderExtraCertificates();
 });
+
 

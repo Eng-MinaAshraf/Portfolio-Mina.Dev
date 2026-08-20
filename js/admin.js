@@ -523,3 +523,494 @@ function openCloudinaryWidget() {
   widget.open();
 }
 
+// --- FULL CMS LOGIC ---
+
+// 1. TABS LOGIC
+function switchAdminTab(tabId, btn) {
+  document.querySelectorAll('.adm-tab-content').forEach(c => c.style.display = 'none');
+  document.querySelectorAll('.adm-tab-btn').forEach(b => {
+    b.style.background = 'var(--card)';
+    b.style.color = 'var(--text)';
+    b.style.border = '1px solid var(--brd2)';
+    b.classList.remove('active');
+  });
+
+  const activeTab = document.getElementById('tab-' + tabId);
+  if (activeTab) activeTab.style.display = 'block';
+
+  btn.style.background = 'var(--accent)';
+  btn.style.color = 'var(--bg)';
+  btn.style.border = 'none';
+  btn.classList.add('active');
+
+  if (tabId === 'certs') renderAdminListGeneric('certs');
+  if (tabId === 'exp') renderAdminListGeneric('exp');
+  if (tabId === 'skills') renderAdminListGeneric('skills');
+}
+
+// 2. GENERIC GET/SAVE HELPERS
+async function getTableData(table, fallbackKey) {
+  if (useSupabase && SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
+    try {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/' + table + '?select=*&order=num.asc', {
+        headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+      });
+      if (res.ok) {
+        const data = await res.json();
+        localStorage.setItem(fallbackKey, JSON.stringify(data));
+        return data;
+      }
+    } catch (e) {
+      console.warn('Supabase fetch failed for ' + table, e);
+    }
+  }
+  const local = localStorage.getItem(fallbackKey);
+  return local ? JSON.parse(local) : [];
+}
+
+async function saveTableData(table, fallbackKey, items) {
+  if (useSupabase && SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
+    try {
+      await fetch(SUPABASE_URL + '/rest/v1/' + table, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates',
+          'x-admin-pass': localStorage.getItem('A_PASS')
+        },
+        body: JSON.stringify(items)
+      });
+    } catch (e) {
+      console.error('Supabase save failed for ' + table, e);
+    }
+  }
+  localStorage.setItem(fallbackKey, JSON.stringify(items));
+}
+
+async function deleteTableItem(table, id) {
+  if (useSupabase && SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
+    try {
+      await fetch(SUPABASE_URL + '/rest/v1/' + table + '?id=eq.' + id, {
+        method: 'DELETE',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'x-admin-pass': localStorage.getItem('A_PASS')
+        }
+      });
+    } catch (e) {
+      console.error('Supabase delete failed for ' + table, e);
+    }
+  }
+}
+
+// 3. CERTIFICATES CRUD
+let editingCertId = null;
+
+async function submitCert() {
+  const title = document.getElementById('a-cert-title').value.trim();
+  const issuer = document.getElementById('a-cert-issuer').value.trim();
+  const date = document.getElementById('a-cert-date').value.trim();
+  const link = document.getElementById('a-cert-link').value.trim();
+  const img = document.getElementById('a-cert-img').value.trim();
+
+  if (!title || !issuer) { aToast('Please fill Title and Issuer!'); return; }
+
+  let items = await getTableData('certificates', 'C_DATA');
+  let id = editingCertId || Date.now().toString();
+
+  if (editingCertId) {
+    const idx = items.findIndex(x => x.id === id);
+    if (idx !== -1) {
+      items[idx] = { ...items[idx], title, issuer, date, link, img };
+    }
+  } else {
+    items.push({ id, num: String(items.length).padStart(2, '0'), title, issuer, date, link, img });
+  }
+
+  await saveTableData('certificates', 'C_DATA', items);
+  resetCertForm();
+  await renderAdminListGeneric('certs');
+  if (typeof renderExtraCertificates === 'function') renderExtraCertificates();
+  aToast('تم حفظ الشهادة!');
+}
+
+function editCert(id, items) {
+  const c = items.find(x => x.id === id);
+  if (!c) return;
+  editingCertId = c.id;
+  document.getElementById('a-cert-title').value = c.title || '';
+  document.getElementById('a-cert-issuer').value = c.issuer || '';
+  document.getElementById('a-cert-date').value = c.date || '';
+  document.getElementById('a-cert-link').value = c.link || '';
+  document.getElementById('a-cert-img').value = c.img || '';
+
+  document.getElementById('a-cert-submit-btn').textContent = 'تحديث الشهادة 🔄';
+  document.getElementById('a-cert-cancel-btn').style.display = 'block';
+  document.getElementById('a-cert-title-txt').textContent = 'تعديل الشهادة 📝';
+}
+
+function resetCertForm() {
+  ['a-cert-title', 'a-cert-issuer', 'a-cert-date', 'a-cert-link', 'a-cert-img'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  editingCertId = null;
+  document.getElementById('a-cert-submit-btn').textContent = 'حفظ الشهادة 💾';
+  document.getElementById('a-cert-cancel-btn').style.display = 'none';
+  document.getElementById('a-cert-title-txt').textContent = 'إضافة شهادة جديدة 🏆';
+}
+
+// 4. EXPERIENCE CRUD
+let editingExpId = null;
+
+async function submitExp() {
+  const roleEn = document.getElementById('a-exp-role-en').value.trim();
+  const roleAr = document.getElementById('a-exp-role-ar').value.trim();
+  const company = document.getElementById('a-exp-company').value.trim();
+  const period = document.getElementById('a-exp-period').value.trim();
+  const descEn = document.getElementById('a-exp-desc-en').value.trim();
+  const descAr = document.getElementById('a-exp-desc-ar').value.trim();
+  const rawBulletsEn = document.getElementById('a-exp-bullets-en').value.trim();
+  const rawBulletsAr = document.getElementById('a-exp-bullets-ar').value.trim();
+  const logo = document.getElementById('a-exp-logo').value.trim();
+
+  if (!roleEn || !company) { aToast('Please fill Role and Company!'); return; }
+
+  const bulletsEn = rawBulletsEn ? rawBulletsEn.split('\n').map(s => s.trim().replace(/^[-*•]\s*/, '')).filter(Boolean) : [];
+  const bulletsAr = rawBulletsAr ? rawBulletsAr.split('\n').map(s => s.trim().replace(/^[-*•]\s*/, '')).filter(Boolean) : [];
+
+  let items = await getTableData('experiences', 'E_DATA');
+  let id = editingExpId || Date.now().toString();
+
+  if (editingExpId) {
+    const idx = items.findIndex(x => x.id === id);
+    if (idx !== -1) {
+      items[idx] = { ...items[idx], roleEn, roleAr, company, period, descEn, descAr, bulletsEn, bulletsAr, logo };
+    }
+  } else {
+    items.push({ id, num: String(items.length).padStart(2, '0'), roleEn, roleAr, company, period, descEn, descAr, bulletsEn, bulletsAr, logo });
+  }
+
+  await saveTableData('experiences', 'E_DATA', items);
+  resetExpForm();
+  await renderAdminListGeneric('exp');
+  if (typeof renderExtraExperiences === 'function') renderExtraExperiences();
+  aToast('تم حفظ الخبرة!');
+}
+
+function editExp(id, items) {
+  const e = items.find(x => x.id === id);
+  if (!e) return;
+  editingExpId = e.id;
+  document.getElementById('a-exp-role-en').value = e.roleEn || '';
+  document.getElementById('a-exp-role-ar').value = e.roleAr || '';
+  document.getElementById('a-exp-company').value = e.company || '';
+  document.getElementById('a-exp-period').value = e.period || '';
+  document.getElementById('a-exp-desc-en').value = e.descEn || '';
+  document.getElementById('a-exp-desc-ar').value = e.descAr || '';
+  document.getElementById('a-exp-bullets-en').value = (e.bulletsEn || []).join('\n');
+  document.getElementById('a-exp-bullets-ar').value = (e.bulletsAr || []).join('\n');
+  document.getElementById('a-exp-logo').value = e.logo || '';
+
+  document.getElementById('a-exp-submit-btn').textContent = 'تحديث الخبرة 🔄';
+  document.getElementById('a-exp-cancel-btn').style.display = 'block';
+  document.getElementById('a-exp-title-txt').textContent = 'تعديل الخبرة 📝';
+}
+
+function resetExpForm() {
+  ['a-exp-role-en', 'a-exp-role-ar', 'a-exp-company', 'a-exp-period', 'a-exp-desc-en', 'a-exp-desc-ar', 'a-exp-bullets-en', 'a-exp-bullets-ar', 'a-exp-logo'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  editingExpId = null;
+  document.getElementById('a-exp-submit-btn').textContent = 'حفظ الخبرة 💾';
+  document.getElementById('a-exp-cancel-btn').style.display = 'none';
+  document.getElementById('a-exp-title-txt').textContent = 'إضافة خبرة جديدة 💼';
+}
+
+// 5. SKILLS CRUD
+let editingSkillId = null;
+
+async function submitSkill() {
+  const name = document.getElementById('a-skill-name').value.trim();
+  const cat = document.getElementById('a-skill-cat').value;
+  const icon = document.getElementById('a-skill-icon').value.trim();
+
+  if (!name || !icon) { aToast('Please fill Name and Icon!'); return; }
+
+  let items = await getTableData('skills', 'S_DATA');
+  let id = editingSkillId || Date.now().toString();
+
+  if (editingSkillId) {
+    const idx = items.findIndex(x => x.id === id);
+    if (idx !== -1) {
+      items[idx] = { ...items[idx], name, cat, icon };
+    }
+  } else {
+    items.push({ id, num: String(items.length).padStart(2, '0'), name, cat, icon });
+  }
+
+  await saveTableData('skills', 'S_DATA', items);
+  resetSkillForm();
+  await renderAdminListGeneric('skills');
+  if (typeof renderExtraSkills === 'function') renderExtraSkills();
+  aToast('تم حفظ المهارة!');
+}
+
+function editSkill(id, items) {
+  const s = items.find(x => x.id === id);
+  if (!s) return;
+  editingSkillId = s.id;
+  document.getElementById('a-skill-name').value = s.name || '';
+  document.getElementById('a-skill-cat').value = s.cat || 'frontend';
+  document.getElementById('a-skill-icon').value = s.icon || '';
+
+  document.getElementById('a-skill-submit-btn').textContent = 'تحديث المهارة 🔄';
+  document.getElementById('a-skill-cancel-btn').style.display = 'block';
+  document.getElementById('a-skill-title-txt').textContent = 'تعديل المهارة 📝';
+}
+
+function resetSkillForm() {
+  document.getElementById('a-skill-name').value = '';
+  document.getElementById('a-skill-cat').value = 'frontend';
+  document.getElementById('a-skill-icon').value = '';
+  editingSkillId = null;
+  document.getElementById('a-skill-submit-btn').textContent = 'حفظ المهارة 💾';
+  document.getElementById('a-skill-cancel-btn').style.display = 'none';
+  document.getElementById('a-skill-title-txt').textContent = 'إضافة مهارة جديدة ⚡';
+}
+
+// 6. GENERIC LIST RENDERER
+async function renderAdminListGeneric(type) {
+  let listId, table, fbKey, editFn, resetFn, sortInstanceVar;
+  if (type === 'certs') { listId = 'adm-cert-list'; table = 'certificates'; fbKey = 'C_DATA'; editFn = editCert; resetFn = resetCertForm; sortInstanceVar = 'adminCertSortable'; }
+  if (type === 'exp') { listId = 'adm-exp-list'; table = 'experiences'; fbKey = 'E_DATA'; editFn = editExp; resetFn = resetExpForm; sortInstanceVar = 'adminExpSortable'; }
+  if (type === 'skills') { listId = 'adm-skill-list'; table = 'skills'; fbKey = 'S_DATA'; editFn = editSkill; resetFn = resetSkillForm; sortInstanceVar = 'adminSkillSortable'; }
+
+  const list = document.getElementById(listId);
+  if (!list) return;
+
+  const items = await getTableData(table, fbKey);
+  if (!items.length) {
+    list.innerHTML = '<div style="text-align:center;padding:30px;color:var(--text3);font-size:14px">لا يوجد عناصر مسجلة حتى الآن.</div>';
+    return;
+  }
+
+  list.innerHTML = '';
+  const template = document.getElementById('admin-generic-item-template');
+  
+  items.forEach(item => {
+    const clone = template.content.cloneNode(true);
+    const imgEl = clone.querySelector('.admin-item-img');
+    const titleEl = clone.querySelector('.admin-item-title');
+    const subEl = clone.querySelector('.admin-item-sub');
+
+    if (type === 'certs') {
+      titleEl.textContent = item.title;
+      subEl.textContent = item.issuer;
+      if (item.img) { imgEl.src = item.img; imgEl.style.display = 'block'; }
+    } else if (type === 'exp') {
+      titleEl.textContent = item.roleEn + ' @ ' + item.company;
+      subEl.textContent = item.period;
+      if (item.logo) { imgEl.src = item.logo; imgEl.style.display = 'block'; }
+    } else if (type === 'skills') {
+      titleEl.textContent = item.name;
+      subEl.textContent = item.cat;
+      if (item.icon && (item.icon.startsWith('http') || item.icon.startsWith('data:'))) {
+        imgEl.src = item.icon;
+        imgEl.style.display = 'block';
+      } else {
+        imgEl.style.display = 'none';
+      }
+    }
+
+    clone.querySelector('.admin-item-edit-btn').addEventListener('click', () => editFn(item.id, items));
+    clone.querySelector('.admin-item-del-btn').addEventListener('click', async () => {
+      if (!confirm('هل أنت متأكد من الحذف؟')) return;
+      await deleteTableItem(table, item.id);
+      const filtered = items.filter(x => x.id !== item.id);
+      filtered.forEach((x, i) => x.num = String(i).padStart(2, '0'));
+      await saveTableData(table, fbKey, filtered);
+      
+      if ((type === 'certs' && editingCertId === item.id) || 
+          (type === 'exp' && editingExpId === item.id) || 
+          (type === 'skills' && editingSkillId === item.id)) {
+        resetFn();
+      }
+      
+      await renderAdminListGeneric(type);
+      if (type === 'certs' && typeof renderExtraCertificates === 'function') renderExtraCertificates();
+      if (type === 'exp' && typeof renderExtraExperiences === 'function') renderExtraExperiences();
+      if (type === 'skills' && typeof renderExtraSkills === 'function') renderExtraSkills();
+      aToast('تم المسح بنجاح!');
+    });
+
+    list.appendChild(clone);
+  });
+
+  if (typeof Sortable !== 'undefined') {
+    if (window[sortInstanceVar]) window[sortInstanceVar].destroy();
+    window[sortInstanceVar] = Sortable.create(list, {
+      handle: '.drag-handle',
+      animation: 150,
+      onEnd: async function (evt) {
+        if (evt.oldIndex === evt.newIndex) return;
+        let freshItems = await getTableData(table, fbKey);
+        const movedItem = freshItems.splice(evt.oldIndex, 1)[0];
+        freshItems.splice(evt.newIndex, 0, movedItem);
+        freshItems.forEach((x, i) => x.num = String(i).padStart(2, '0'));
+        await saveTableData(table, fbKey, freshItems);
+        
+        if (type === 'certs' && typeof renderExtraCertificates === 'function') renderExtraCertificates();
+        if (type === 'exp' && typeof renderExtraExperiences === 'function') renderExtraExperiences();
+        if (type === 'skills' && typeof renderExtraSkills === 'function') renderExtraSkills();
+      }
+    });
+  }
+}
+async function renderExtraExperiences() {
+  const exps = await getTableData('experiences', 'E_DATA');
+  if (!exps || !exps.length) return;
+  const tl = document.querySelector('.exp-timeline');
+  if (!tl) return;
+  
+  // Remove previously added extra nodes to prevent duplicates
+  document.querySelectorAll('.extra-exp-item').forEach(e => e.remove());
+
+  const isAr = document.documentElement.lang === 'ar';
+  
+  exps.forEach((p, idx) => {
+    const item = document.createElement('div');
+    item.className = 'exp-item extra-exp-item reveal reveal-right active'; // Make them visible initially
+    const role = isAr ? (p.roleAr || p.roleEn) : p.roleEn;
+    const desc = isAr ? (p.descAr || p.descEn) : p.descEn;
+    const bullets = isAr ? (p.bulletsAr && p.bulletsAr.length ? p.bulletsAr : p.bulletsEn) : p.bulletsEn;
+    
+    let bulletsHtml = '';
+    if (bullets && bullets.length) {
+      bulletsHtml = '<div class="exp-bullets">' + bullets.map(b => 
+        '<div class="exp-bullet"><i data-lucide="check" class="exp-bullet-icon"></i><span>' + b + '</span></div>'
+      ).join('') + '</div>';
+    }
+
+    item.innerHTML = `
+      <div class="exp-dot"></div>
+      <div class="exp-card">
+        <div class="exp-head">
+          <div style="display: flex; gap: 16px; align-items: center; flex: 1; min-width: 0; flex-wrap: wrap;">
+            <div class="exp-logo-wrap">
+              ${p.logo ? `<img src="${p.logo}" alt="Logo" loading="lazy" width="64" height="64">` : ''}
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div class="exp-period">
+                <i data-lucide="calendar" class="exp-period-icon"></i>
+                <span>${p.period}</span>
+              </div>
+              <div class="exp-role"><span>${role}</span></div>
+              <div class="exp-company">${p.company}</div>
+            </div>
+          </div>
+        </div>
+        ${desc ? `<p class="exp-desc"><span>${desc}</span></p>` : ''}
+        ${bulletsHtml}
+      </div>
+    `;
+    tl.appendChild(item);
+  });
+  if (window.lucide) lucide.createIcons();
+}
+
+async function renderExtraSkills() {
+  const skills = await getTableData('skills', 'S_DATA');
+  if (!skills || !skills.length) return;
+  
+  document.querySelectorAll('.extra-skill-item').forEach(e => e.remove());
+
+  skills.forEach(p => {
+    let gridSelector = '';
+    if (p.cat === 'frontend') gridSelector = '#skills .skills-grid .skill-category:nth-child(1) .skill-list';
+    else if (p.cat === 'backend') gridSelector = '#skills .skills-grid .skill-category:nth-child(2) .skill-list';
+    else if (p.cat === 'tools') gridSelector = '#skills .skills-grid .skill-category:nth-child(3) .skill-list';
+    else gridSelector = '#skills .skills-grid .skill-category:nth-child(4) .skill-list';
+
+    const list = document.querySelector(gridSelector);
+    if (!list) return;
+
+    const li = document.createElement('li');
+    li.className = 'extra-skill-item';
+    let iconHtml = '';
+    if (p.icon && (p.icon.startsWith('http') || p.icon.startsWith('data:'))) {
+      iconHtml = `<img src="${p.icon}" style="width:20px;height:20px;object-fit:contain" />`;
+    } else {
+      iconHtml = `<i data-lucide="${p.icon || 'code'}"></i>`;
+    }
+    
+    li.innerHTML = `<div class="skill-name">${iconHtml}<span>${p.name}</span></div>`;
+    list.appendChild(li);
+  });
+  if (window.lucide) lucide.createIcons();
+}
+
+// Ensure these render on page load
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof renderExtraExperiences === 'function') renderExtraExperiences();
+  if (typeof renderExtraSkills === 'function') renderExtraSkills();
+});
+async function renderExtraCertificates() {
+  const certs = await getTableData('certificates', 'C_DATA');
+  if (!certs || !certs.length) return;
+
+  const track = document.querySelector('.cert-track');
+  const dotsContainer = document.querySelector('.cert-nav');
+  if (!track || !dotsContainer) return;
+
+  // Remove existing extra certs to prevent duplicates
+  document.querySelectorAll('.extra-cert-card').forEach(e => e.remove());
+  document.querySelectorAll('.extra-cert-dot').forEach(e => e.remove());
+
+  certs.forEach((p, index) => {
+    // 1. Create Card
+    const card = document.createElement('div');
+    card.className = 'cert-card extra-cert-card';
+    card.setAttribute('role', 'group');
+    card.setAttribute('aria-roledescription', 'slide');
+    card.setAttribute('aria-label', p.title);
+    
+    card.innerHTML = `
+      <div class="cert-img-wrap">
+        <img src="${p.img || 'https://via.placeholder.com/600x400'}" alt="${p.title}" class="cert-img" loading="lazy">
+        <div class="cert-glow"></div>
+      </div>
+      <div class="cert-info">
+        <h3 class="cert-title">${p.title}</h3>
+        <p class="cert-issuer">${p.issuer}</p>
+        <div class="cert-meta">
+          <span class="cert-date"><i data-lucide="calendar"></i> ${p.date}</span>
+          ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" class="cert-link">Credential <i data-lucide="external-link"></i></a>` : ''}
+        </div>
+      </div>
+    `;
+    track.appendChild(card);
+
+    // 2. Create Dot
+    const dot = document.createElement('button');
+    dot.className = 'cert-dot extra-cert-dot';
+    dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-selected', 'false');
+    dot.setAttribute('aria-label', 'Go to slide');
+    dot.setAttribute('data-cert-dot', '');
+    dotsContainer.insertBefore(dot, document.querySelector('[data-cert-next]'));
+  });
+
+  if (window.lucide) lucide.createIcons();
+  
+  // Re-init carousel so it picks up the new DOM elements
+  if (typeof window.initCertificateCarousel === 'function') {
+    window.initCertificateCarousel();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof renderExtraCertificates === 'function') renderExtraCertificates();
+});

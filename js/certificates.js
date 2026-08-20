@@ -1,5 +1,5 @@
     // ═══ CERTIFICATE CAROUSEL ═══
-    (function initCertificateCarousel() {
+    window.initCertificateCarousel = function initCertificateCarousel() {
       const carousel = document.getElementById('certCarousel');
       if (!carousel) return;
 
@@ -102,4 +102,4 @@
       updateCarousel(false);
       startAutoplay();
       if (window.lucide) window.lucide.createIcons();
-    })();
+    }; window.initCertificateCarousel();

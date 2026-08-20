@@ -54,6 +54,10 @@
         }
       };
 
+      window.addEventListener('scroll', updateTimeline, { passive: true });
+      window.addEventListener('resize', updateTimeline, { passive: true });
+      updateTimeline();
+
       // Bind hover events to timeline update to trigger immediate overrides
       expItems.forEach(item => {
         item.addEventListener('mouseenter', updateTimeline);

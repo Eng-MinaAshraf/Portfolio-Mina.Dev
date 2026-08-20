@@ -1,3 +1,4 @@
+(() => {
 const SUPABASE_URL = 'https://lhzqvrdopycmzlzilfrr.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxoenF2cmRvcHljbXpsemlsZnJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxODQ3NjAsImV4cCI6MjEwMjc2MDc2MH0.Y3Nqhf9cfzrcH9Oec3BcrHsSOEgIa5VGFPsxK6zHcBg';
 
@@ -50,3 +51,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+})();

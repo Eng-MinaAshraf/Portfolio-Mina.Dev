@@ -434,8 +434,7 @@
     }
 
     .nav-logo {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 19px;
+      font-family: "Barlow Condensed", sans-serif;
       font-weight: var(--font-weight-black);
       letter-spacing: 1.2px;
       text-transform: uppercase;
@@ -506,8 +505,7 @@
       align-items: center;
       justify-content: center;
       padding: 6px 13px;
-      font-family: "DM Mono", monospace;
-      font-size: 12px;
+      font-family: "DM Mono", monospace;
       color: rgba(255, 255, 255, 0.8);
       border: none;
       background: none;
@@ -523,8 +521,7 @@
     }
 
     html[lang="ar"] .nl {
-      font-family: "Cairo", sans-serif;
-      font-size: 13px;
+      font-family: "Cairo", sans-serif;
       letter-spacing: 0
     }
 
@@ -608,8 +605,7 @@
       border-radius: 20px;
       background: var(--adim);
       color: var(--accent);
-      font-family: "DM Mono", monospace;
-      font-size: 12px;
+      font-family: "DM Mono", monospace;
       font-weight: 600;
       transition: all .2s;
       letter-spacing: 1px;
@@ -908,8 +904,7 @@
       display: inline-flex;
       align-items: center;
       gap: var(--space-2);
-      font-family: "DM Mono", monospace;
-      font-size: var(--font-xs);
+      font-family: "DM Mono", monospace;
       letter-spacing: 2px;
       color: var(--accent);
       text-transform: uppercase;
@@ -924,12 +919,7 @@
 
     html[lang="ar"] .hero-tag {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: 12px
-    }
-
-    .live-dot {
-      width: 6px;
+      letter-spacing: 0;
       height: 6px;
       border-radius: 50%;
       background: var(--accent);
@@ -951,22 +941,21 @@
 
     h1.hname {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: clamp(50px, 6.5vw, 84px);
       font-weight: 900;
-      line-height: .93;
-      letter-spacing: -1px;
       text-transform: uppercase;
       margin-bottom: var(--space-3);
       animation: fi .7s ease both .25s;
       opacity: 0
-    }
+
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+}
 
     html[lang="ar"] h1.hname {
       font-family: "Cairo", sans-serif;
-      line-height: 1.35;
-      letter-spacing: 0;
-      font-size: clamp(38px, 5.5vw, 68px)
-    }
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+}
 
     h1.hname em {
       font-style: italic;
@@ -975,9 +964,7 @@
 
     .hero-role {
       font-family: "DM Mono", monospace;
-      font-size: clamp(12px, 1.3vw, var(--font-lg));
       color: var(--text2);
-      letter-spacing: 3px;
       text-transform: uppercase;
       margin-bottom: 22px;
       display: flex;
@@ -985,16 +972,18 @@
       gap: 10px;
       animation: fi .7s ease both .4s;
       opacity: 0
-    }
+
+  line-height: var(--lh-h2);
+}
 
     html[lang="ar"] .hero-role {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: clamp(13px, 1.4vw, 17px);
       justify-content: flex-start;
       direction: rtl;
       flex-direction: row;
-    }
+
+  line-height: var(--lh-h2);
+}
 
     .hero-role::before {
       content: "";
@@ -1004,19 +993,20 @@
     }
 
     .hero-desc {
-      font-size: 15px;
-      line-height: 1.82;
       color: var(--text2);
       max-width: 480px;
       margin-bottom: var(--space-7);
       animation: fi .7s ease both .52s;
       opacity: 0
-    }
+
+  line-height: var(--lh-body-lg);
+}
 
     html[lang="ar"] .hero-desc {
-      font-size: 15px;
       line-height: 1.9
-    }
+
+  line-height: var(--lh-body-lg);
+}
 
     .hero-desc strong {
       color: var(--accent);
@@ -1076,15 +1066,13 @@
     }
 
     .hs-val {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 36px;
+      font-family: "Barlow Condensed", sans-serif;
       font-weight: var(--font-weight-black);
       color: var(--accent);
       line-height: 1
     }
 
-    .hs-lbl {
-      font-size: 11.5px;
+    .hs-lbl {
       color: var(--text3);
       margin-top: 2px;
       font-family: "DM Mono", monospace;
@@ -1093,13 +1081,7 @@
 
     html[lang="ar"] .hs-lbl {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: 12px
-    }
-
-    /* Hero photo */
-    .hero-photo-wrap {
-      animation: fi .9s ease both .5s;
+      letter-spacing: 0;
       position: relative;
     }
 
@@ -1253,8 +1235,7 @@
       border: 1px solid rgba(0, 255, 135, 0.25);
       border-radius: 10px;
       padding: 10px 13px;
-      font-family: "DM Mono", monospace;
-      font-size: 10px;
+      font-family: "DM Mono", monospace;
       color: var(--accent);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -1321,14 +1302,12 @@
     }
 
     .photo-badge-txt {
-      font-family: "DM Mono", monospace;
-      font-size: var(--font-xs);
+      font-family: "DM Mono", monospace;
       color: var(--text2)
     }
 
     html[lang="ar"] .photo-badge-txt {
-      font-family: "Cairo", sans-serif;
-      font-size: 12px;
+      font-family: "Cairo", sans-serif;
       letter-spacing: 0
     }
 
@@ -1340,8 +1319,7 @@
       padding: var(--space-3) var(--space-6);
       background: linear-gradient(135deg, var(--accent), var(--accent2));
       color: #000;
-      font-family: "DM Mono", monospace;
-      font-size: 12px;
+      font-family: "DM Mono", monospace;
       font-weight: var(--font-weight-bold);
       letter-spacing: 1px;
       border-radius: var(--radius-sm);
@@ -1360,12 +1338,7 @@
 
     html[lang="ar"] .btn-s {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: 13px
-    }
-
-    .btn-s::before {
-      content: "";
+      letter-spacing: 0;
       position: absolute;
       inset: 0;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
@@ -1398,8 +1371,7 @@
       border: 1.5px solid rgba(255, 255, 255, 0.3);
       /* highly visible semi-transparent light border */
       color: var(--text);
-      font-family: "DM Mono", monospace;
-      font-size: 12px;
+      font-family: "DM Mono", monospace;
       font-weight: var(--font-weight-bold);
       letter-spacing: 1px;
       border-radius: var(--radius-sm);
@@ -1417,12 +1389,7 @@
 
     html[lang="ar"] .btn-o {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: 13px
-    }
-
-    .btn-o:hover {
-      border-color: #25D366;
+      letter-spacing: 0;
       background: #25D366;
       color: var(--text-primary);
       transform: translateY(-4px) scale(1.03);
@@ -1455,8 +1422,7 @@
     }
 
     .sec-label {
-      font-family: "DM Mono", monospace;
-      font-size: var(--font-xs);
+      font-family: "DM Mono", monospace;
       letter-spacing: 3px;
       text-transform: uppercase;
       color: var(--accent);
@@ -1468,8 +1434,7 @@
 
     html[lang="ar"] .sec-label {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: 12px;
+      letter-spacing: 0;
       flex-direction: row-reverse;
       justify-content: flex-end
     }
@@ -1488,24 +1453,24 @@
 
     .sec-title {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: clamp(var(--font-2xl), 4vw, 52px);
       font-weight: var(--font-weight-black);
-      letter-spacing: -1px;
       text-transform: uppercase;
-      line-height: .95;
       margin-bottom: 14px;
       padding: 0 15px;
       margin-left: -15px;
-    }
+
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+}
 
     html[lang="ar"] .sec-title {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      line-height: 1.3;
-      font-size: clamp(28px, 3.5vw, 44px);
       margin-left: 0;
       margin-right: -15px;
-    }
+
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+}
 
     .sec-title em {
       font-style: italic;
@@ -1513,12 +1478,12 @@
     }
 
     .sec-sub {
-      font-size: var(--font-md);
       color: var(--text2);
-      line-height: 1.75;
       max-width: 500px;
       margin-bottom: 50px
-    }
+
+  line-height: var(--lh-body-lg);
+}
 
     /* ═══ ABOUT ═══ */
     #about {
@@ -1544,16 +1509,17 @@
     }
 
     .about-text p {
-      font-size: 14.5px;
-      line-height: 1.85;
       color: var(--text2);
       margin-bottom: 14px
-    }
+
+  line-height: var(--lh-body);
+}
 
     html[lang="ar"] .about-text p {
-      font-size: 15px;
       line-height: 2
-    }
+
+  line-height: var(--lh-body);
+}
 
     .about-text strong {
       color: var(--accent)
@@ -1619,8 +1585,7 @@
     }
 
     .beyond-icon-wrap {
-      color: var(--accent);
-      font-size: 1.2rem;
+      color: var(--accent);
       line-height: 1;
       display: flex;
       align-items: center;
@@ -1634,8 +1599,7 @@
     }
 
     .beyond-text-wrap {
-      color: var(--text);
-      font-size: 0.95rem;
+      color: var(--text);
       line-height: 1.5;
       flex: 1;
     }
@@ -1651,7 +1615,6 @@
 
     .tag-spec {
       font-family: 'DM Mono', monospace;
-      font-size: 0.85rem;
       padding: 2px 6px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1659,12 +1622,18 @@
       white-space: nowrap;
       margin: 0 var(--space-1);
       display: inline-block;
-    }
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
+}
 
     html[data-theme="light"] .tag-spec {
       background: rgba(0, 0, 0, 0.03);
       border: 1px solid rgba(0, 0, 0, 0.06);
-    }
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
+}
 
     .tag-spec.depi {
       color: var(--amber);
@@ -1725,8 +1694,7 @@
       direction: rtl;
     }
 
-    .trait-icon {
-      font-size: 17px;
+    .trait-icon {
       flex-shrink: 0
     }
 
@@ -1750,28 +1718,17 @@
       transform: translate(3px, -3px);
     }
 
-    .trait-t {
-      font-size: var(--font-sm);
+    .trait-t {
       font-weight: 600;
       margin-bottom: 2px
     }
 
-    .trait-b {
-      font-size: 11.5px;
+    .trait-b {
       color: var(--text2);
       line-height: 1.45
     }
 
-    html[lang="ar"] .trait-t {
-      font-size: 13px
-    }
-
-    html[lang="ar"] .trait-b {
-      font-size: 12px
-    }
-
-    .ai-item {
-      background: var(--card);
+    html[lang="ar"] .trait-t {
       border: 1px solid var(--brd2);
       border-radius: 10px;
       padding: var(--space-3) 15px;
@@ -2053,7 +2010,9 @@ html[lang="ar"] .card-footer {
 
     html[data-theme="light"] .card-title {
       text-shadow: none;
-    }
+
+  line-height: var(--lh-h2);
+}
 
 
 
@@ -2061,9 +2020,9 @@ html[lang="ar"] .card-footer {
 
     html[lang="ar"] .card-title {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: 18px;
-    }
+
+  line-height: var(--lh-h2);
+}
 
     /* Sub-Skills Stack */
 
@@ -2123,8 +2082,7 @@ html[lang="ar"] .card-footer {
     }
 
     html[lang="ar"] .subskill-item span {
-      font-family: "Cairo", sans-serif;
-      font-size: var(--font-sm);
+      font-family: "Cairo", sans-serif;
     }
 
     /* Footer: Progress Section */
@@ -2175,7 +2133,6 @@ html[lang="ar"] .card-footer {
 
     .progress-percent {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: var(--font-xl);
       font-weight: var(--font-weight-black);
       font-style: italic;
       color: rgb(var(--glow-color));
@@ -2183,11 +2140,17 @@ html[lang="ar"] .card-footer {
       flex-shrink: 0;
       min-width: 36px;
       text-align: right;
-    }
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
+}
 
     html[dir="rtl"] .progress-percent {
       text-align: left;
-    }
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
+}
 
     /* ═══ EXPERIENCE ═══ */
     #experience {
@@ -2351,16 +2314,22 @@ html[lang="ar"] .card-footer {
       }
       .exp-role {
         order: -1;
-      }
+
+  line-height: var(--lh-h2);
+}
       .exp-period {
         order: 0;
         margin-top: var(--space-1);
         margin-bottom: var(--space-1);
         width: 100%;
-      }
+
+  line-height: var(--lh-body-sm);
+}
       .exp-company {
         order: 1;
-      }
+
+  line-height: var(--lh-h3);
+}
     }
 
     /* ═══ APPLY TOKENS ═══ */
@@ -2507,34 +2476,35 @@ html[lang="ar"] .card-footer {
 
     .exp-role {
       font-family: var(--exp-role-font);
-      font-size: var(--exp-role-size);
       font-weight: var(--font-weight-black);
       text-transform: uppercase;
-      letter-spacing: var(--exp-role-spacing);
       color: var(--exp-role-color);
-      line-height: 1.2;
       word-wrap: break-word;
       word-break: break-word;
       hyphens: auto;
-    }
+
+  line-height: var(--lh-h2);
+}
 
     .exp-company {
-      font-size: 13px;
       color: var(--exp-company-color);
       font-weight: var(--font-weight-medium);
       margin-top: var(--space-1);
-    }
+
+  line-height: var(--lh-h3);
+}
 
     .exp-period {
       font-family: var(--exp-period-font);
-      font-size: var(--exp-period-size);
       font-weight: 600;
       color: var(--exp-period-color);
       margin-bottom: 6px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
+
+  line-height: var(--lh-body-sm);
+}
 
     .exp-period-icon {
       width: 13px;
@@ -2543,12 +2513,12 @@ html[lang="ar"] .card-footer {
     }
 
     .exp-desc {
-      font-size: 13.5px;
       color: var(--exp-desc-color);
-      line-height: var(--exp-desc-lh);
       margin-bottom: 14px;
       text-align: var(--exp-text-align);
-    }
+
+  line-height: var(--lh-body);
+}
 
     .exp-bullets {
       display: flex;
@@ -2558,8 +2528,7 @@ html[lang="ar"] .card-footer {
 
     .exp-bullet {
       display: flex;
-      gap: 10px;
-      font-size: 13px;
+      gap: 10px;
       color: var(--exp-bullet-color);
       line-height: 1.5;
       align-items: flex-start;
@@ -2746,22 +2715,23 @@ html[lang="ar"] .card-footer {
 
     .edu-degree {
       font-family: var(--edu-degree-font);
-      font-size: var(--edu-degree-size);
       font-weight: var(--font-weight-black);
       text-transform: uppercase;
-      letter-spacing: var(--edu-degree-spacing);
       margin-bottom: 6px;
       color: var(--edu-degree-color);
       transition: color 0.3s ease;
-    }
+
+  line-height: var(--lh-h2);
+}
 
     .edu-school {
-      font-size: 15px;
       color: var(--accent);
       font-weight: 600;
       margin-bottom: 6px;
       margin-top: var(--space-1);
-    }
+
+  line-height: var(--lh-h3);
+}
 
     .edu-meta {
       display: flex;
@@ -2774,12 +2744,13 @@ html[lang="ar"] .card-footer {
 
     .edu-date {
       font-family: var(--edu-date-font);
-      font-size: var(--edu-date-size);
       color: var(--edu-date-color);
       display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
+
+  line-height: var(--lh-body-sm);
+}
 
     .edu-meta-icon {
       width: 13px;
@@ -2788,8 +2759,7 @@ html[lang="ar"] .card-footer {
     }
 
     .edu-track-badge {
-      font-family: var(--edu-badge-font);
-      font-size: var(--edu-badge-size);
+      font-family: var(--edu-badge-font);
       font-weight: 600;
       color: var(--edu-badge-color);
       background: var(--edu-badge-bg);
@@ -2801,8 +2771,7 @@ html[lang="ar"] .card-footer {
       gap: 5px;
     }
 
-    .edu-desc {
-      font-size: 1.05rem;
+    .edu-desc {
       color: var(--edu-desc-color);
       line-height: 1.7;
       border-inline-start: 4px solid var(--accent);
@@ -2899,8 +2868,7 @@ html[lang="ar"] .card-footer {
     }
 
     .edu-num {
-      font-family: "DM Mono", monospace;
-      font-size: 13px;
+      font-family: "DM Mono", monospace;
       font-weight: var(--font-weight-bold);
       color: var(--accent);
       background: var(--border-subtle);
@@ -2921,8 +2889,7 @@ html[lang="ar"] .card-footer {
     }
 
     .edu-col-title {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 21px;
+      font-family: "Barlow Condensed", sans-serif;
       font-weight: var(--font-weight-bold);
       color: var(--text-primary);
       text-transform: uppercase;
@@ -2935,8 +2902,7 @@ html[lang="ar"] .card-footer {
     }
 
     html[lang="ar"] .edu-col-title {
-      font-family: "Cairo", sans-serif;
-      font-size: 17px;
+      font-family: "Cairo", sans-serif;
       letter-spacing: 0;
     }
 
@@ -2949,8 +2915,7 @@ html[lang="ar"] .card-footer {
       background: var(--overlay-dim);
       border: 1px solid rgba(0, 255, 135, 0.25);
       color: var(--accent);
-      font-family: "DM Mono", monospace;
-      font-size: var(--font-xs);
+      font-family: "DM Mono", monospace;
       font-weight: var(--font-weight-bold);
       width: max-content;
     }
@@ -2962,8 +2927,7 @@ html[lang="ar"] .card-footer {
     }
 
     html[lang="ar"] .edu-mastery-pill {
-      font-family: "Cairo", sans-serif;
-      font-size: 10px;
+      font-family: "Cairo", sans-serif;
     }
 
     /* Sub-Categories & Progress Bars */
@@ -3000,8 +2964,7 @@ html[lang="ar"] .card-footer {
       align-items: center;
     }
 
-    .edu-sub-title {
-      font-size: 14.5px;
+    .edu-sub-title {
       font-weight: var(--font-weight-bold);
       color: rgba(255, 255, 255, 0.95);
       margin: 0;
@@ -3031,13 +2994,11 @@ html[lang="ar"] .card-footer {
     }
 
     html[lang="ar"] .edu-sub-title {
-      font-family: "Cairo", sans-serif;
-      font-size: 13.5px;
+      font-family: "Cairo", sans-serif;
     }
 
     .edu-sub-rating {
-      font-family: "DM Mono", monospace;
-      font-size: 11.5px;
+      font-family: "DM Mono", monospace;
       color: var(--accent);
       font-weight: var(--font-weight-bold);
     }
@@ -3084,7 +3045,6 @@ html[lang="ar"] .card-footer {
 
     .edu-tag {
       font-family: "DM Mono", monospace;
-      font-size: var(--font-xs);
       color: rgba(255, 255, 255, 0.85);
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -3092,12 +3052,17 @@ html[lang="ar"] .card-footer {
       border-radius: var(--radius-sm);
       transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
       cursor: default;
-    }
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
+}
 
     html[lang="ar"] .edu-tag {
       font-family: "Cairo", sans-serif;
-      font-size: 11.5px;
-    }
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
+}
 
     .edu-tag:hover {
       background: var(--overlay-dim);
@@ -3110,7 +3075,10 @@ html[lang="ar"] .card-footer {
       background: rgba(0, 0, 0, 0.02);
       border-color: rgba(0, 0, 0, 0.08);
       color: var(--text2);
-    }
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
+}
 
     html[data-theme="light"] .edu-tag:hover {
       background: rgba(5, 150, 93, 0.08);
@@ -3135,8 +3103,7 @@ html[lang="ar"] .card-footer {
     }
 
     .pf-btn {
-      font-family: "DM Mono", monospace;
-      font-size: 11px;
+      font-family: "DM Mono", monospace;
       padding: 7px 18px;
       border-radius: 20px;
       border: 1px solid var(--brd2);
@@ -3148,12 +3115,7 @@ html[lang="ar"] .card-footer {
 
     html[lang="ar"] .pf-btn {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: 12px
-    }
-
-    .pf-btn:hover {
-      border-color: var(--accent);
+      letter-spacing: 0;
       color: #ffffff;
       background: rgba(0, 255, 135, 0.05);
       transform: translateY(-2px);
@@ -3290,8 +3252,7 @@ html[lang="ar"] .card-footer {
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      font-family: "DM Mono", monospace;
-      font-size: 8px;
+      font-family: "DM Mono", monospace;
       color: rgba(255, 255, 255, 0.55);
       background: rgba(255, 255, 255, 0.05);
       padding: 2px 12px;
@@ -3362,8 +3323,7 @@ html[lang="ar"] .card-footer {
     }
 
     .proj-badge {
-      font-family: "DM Mono", monospace;
-      font-size: 9.5px;
+      font-family: "DM Mono", monospace;
       padding: 2px 8px;
       border-radius: var(--radius-xs);
       border: 1px solid var(--brd2);
@@ -3372,18 +3332,12 @@ html[lang="ar"] .card-footer {
     }
 
     html[lang="ar"] .proj-badge {
-      font-family: "Cairo", sans-serif;
-      font-size: 10px
-    }
-
-    .proj-badge.wip {
-      border-color: var(--amber);
+      font-family: "Cairo", sans-serif;
       color: var(--amber)
     }
 
     .proj-num {
-      font-family: "DM Mono", monospace;
-      font-size: 10px;
+      font-family: "DM Mono", monospace;
       color: var(--text3);
       margin-bottom: 5px;
       letter-spacing: 1px
@@ -3391,37 +3345,39 @@ html[lang="ar"] .card-footer {
 
     .proj-name {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 21px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: .5px;
       margin-bottom: 7px;
       line-height: 1.05
-    }
+
+  line-height: var(--lh-h3);
+}
 
     html[lang="ar"] .proj-name {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: 18px
-    }
+  line-height: var(--lh-h3);
+}
 
     .proj-desc {
-      font-size: 12.5px;
       color: rgba(255, 255, 255, 0.85);
       /* Increased contrast */
-      line-height: 1.6;
       flex: 1;
       margin-bottom: 13px
-    }
+
+  line-height: var(--lh-body);
+}
 
     html[data-theme="light"] .proj-desc {
       color: var(--text2);
-    }
+
+  line-height: var(--lh-body);
+}
 
     html[lang="ar"] .proj-desc {
-      font-size: 13px;
       line-height: 1.75
-    }
+
+  line-height: var(--lh-body);
+}
 
     .proj-tags {
       display: flex;
@@ -3436,32 +3392,43 @@ html[lang="ar"] .card-footer {
 
     .ptag {
       font-family: "DM Mono", monospace;
-      font-size: 10px;
       padding: 3px 8px;
       border-radius: 5px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.08);
       color: rgba(255, 255, 255, 0.8);
       transition: all 0.2s ease;
-    }
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
+}
 
     .proj-card:hover .ptag {
       border-color: rgba(0, 255, 135, 0.2);
       color: var(--accent);
       background: rgba(0, 255, 135, 0.03);
-    }
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
+}
 
     html[data-theme="light"] .ptag {
       background: rgba(0, 0, 0, 0.02);
       border-color: rgba(0, 0, 0, 0.06);
       color: rgba(0, 0, 0, 0.7);
-    }
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
+}
 
     html[data-theme="light"] .proj-card:hover .ptag {
       border-color: rgba(5, 150, 105, 0.2);
       color: var(--accent);
       background: rgba(5, 150, 105, 0.03);
-    }
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
+}
 
     .proj-links {
       display: flex;
@@ -3477,8 +3444,7 @@ html[lang="ar"] .card-footer {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: "DM Mono", monospace;
-      font-size: 10.5px;
+      font-family: "DM Mono", monospace;
       padding: 7px 14px;
       border-radius: var(--radius-sm);
       text-decoration: none;
@@ -3489,12 +3455,7 @@ html[lang="ar"] .card-footer {
 
     html[lang="ar"] .pl {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: 11px
-    }
-
-    .pl-gh {
-      border: 1px solid var(--brd);
+      letter-spacing: 0;
       background: rgba(0, 255, 135, 0.02);
       color: var(--text2);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
@@ -3651,8 +3612,7 @@ html[lang="ar"] .card-footer {
     }
 
     .modal-cat {
-      font-family: "DM Mono", monospace;
-      font-size: var(--font-xs);
+      font-family: "DM Mono", monospace;
       text-transform: uppercase;
       letter-spacing: 1.5px;
       color: var(--accent);
@@ -3661,39 +3621,42 @@ html[lang="ar"] .card-footer {
 
     .modal-title {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 32px;
       font-weight: 900;
       text-transform: uppercase;
       color: var(--text-primary);
-      line-height: 1.1;
-    }
+
+  line-height: var(--lh-h2);
+}
 
     html[lang="ar"] .modal-title {
       font-family: "Cairo", sans-serif;
-      font-size: 26px;
-    }
+
+  line-height: var(--lh-h2);
+}
 
     .modal-desc {
-      font-size: var(--font-md);
       color: rgba(255, 255, 255, 0.8);
-      line-height: 1.7;
-    }
+
+  line-height: var(--lh-body);
+}
 
     .modal-subtitle {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 18px;
       font-weight: var(--font-weight-bold);
       text-transform: uppercase;
       color: var(--text-primary);
       margin-top: 10px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       padding-bottom: 5px;
-    }
+
+  line-height: var(--lh-body-lg);
+}
 
     html[lang="ar"] .modal-subtitle {
       font-family: "Cairo", sans-serif;
-      font-size: var(--font-lg);
-    }
+
+  line-height: var(--lh-body-lg);
+}
 
     .modal-features {
       list-style: none;
@@ -3702,8 +3665,7 @@ html[lang="ar"] .card-footer {
       gap: var(--space-2);
     }
 
-    .modal-feature-item {
-      font-size: 13px;
+    .modal-feature-item {
       color: rgba(255, 255, 255, 0.7);
       display: flex;
       align-items: flex-start;
@@ -3725,8 +3687,7 @@ html[lang="ar"] .card-footer {
     }
 
     .modal-tag {
-      font-family: "DM Mono", monospace;
-      font-size: 10.5px;
+      font-family: "DM Mono", monospace;
       padding: var(--space-1) 10px;
       border-radius: 6px;
       background: rgba(255, 255, 255, 0.04);
@@ -3746,8 +3707,7 @@ html[lang="ar"] .card-footer {
       align-items: center;
       justify-content: center;
       gap: var(--space-2);
-      font-family: "DM Mono", monospace;
-      font-size: var(--font-xs);
+      font-family: "DM Mono", monospace;
       padding: 10px 22px;
       border-radius: var(--radius-sm);
       text-decoration: none;
@@ -3758,8 +3718,7 @@ html[lang="ar"] .card-footer {
     }
 
     html[lang="ar"] .m-cta-btn {
-      font-family: "Cairo", sans-serif;
-      font-size: 12px;
+      font-family: "Cairo", sans-serif;
     }
 
     .m-cta-primary {
@@ -3893,16 +3852,22 @@ html[lang="ar"] .card-footer {
 
     html[data-theme="light"] .modal-title {
       color: var(--color-primary-dark);
-    }
+
+  line-height: var(--lh-h2);
+}
 
     html[data-theme="light"] .modal-desc {
       color: #2c3e35;
-    }
+
+  line-height: var(--lh-body);
+}
 
     html[data-theme="light"] .modal-subtitle {
       color: var(--color-primary-dark);
       border-color: rgba(0, 0, 0, 0.08);
-    }
+
+  line-height: var(--lh-body-lg);
+}
 
     html[data-theme="light"] .modal-feature-item {
       color: #2c3e35;
@@ -4086,44 +4051,50 @@ html[lang="ar"] .card-footer {
 
     .serv-name {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 19px;
       font-weight: var(--font-weight-bold);
       text-transform: uppercase;
-      letter-spacing: .5px;
       margin-bottom: 10px;
       color: var(--text);
-    }
+
+  line-height: var(--lh-h2);
+}
 
     html[lang="ar"] .serv-name {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: 17px
-    }
+  line-height: var(--lh-h2);
+}
 
     .serv-desc {
-      font-size: 13.5px;
       color: rgba(255, 255, 255, 0.7);
-      line-height: 1.7;
       margin-bottom: var(--space-6);
       transition: color 0.3s ease;
-    }
+
+  line-height: var(--lh-body);
+}
 
     html[data-theme="light"] .serv-desc {
       color: rgba(0, 0, 0, 0.65);
-    }
+
+  line-height: var(--lh-body);
+}
 
     .serv-card:hover .serv-desc {
       color: rgba(255, 255, 255, 0.95);
-    }
+
+  line-height: var(--lh-body);
+}
 
     html[data-theme="light"] .serv-card:hover .serv-desc {
       color: rgba(0, 0, 0, 0.85);
-    }
+
+  line-height: var(--lh-body);
+}
 
     html[lang="ar"] .serv-desc {
-      font-size: 13px;
       line-height: 1.8
-    }
+
+  line-height: var(--lh-body);
+}
 
     .serv-cta {
       position: absolute;
@@ -4346,8 +4317,7 @@ html[lang="ar"] .card-footer {
       border: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 18px;
+      justify-content: center;
       color: rgba(255, 255, 255, 0.6);
       flex-shrink: 0;
       overflow: hidden;
@@ -4431,8 +4401,7 @@ html[lang="ar"] .card-footer {
     }
 
     .cl-label {
-      font-family: "DM Mono", monospace;
-      font-size: 10px;
+      font-family: "DM Mono", monospace;
       color: var(--text3);
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -4441,20 +4410,14 @@ html[lang="ar"] .card-footer {
 
     html[lang="ar"] .cl-label {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: var(--font-xs)
-    }
-
-    .cl-val {
-      font-size: 13.5px;
+      letter-spacing: 0;
       font-weight: 600
     }
 
     .cl-arr {
       margin-inline-start: auto;
       color: var(--text3);
-      transition: transform .18s, color .18s;
-      font-size: var(--font-lg);
+      transition: transform .18s, color .18s;
       flex-shrink: 0
     }
 
@@ -4480,8 +4443,7 @@ html[lang="ar"] .card-footer {
     }
 
     .cf-label {
-      font-family: "DM Mono", monospace;
-      font-size: var(--font-xs);
+      font-family: "DM Mono", monospace;
       color: var(--text2);
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -4491,16 +4453,7 @@ html[lang="ar"] .card-footer {
 
     html[lang="ar"] .cf-label {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: 12px
-    }
-
-
-
-
-
-    html[lang="ar"] .cf-input {
-      font-family: "Cairo", sans-serif;
+      letter-spacing: 0;
       text-align: right
     }
 
@@ -4525,8 +4478,7 @@ html[lang="ar"] .card-footer {
       box-shadow: var(--input-shadow);
       border-radius: 10px;
       padding: var(--space-3) var(--space-4);
-      font-family: "Sora", sans-serif;
-      font-size: 13.5px;
+      font-family: "Sora", sans-serif;
       color: var(--input-color);
       outline: none;
       transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -4584,8 +4536,7 @@ html[lang="ar"] .card-footer {
       border: none;
       border-radius: 10px;
       padding: 14px 28px;
-      font-family: "DM Mono", monospace;
-      font-size: 13px;
+      font-family: "DM Mono", monospace;
       font-weight: var(--font-weight-bold);
       letter-spacing: 0.5px;
       text-transform: uppercase;
@@ -4600,12 +4551,7 @@ html[lang="ar"] .card-footer {
 
     html[lang="ar"] .cf-submit {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: 13px
-    }
-
-    .cf-submit:hover {
-      background: var(--accent2);
+      letter-spacing: 0;
       color: var(--text-primary);
       transform: translateY(-3px);
       box-shadow: 0 8px 24px rgba(0, 255, 135, 0.3);
@@ -4628,8 +4574,7 @@ html[lang="ar"] .card-footer {
 
     /* ═══ VALIDATION ERRORS ═══ */
     .cf-error {
-      font-family: "DM Mono", monospace;
-      font-size: var(--font-xs);
+      font-family: "DM Mono", monospace;
       color: var(--color-danger);
       margin-top: 5px;
       display: none;
@@ -4640,8 +4585,7 @@ html[lang="ar"] .card-footer {
     }
 
     html[lang="ar"] .cf-error {
-      font-family: "Cairo", sans-serif;
-      font-size: 12px;
+      font-family: "Cairo", sans-serif;
       letter-spacing: 0
     }
 
@@ -4674,8 +4618,7 @@ html[lang="ar"] .card-footer {
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 10px;
       padding: var(--space-3) 10px;
-      font-family: "DM Mono", monospace;
-      font-size: 13px;
+      font-family: "DM Mono", monospace;
       color: var(--text-primary);
       cursor: pointer;
       transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -4692,8 +4635,7 @@ html[lang="ar"] .card-footer {
       border-color: var(--accent);
     }
 
-    .cc-selected .cc-flag {
-      font-size: 18px;
+    .cc-selected .cc-flag {
       line-height: 1;
     }
 
@@ -4702,8 +4644,7 @@ html[lang="ar"] .card-footer {
       font-weight: var(--font-weight-medium);
     }
 
-    .cc-selected .cc-arrow {
-      font-size: 10px;
+    .cc-selected .cc-arrow {
       opacity: 0.5;
       transition: transform 0.3s ease;
     }
@@ -4760,8 +4701,7 @@ html[lang="ar"] .card-footer {
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-sm);
       color: var(--text-primary);
-      font-family: "DM Mono", monospace;
-      font-size: 12px;
+      font-family: "DM Mono", monospace;
       outline: none;
       transition: border-color 0.2s;
     }
@@ -4807,8 +4747,7 @@ html[lang="ar"] .card-footer {
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: background 0.15s;
-      font-family: "DM Mono", monospace;
-      font-size: 12px;
+      font-family: "DM Mono", monospace;
       color: var(--text2);
     }
 
@@ -4826,8 +4765,7 @@ html[lang="ar"] .card-footer {
       color: var(--accent);
     }
 
-    .cc-option .cc-o-flag {
-      font-size: var(--font-lg);
+    .cc-option .cc-o-flag {
       line-height: 1;
     }
 
@@ -4840,16 +4778,14 @@ html[lang="ar"] .card-footer {
 
     .cc-option .cc-o-code {
       color: var(--accent);
-      font-weight: 600;
-      font-size: var(--font-xs);
+      font-weight: 600;
     }
 
     .cc-no-result {
       padding: var(--space-4) 10px;
       text-align: center;
       color: var(--text3);
-      font-family: "DM Mono", monospace;
-      font-size: var(--font-xs);
+      font-family: "DM Mono", monospace;
     }
 
     /* Success Card Styles */
@@ -4889,8 +4825,7 @@ html[lang="ar"] .card-footer {
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--accent);
-      font-size: 28px;
+      color: var(--accent);
       margin-bottom: var(--space-2);
     }
 
@@ -4901,8 +4836,7 @@ html[lang="ar"] .card-footer {
     }
 
     .success-title {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 24px;
+      font-family: "Barlow Condensed", sans-serif;
       font-weight: var(--font-weight-black);
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -4914,8 +4848,7 @@ html[lang="ar"] .card-footer {
       letter-spacing: 0;
     }
 
-    .success-msg {
-      font-size: var(--font-md);
+    .success-msg {
       color: var(--text2);
       line-height: 1.6;
       max-width: 320px;
@@ -5037,22 +4970,20 @@ html[lang="ar"] .card-footer {
 
     .fl-name {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 17px;
       font-weight: var(--font-weight-bold);
       text-transform: uppercase;
-      letter-spacing: .5px;
       color: var(--text)
-    }
+
+  line-height: var(--lh-h3);
+}
 
     html[lang="ar"] .fl-name {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: var(--font-lg)
-    }
+  line-height: var(--lh-h3);
+}
 
     .fl-cat {
-      font-family: "DM Mono", monospace;
-      font-size: var(--font-xs);
+      font-family: "DM Mono", monospace;
       color: rgba(255, 255, 255, 0.65);
       letter-spacing: .5px;
       transition: color 0.3s ease;
@@ -5068,12 +4999,7 @@ html[lang="ar"] .card-footer {
 
     html[lang="ar"] .fl-cat {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: var(--font-xs)
-    }
-
-    .fl-arr {
-      font-size: var(--font-md);
+      letter-spacing: 0;
       color: var(--accent);
       font-family: "DM Mono", monospace;
       letter-spacing: .5px;
@@ -5126,7 +5052,6 @@ html[lang="ar"] .card-footer {
 
     .cta-title {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: clamp(38px, 5vw, 64px);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: -1px;
@@ -5137,12 +5062,7 @@ html[lang="ar"] .card-footer {
     html[lang="ar"] .cta-title {
       font-family: "Cairo", sans-serif;
       letter-spacing: 0;
-      line-height: 1.4;
-      font-size: clamp(30px, 4.5vw, 54px)
-    }
-
-    .cta-title em {
-      font-style: italic;
+      line-height: 1.4;
       color: var(--accent);
       position: relative;
       display: inline-block;
@@ -5178,8 +5098,7 @@ html[lang="ar"] .card-footer {
       }
     }
 
-    .cta-sub {
-      font-size: 14.5px;
+    .cta-sub {
       color: var(--text);
       opacity: 0.85;
       line-height: 1.72;
@@ -5187,8 +5106,7 @@ html[lang="ar"] .card-footer {
     }
 
     html[lang="ar"] .cta-sub {
-      font-family: "Cairo", sans-serif;
-      font-size: 15px;
+      font-family: "Cairo", sans-serif;
       line-height: 1.9
     }
 
@@ -5229,8 +5147,7 @@ html[lang="ar"] .card-footer {
     }
 
     .foot-logo {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 15px;
+      font-family: "Barlow Condensed", sans-serif;
       font-weight: var(--font-weight-black);
       letter-spacing: 1.2px;
       text-transform: uppercase;
@@ -5253,16 +5170,16 @@ html[lang="ar"] .card-footer {
 
     .foot-copy {
       font-family: "DM Mono", monospace;
-      font-size: var(--font-xs);
       color: var(--text3);
       letter-spacing: .5px
-    }
+
+  line-height: var(--lh-body);
+}
 
     html[lang="ar"] .foot-copy {
       font-family: "Cairo", sans-serif;
-      letter-spacing: 0;
-      font-size: 12px
-    }
+  line-height: var(--lh-body);
+}
 
     .foot-links {
       display: flex;
@@ -5271,7 +5188,6 @@ html[lang="ar"] .card-footer {
 
     .foot-link {
       font-family: "DM Mono", monospace;
-      font-size: 11.5px;
       font-weight: var(--font-weight-medium);
       color: var(--text3);
       text-decoration: none;
@@ -5281,13 +5197,16 @@ html[lang="ar"] .card-footer {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
+
+  line-height: var(--lh-body-sm);
+}
 
     html[lang="ar"] .foot-link {
       font-family: "Cairo", sans-serif;
-      font-size: 12px;
       letter-spacing: 0
-    }
+
+  line-height: var(--lh-body-sm);
+}
 
     .foot-link::after {
       content: "";
@@ -5659,7 +5578,10 @@ html[lang="ar"] .card-footer {
 
     html[data-theme="light"] .hname {
       color: var(--text);
-    }
+
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+}
 
     html[data-theme="light"] .hname em {
       color: var(--accent);
@@ -5671,7 +5593,9 @@ html[lang="ar"] .card-footer {
 
     html[data-theme="light"] .hero-desc {
       color: var(--text2);
-    }
+
+  line-height: var(--lh-body-lg);
+}
 
     html[data-theme="light"] .hero-desc strong {
       color: var(--text);
@@ -5693,11 +5617,16 @@ html[lang="ar"] .card-footer {
 
     html[data-theme="light"] .sec-title {
       color: var(--text);
-    }
+
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+}
 
     html[data-theme="light"] .sec-sub {
       color: var(--text2);
-    }
+
+  line-height: var(--lh-body-lg);
+}
 
     html[data-theme="light"] .btn-s {
       background: var(--accent);
@@ -6100,8 +6029,7 @@ html[lang="ar"] .card-footer {
     }
 
     .subskill-item span {
-      font-family: "DM Mono", monospace;
-      font-size: 11.5px;
+      font-family: "DM Mono", monospace;
       font-weight: var(--font-weight-medium);
       white-space: nowrap;
       overflow: hidden;
@@ -6291,17 +6219,17 @@ html[lang="ar"] .card-footer {
 
     .card-title {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 19px;
       font-weight: var(--font-weight-bold);
       text-transform: uppercase;
-      letter-spacing: 1.5px;
       color: var(--text);
       margin: 0;
       transition: text-shadow 0.3s ease, transform 0.3s ease;
       
       text-shadow: var(--title-shadow, 0 2px 4px rgba(0, 0, 0, 0.4));
       transform: var(--title-transform, translateZ(0));
-    }
+
+  line-height: var(--lh-h2);
+}
     
     .card-footer {
       display: flex;
@@ -6439,18 +6367,15 @@ html[dir="rtl"] .cc-dropdown {
   }
 
   .nl {
-    padding: 5px 10px;
-    font-size: 11px;
+    padding: 5px 10px;
   }
 
   .nav-cta {
-    padding: 5px 12px;
-    font-size: 11px;
+    padding: 5px 12px;
   }
 
   .lang-toggle {
-    padding: 5px 10px;
-    font-size: 11px;
+    padding: 5px 10px;
   }
 }
 
@@ -6537,8 +6462,7 @@ html[data-theme="light"] .nav-mobile {
   justify-content: flex-start;
   text-align: start;
   padding: var(--space-3) 14px;
-  border-radius: var(--radius-sm);
-  font-size: 13px;
+  border-radius: var(--radius-sm);
 }
 
 .nav-mobile .nl.act {
@@ -6554,8 +6478,7 @@ html[data-theme="light"] .nav-mobile {
   padding-top: var(--space-3);
 }
 
-html[lang="ar"] .nav-mobile .nl {
-  font-size: 14px;
+html[lang="ar"] .nav-mobile .nl {
 }
 
 .nav-backdrop {
@@ -6604,8 +6527,7 @@ html[data-theme="light"] .nav-backdrop {
   border-radius: var(--radius-sm);
   background: rgba(255, 77, 106, 0.08);
   background: color-mix(in srgb, var(--color-danger) 8%, transparent);
-  color: var(--color-danger);
-  font-size: 13px;
+  color: var(--color-danger);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -6630,8 +6552,7 @@ html[data-theme="light"] .nav-backdrop {
   border-radius: var(--radius-sm);
   background: var(--color-danger);
   color: #ffffff;
-  font-family: "DM Mono", monospace;
-  font-size: 12px;
+  font-family: "DM Mono", monospace;
   font-weight: 700;
   transition: opacity 0.2s ease;
 }
@@ -6645,8 +6566,7 @@ html[data-theme="light"] .nav-backdrop {
   border: 1px solid var(--brd2);
   border-radius: var(--radius-sm);
   color: var(--accent);
-  font-family: "DM Mono", monospace;
-  font-size: 12px;
+  font-family: "DM Mono", monospace;
   font-weight: 600;
   text-decoration: none;
   transition: border-color 0.2s ease, background-color 0.2s ease;
@@ -6691,8 +6611,7 @@ html[data-theme="light"] .nav-backdrop {
 
   .nav-logo {
     flex-shrink: 1;
-    min-width: 0;
-    font-size: 18px;
+    min-width: 0;
   }
 
   .nav-right {
@@ -6729,8 +6648,7 @@ html[data-theme="light"] .nav-backdrop {
 }
 
 @media (max-width: 390px) {
-  .nav-logo {
-    font-size: 17px;
+  .nav-logo {
     gap: var(--space-1);
   }
 
@@ -6833,6 +6751,9 @@ html[data-theme="light"] .nav-backdrop {
   direction: ltr;
   transition: transform var(--duration-slow) var(--ease-emphasized);
   will-change: transform;
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
 }
 
 .cert-card {
@@ -6892,16 +6813,18 @@ html[data-theme="light"] .nav-backdrop {
   border: 1px solid var(--brd2);
   border-radius: var(--radius-full);
   color: var(--accent);
-  font-size: 10px;
   font-weight: var(--font-weight-bold);
-  letter-spacing: 0.05em;
   text-transform: uppercase;
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
 }
 
 .cert-count {
   color: var(--muted);
-  font-size: var(--font-xs);
-  letter-spacing: 0.08em;
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
 }
 
 .cert-issuer {
@@ -6910,9 +6833,10 @@ html[data-theme="light"] .nav-backdrop {
   gap: var(--space-2);
   margin-bottom: var(--space-3);
   color: var(--text);
-  font-size: var(--font-sm);
   font-weight: var(--font-weight-bold);
-  letter-spacing: 0.1em;
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
 }
 
 .cert-issuer svg,
@@ -6933,7 +6857,6 @@ html[data-theme="light"] .nav-backdrop {
   margin: 0;
   color: var(--text);
   font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(32px, 4vw, 46px);
   font-weight: var(--font-weight-black);
   letter-spacing: -0.03em;
   line-height: 0.98;
@@ -6943,8 +6866,7 @@ html[data-theme="light"] .nav-backdrop {
 .cert-card p {
   max-width: 58ch;
   margin: var(--space-5) 0 auto;
-  color: var(--muted);
-  font-size: var(--font-md);
+  color: var(--muted);
   line-height: 1.75;
 }
 
@@ -6955,7 +6877,9 @@ html[data-theme="light"] .nav-backdrop {
   padding-top: var(--space-4);
   border-top: 1px solid var(--brd2);
   color: var(--muted);
-  font-size: var(--font-xs);
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
 }
 
 .cert-meta span {
@@ -6976,8 +6900,7 @@ html[data-theme="light"] .nav-backdrop {
   gap: var(--space-2);
   margin-top: var(--space-5);
   color: var(--accent);
-  font-family: "DM Mono", monospace;
-  font-size: var(--font-sm);
+  font-family: "DM Mono", monospace;
   font-weight: var(--font-weight-bold);
   text-decoration: none;
   transition: color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
@@ -7080,7 +7003,6 @@ html[data-theme="light"] .nav-backdrop {
   margin: 0;
   color: var(--text);
   font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(28px, 4vw, 38px);
   font-weight: var(--font-weight-black);
   letter-spacing: -0.02em;
   line-height: 1;
@@ -7090,8 +7012,7 @@ html[data-theme="light"] .nav-backdrop {
 .testimonial-note p {
   max-width: 62ch;
   margin: var(--space-4) 0 0;
-  color: var(--muted);
-  font-size: var(--font-md);
+  color: var(--muted);
   line-height: 1.75;
 }
 
@@ -7129,20 +7050,17 @@ html[dir="rtl"] .cert-next svg {
   }
 
   .cta-title {
-    font-size: clamp(36px, 14vw, 52px);
     line-height: 0.96;
     overflow-wrap: anywhere;
   }
 
   html[lang="ar"] .cta-title {
-    font-size: clamp(28px, 10vw, 42px);
     line-height: 1.35;
   }
 
   .cta-sub {
     max-width: 34rem;
-    margin: 0 auto var(--space-6);
-    font-size: var(--font-md);
+    margin: 0 auto var(--space-6);
   }
 
   .cta-btns {
@@ -7168,7 +7086,10 @@ html[dir="rtl"] .cert-next svg {
 
   .cert-track {
     gap: 0;
-  }
+
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
+}
 
   .cert-card {
     flex-basis: 100%;
@@ -7179,11 +7100,9 @@ html[dir="rtl"] .cert-next svg {
 
   .cert-card h3 {
     max-width: 100%;
-    font-size: clamp(30px, 10vw, 38px);
   }
 
-  .cert-card p {
-    font-size: var(--font-sm);
+  .cert-card p {
   }
 
   .cert-controls {
@@ -7240,14 +7159,16 @@ html[dir="rtl"] .cert-next svg {
 
 @media (max-width: 600px) {
   #contact .sec-title {
-    font-size: clamp(42px, 14vw, 56px);
-    line-height: 0.96;
-  }
+
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+}
 
   html[lang="ar"] #contact .sec-title {
-    font-size: clamp(30px, 10vw, 42px);
-    line-height: 1.35;
-  }
+
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+}
 
   .contact-grid {
     gap: var(--space-7);
@@ -7277,26 +7198,22 @@ html[dir="rtl"] .cert-next svg {
   }
 
   .cl-label {
-    margin-bottom: 2px;
-    font-size: 9px;
+    margin-bottom: 2px;
     letter-spacing: 0.08em;
   }
 
-  html[lang="ar"] .cl-label {
-    font-size: 10px;
+  html[lang="ar"] .cl-label {
   }
 
   .cl-val {
-    overflow: hidden;
-    font-size: 12.5px;
+    overflow: hidden;
     line-height: 1.35;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .cl-arr {
-    padding: var(--space-2);
-    font-size: 18px;
+    padding: var(--space-2);
   }
 
   .cf {
@@ -7304,19 +7221,16 @@ html[dir="rtl"] .cert-next svg {
   }
 
   .cf-label {
-    margin-bottom: var(--space-2);
-    font-size: 10px;
+    margin-bottom: var(--space-2);
   }
 
-  html[lang="ar"] .cf-label {
-    font-size: 11px;
+  html[lang="ar"] .cf-label {
   }
 
   .cf-input {
     min-height: 48px;
     padding: 12px var(--space-3);
-    border-radius: var(--radius-sm);
-    font-size: 16px;
+    border-radius: var(--radius-sm);
   }
 
   textarea.cf-input {
@@ -7335,12 +7249,10 @@ html[dir="rtl"] .cert-next svg {
 
   .cc-selected {
     min-height: 48px;
-    padding: 12px var(--space-2);
-    font-size: 12px;
+    padding: 12px var(--space-2);
   }
 
-  .cc-selected .cc-flag {
-    font-size: 17px;
+  .cc-selected .cc-flag {
   }
 
   .cc-dropdown {
@@ -7354,8 +7266,7 @@ html[dir="rtl"] .cert-next svg {
     min-height: 52px;
     align-self: stretch;
     padding: var(--space-3) var(--space-5);
-    border-radius: var(--radius-sm);
-    font-size: 12px;
+    border-radius: var(--radius-sm);
   }
 
   html[dir="rtl"] .cf-submit {
@@ -7363,15 +7274,13 @@ html[dir="rtl"] .cert-next svg {
   }
 
   .cf-error {
-    align-items: flex-start;
-    font-size: 10px;
+    align-items: flex-start;
     line-height: 1.45;
   }
 
   .cf-send-error {
     margin-top: var(--space-3);
-    padding: var(--space-3);
-    font-size: 12px;
+    padding: var(--space-3);
   }
 
   .cf-send-error-actions {
@@ -7385,16 +7294,17 @@ html[dir="rtl"] .cert-next svg {
     min-height: 40px;
     align-items: center;
     justify-content: center;
-    padding-inline: var(--space-2);
-    font-size: 11px;
+    padding-inline: var(--space-2);
     text-align: center;
   }
 }
 
 @media (max-width: 390px) {
   #contact .sec-title {
-    font-size: clamp(38px, 13vw, 48px);
-  }
+
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+}
 
   .cl {
     min-height: 64px;
@@ -7413,13 +7323,11 @@ html[dir="rtl"] .cert-next svg {
     height: 18px;
   }
 
-  .cl-val {
-    font-size: 12px;
+  .cl-val {
   }
 
   .cl-arr {
-    padding: 6px;
-    font-size: 16px;
+    padding: 6px;
   }
 
   .cc-wrapper {
@@ -7449,7 +7357,6 @@ html[lang="ar"] .modal-desc,
 html[lang="ar"] .testimonial-note p,
 html[lang="ar"] .cert-card p {
   font-family: var(--font-arabic-marketing);
-  font-size: clamp(0.9375rem, 1.25vw + 0.7rem, 1.0625rem);
   line-height: 1.95;
 }
 
@@ -7468,34 +7375,41 @@ html[lang="ar"] .cta-title > .reveal + .reveal {
 html[lang="ar"] #certifications .sec-title {
   margin-inline: 0;
   padding-inline: 0;
-  font-size: clamp(30px, 3.7vw, 46px);
-  line-height: 1.5;
+
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
 }
 
 html[lang="ar"] .edu-degree {
   font-family: var(--font-arabic-marketing);
-  line-height: 1.55;
   margin-bottom: var(--space-3);
   text-transform: none;
+
+  line-height: var(--lh-h2);
 }
 
 @media (min-width: 840px) {
   .sec-sub--single-line {
     max-width: none;
     white-space: nowrap;
-  }
+
+  line-height: var(--lh-body-lg);
+}
 }
 
 @media (max-width: 839px) {
   .sec-sub--single-line {
     max-width: 40rem;
     white-space: normal;
-  }
+
+  line-height: var(--lh-body-lg);
+}
 
   html[lang="ar"] #certifications .sec-title {
-    font-size: clamp(28px, 7vw, 38px);
-    line-height: 1.45;
-  }
+
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+}
 }
 
 /* Logos use a stable, neutral stage. Brand marks are never cropped or dimmed. */
@@ -7531,14 +7445,14 @@ html[lang="ar"] .edu-degree {
 }
 
 .proj-card .proj-desc {
-  font-size: 12px;
-  line-height: 1.6;
+
+  line-height: var(--lh-body);
 }
 
 html[lang="ar"] .proj-card .proj-desc {
   font-family: var(--font-arabic-marketing);
-  font-size: 12.5px;
-  line-height: 1.8;
+
+  line-height: var(--lh-body);
 }
 
 @media (max-width: 600px) {
@@ -7554,8 +7468,9 @@ html[lang="ar"] .proj-card .proj-desc {
 
   .proj-card .proj-desc,
   html[lang="ar"] .proj-card .proj-desc {
-    font-size: 12px;
-  }
+
+  line-height: var(--lh-body);
+}
 }
 
 /* ════════════════ INTEGRATED CINEMATIC SPLASH ════════════════ */
@@ -7766,7 +7681,6 @@ html[data-theme="light"] .vapor-cloud {
   z-index: 3;
   color: var(--text);
   font-family: "Barlow Condensed", sans-serif;
-  font-size: clamp(20px, 3.2vmin, 34px);
   font-weight: var(--font-weight-black);
   letter-spacing: 0.19em;
   line-height: 1;
@@ -8026,7 +7940,6 @@ html[data-theme="light"] .splash-sweep {
 
   .splash-wordmark {
     top: calc(50% + clamp(92px, 24vmin, 120px));
-    font-size: clamp(18px, 5.5vmin, 26px);
   }
 
   .vapor-cloud {

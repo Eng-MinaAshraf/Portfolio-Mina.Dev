@@ -1,0 +1,14 @@
+# Mina Ashraf — Full-Stack .NET & Flutter Developer
+> Portfolio of a Full-Stack developer specialized in ASP.NET Core, Flutter, and data-driven web apps, based in Egypt.
+
+## Key Sections
+- About: /#about
+- Skills: /#skills
+- Experience: /#experience
+- Projects: /#projects
+- Contact: /#contact
+
+## Notable Projects
+- Dental-ERP (Next.js, Prisma, MySQL)
+- Tabibak (Full-Stack Healthcare Booking System)
+- AqarX (ASP.NET MVC Real Estate Platform)

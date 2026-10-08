@@ -179,14 +179,12 @@ async function saveAP(ps) {
   if (useSupabase && SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
     try {
       // Supabase UPSERT (requires matching schema and primary key)
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/projects`, {
+      const res = await fetch(`/api/admin-proxy?path=projects`, {
         method: 'POST',
         headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'x-admin-pass': adminPassMemory,
           'Content-Type': 'application/json',
-          'Prefer': 'resolution=merge-duplicates',
-          'x-admin-pass': adminPassMemory
+          'Prefer': 'resolution=merge-duplicates'
         },
         body: JSON.stringify(ps)
       });
@@ -328,11 +326,9 @@ async function adminDelete(id) {
   
   if (useSupabase && SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
     try {
-      await fetch(SUPABASE_URL + '/rest/v1/projects?id=eq.' + id, {
+      await fetch(`/api/admin-proxy?path=projects&id=${id}`, {
         method: 'DELETE',
         headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY,
           'x-admin-pass': adminPassMemory
         }
       });
@@ -598,11 +594,9 @@ async function getTableData(table, fallbackKey) {
 async function saveTableData(table, fallbackKey, items) {
   if (useSupabase && SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
     try {
-      await fetch(SUPABASE_URL + '/rest/v1/' + table, {
+      await fetch(`/api/admin-proxy?path=${table}`, {
         method: 'POST',
         headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY,
           'Content-Type': 'application/json',
           'Prefer': 'resolution=merge-duplicates',
           'x-admin-pass': adminPassMemory
@@ -619,11 +613,9 @@ async function saveTableData(table, fallbackKey, items) {
 async function deleteTableItem(table, id) {
   if (useSupabase && SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
     try {
-      await fetch(SUPABASE_URL + '/rest/v1/' + table + '?id=eq.' + id, {
+      await fetch(`/api/admin-proxy?path=${table}&id=${id}`, {
         method: 'DELETE',
         headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY,
           'x-admin-pass': adminPassMemory
         }
       });

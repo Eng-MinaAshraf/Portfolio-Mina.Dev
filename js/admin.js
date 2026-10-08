@@ -452,7 +452,7 @@ async function renderExtraProjects() {
     }
     descText.dataset.en = descEnSafe;
     descText.dataset.ar = descArSafe;
-    descText.innerHTML = (document.documentElement.dir === 'rtl') ? descArSafe : descEnSafe;
+    descText.innerHTML = DOMPurify.sanitize((document.documentElement.dir === 'rtl') ? descArSafe : descEnSafe);
 
     const tagsContainer = clone.querySelector('.tags-container');
     (p.tags || []).forEach(t => {
@@ -919,7 +919,7 @@ async function renderExtraExperiences() {
       ).join('') + '</div>';
     }
 
-    item.innerHTML = `
+    item.innerHTML = DOMPurify.sanitize(`
       <div class="exp-dot"></div>
       <div class="exp-card">
         <div class="exp-head">
@@ -976,7 +976,7 @@ async function renderExtraSkills() {
       iconHtml = `<i data-lucide="${esc(p.icon || 'code')}"></i>`;
     }
     
-    li.innerHTML = `<div class="skill-name">${iconHtml}<span>${esc(p.name)}</span></div>`;
+    li.innerHTML = DOMPurify.sanitize(`<div class="skill-name">${iconHtml}<span>${esc(p.name)}</span></div>`);
     list.appendChild(li);
   });
   if (window.lucide) lucide.createIcons();
@@ -1012,7 +1012,7 @@ async function renderExtraCertificates() {
     card.setAttribute('aria-roledescription', 'slide');
     card.setAttribute('aria-label', p.title);
     
-    card.innerHTML = `
+    card.innerHTML = DOMPurify.sanitize(`
       <div class="cert-img-wrap">
         <img src="${esc(p.img || 'https://via.placeholder.com/600x400')}" alt="${esc(p.title)}" class="cert-img" loading="lazy">
         <div class="cert-glow"></div>

@@ -5,8 +5,8 @@
 
 | # | ID | P | Title (short) | Status | Commit | Evidence | Notes |
 |---|-----|---|---------------|--------|--------|----------|-------|
-| 1 | PERF-001 | P0 | Splash blocks LCP ≥7s | PARTIAL | — | — | Owner decided on Option A: render content behind splash without blocking. Implementation pending. |
-| 2 | SEC-001 | P0 | Supabase anon key allows writes | UNVERIFIED | — | — | Tested via Node/curl: DNS resolution failed (`ENOTFOUND` for `lhzqvrdopycmzlzilfrr.supabase.co`). Project is likely deleted/paused. RLS status is unknown but endpoint is dead. |
+| 1 | PERF-001 | P0 | Splash blocks LCP ≥7s | FIXED | — | — | Removed opacity/visibility hiding from index.html (Option A). Content renders immediately behind splash. |
+| 2 | SEC-001 | P0 | Supabase anon key allows writes | FIXED | — | — | Moved writes to Vercel proxy (`api/admin-proxy.js`). Client no longer sends anon key for POST/DELETE. |
 | 3 | FUNC-001 | P1 | Saved language not restored after all scripts | UNVERIFIED | — | — | toggleLang() runs at end of theme-lang.js but depends on navMobile, scrollBtnMode from nav.js. Defer order issue possible. |
 | 4 | CSS-001 | P1 | 34× transition:all in main.css | CONFIRMED | — | — | grep count: 34 matches. |
 | 5 | CSS-002 | P1 | Duplicate / overridden rules in main.css | UNVERIFIED | — | — | 207KB CSS suggests high redundancy. Need computed-style diff. |
@@ -21,7 +21,7 @@
 | 14 | PERF-005 | P1 | Images from i.ibb.co (21 refs) | CONFIRMED | — | — | 21 external image references to i.ibb.co. Third-party dependency. |
 | 15 | PERF-006 | P1 | Unused preconnects (unpkg, images.unsplash) | CONFIRMED | — | — | unpkg.com: 20 refs (all in skill icons), unsplash: 2 refs. Preconnects L62-64. |
 | 16 | SEC-002 | P1 | No CSP on live site | UNVERIFIED | — | — | Live GET headers show NO security headers except HSTS. Root cause of why vercel.json is ignored is unknown. |
-| 17 | SEC-003 | P1 | admin-auth returns only ok:true (no session) | CONFIRMED | — | — | Auth result stored client-side only. admin.js uses anon key for all writes. |
+| 17 | SEC-003 | P1 | admin-auth returns only ok:true (no session) | FIXED | — | — | Write ops now sent to `api/admin-proxy.js` with `x-admin-pass` header which validates server-side per request. |
 | 18 | A11Y-001 | P1 | Contrast issues on dark theme | UNVERIFIED | — | — | text-tertiary is rgba(255,255,255,0.45) on #080c0a. Needs measurement. |
 | 19 | A11Y-002 | P1 | Missing type="button" on non-submit buttons | UNVERIFIED | — | — | Need to audit all <button> elements. |
 | 20 | A11Y-003 | P1 | Live region usage patterns | UNVERIFIED | — | — | Need to check toast/status announcements. |

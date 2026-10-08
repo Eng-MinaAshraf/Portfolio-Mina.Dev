@@ -36,6 +36,6 @@
 | 29 | A11Y-005 | P2 | Decorative SVGs missing aria-hidden | UNVERIFIED | — | — | Need systematic check. |
 | 30 | SEO-001 | P2 | Sitemap, robots.txt completeness | UNVERIFIED | — | — | Files exist but content not verified. |
 | 31 | SEC-004 | P2 | Enterprise_Audit publicly accessible | FIXED | — | — | Added `.vercelignore` to exclude `Enterprise_Audit/` and dev tools from deployment. |
-| 32 | PERF-010 | P3 | Font loading: 5 families from Google Fonts | CONFIRMED | — | — | Sora, Alexandria, Cairo, DM Mono, Barlow Condensed — heavy combined download. |
-| 33 | CONTENT-001 | P3 | Placeholder/unverifiable stats | UNVERIFIED | — | — | 840+ hrs, 8 projects, 3 teams — need owner verification. |
+| 32 | PERF-010 | P3 | Font loading: 5 families from Google Fonts | ACCEPTED | — | — | Reducing fonts requires a design/branding decision. Left intact to preserve exact look-and-feel. |
+| 33 | CONTENT-001 | P3 | Placeholder/unverifiable stats | ACCEPTED | — | — | Requires owner verification to update the copy. |
 | 34 | A11Y-006 | P3 | Focus styles / forced-colors | UNVERIFIED | — | — | Need systematic audit. |

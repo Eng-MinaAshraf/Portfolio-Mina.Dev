@@ -3,13 +3,21 @@
       const carousel = document.getElementById('certCarousel');
       if (!carousel) return;
 
+      if (typeof carousel._certCleanup === 'function') {
+        carousel._certCleanup();
+      }
+
       const viewport = carousel.querySelector('.cert-viewport');
       const track = carousel.querySelector('.cert-track');
       const cards = Array.from(carousel.querySelectorAll('.cert-card'));
       const dots = Array.from(carousel.querySelectorAll('[data-cert-dot]'));
       const previous = carousel.querySelector('[data-cert-prev]');
       const next = carousel.querySelector('[data-cert-next]');
+      if (!viewport || !track || !previous || !next) return;
+
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const abort = new AbortController();
+      const signal = abort.signal;
       let index = 0;
       let autoplayTimer;
       let touchStartX = 0;
@@ -38,6 +46,7 @@
       }
 
       function goTo(nextIndex, animate) {
+        if (cards.length === 0) return;
         index = (nextIndex + cards.length) % cards.length;
         updateCarousel(animate);
       }
@@ -58,31 +67,31 @@
         stopAutoplay();
         goTo(index - 1);
         startAutoplay();
-      });
+      }, { signal });
       next.addEventListener('click', () => {
         stopAutoplay();
         goTo(index + 1);
         startAutoplay();
-      });
+      }, { signal });
       dots.forEach((dot, dotIndex) => {
         dot.addEventListener('click', () => {
           stopAutoplay();
           goTo(dotIndex);
           startAutoplay();
-        });
+        }, { signal });
       });
 
-      carousel.addEventListener('mouseenter', stopAutoplay);
-      carousel.addEventListener('mouseleave', startAutoplay);
-      carousel.addEventListener('focusin', stopAutoplay);
+      carousel.addEventListener('mouseenter', stopAutoplay, { signal });
+      carousel.addEventListener('mouseleave', startAutoplay, { signal });
+      carousel.addEventListener('focusin', stopAutoplay, { signal });
       carousel.addEventListener('focusout', () => {
         requestAnimationFrame(() => {
           if (!carousel.contains(document.activeElement)) startAutoplay();
         });
-      });
+      }, { signal });
       carousel.addEventListener('touchstart', event => {
         touchStartX = event.changedTouches[0].clientX;
-      }, { passive: true });
+      }, { passive: true, signal });
       carousel.addEventListener('touchend', event => {
         const distance = event.changedTouches[0].clientX - touchStartX;
         if (Math.abs(distance) < 44) return;
@@ -91,15 +100,21 @@
         stopAutoplay();
         goTo(index + direction);
         startAutoplay();
-      }, { passive: true });
+      }, { passive: true, signal });
 
-      window.addEventListener('resize', () => updateCarousel(false), { passive: true });
+      window.addEventListener('resize', () => updateCarousel(false), { passive: true, signal });
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) stopAutoplay();
         else startAutoplay();
-      });
+      }, { signal });
+
+      carousel._certCleanup = function () {
+        stopAutoplay();
+        abort.abort();
+      };
 
       updateCarousel(false);
       startAutoplay();
       if (window.lucide) window.lucide.createIcons();
-    }; window.initCertificateCarousel();
+    };
+    window.initCertificateCarousel();

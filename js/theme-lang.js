@@ -1,17 +1,4 @@
-    (function () {
-      try {
-        var savedTheme = localStorage.getItem('theme');
-        var supportsSystemTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-        var initialTheme = savedTheme || (supportsSystemTheme && supportsSystemTheme.matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', initialTheme);
-        document.documentElement.classList.add('theme-preload');
-        var themeMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeMeta) themeMeta.setAttribute('content', initialTheme === 'light' ? '#ffffff' : '#080c0a');
-      } catch (error) {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
-      document.documentElement.classList.add('splash-pending');
-    })();
+
     // Number Translation Helper Function (Arabic vs English digits)
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     window.prefersReducedMotion = () => reducedMotionQuery.matches;
@@ -94,13 +81,19 @@
         let val = isAr ? el.dataset.ar : el.dataset.en;
         if (val !== undefined) {
           val = window.translateNum(val, isAr);
-          el.innerHTML = val;
+          if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+            el.placeholder = val;
+          } else if (/<[a-z][\s\S]*>/i.test(val)) {
+            el.innerHTML = val;
+          } else {
+            el.textContent = val;
+          }
         }
       });
 
       // Update label elements (for/cf-label use innerHTML via parent trick)
       document.querySelectorAll('[data-en].cf-label').forEach(el => {
-        el.textContent = window.translateNum(isAr ? el.dataset.ar : el.dataset.en, isAr);
+        el.innerHTML = window.translateNum(isAr ? el.dataset.ar : el.dataset.en, isAr);
       });
 
       // Update filter buttons text
@@ -109,22 +102,24 @@
       });
 
       // Translate all static numbers (edu-num, edu-sub-rating, proj-num, progress-percent) dynamically
+      // Use textContent instead of innerText to avoid forced reflows and massive layout thrashing
       document.querySelectorAll('.edu-num, .edu-sub-rating, .proj-num, .progress-percent').forEach(el => {
         if (!el.dataset.origVal) {
-          el.dataset.origVal = el.innerText.trim();
+          el.dataset.origVal = el.textContent.trim();
         }
         let orig = el.dataset.origVal;
         if (isAr) {
           let translated = orig.replace('/ PROJECT', '/ مشروع').replace('PROJECT', 'مشروع');
-          el.innerText = window.translateNum(translated, true);
+          el.textContent = window.translateNum(translated, true);
         } else {
-          el.innerText = orig;
+          el.textContent = orig;
         }
       });
 
       // Contact form submit button
       const cfBtn = document.getElementById('cf-btn');
-      cfBtn.textContent = isAr ? 'إرسال الرسالة ←' : 'Send Message →';
+      if (cfBtn) cfBtn.textContent = isAr ? 'إرسال الرسالة ←' : 'Send Message →';
+      try { localStorage.setItem('lang', isAr ? 'ar' : 'en'); } catch (error) { }
 
       // Update placeholders
       // Placeholder translations are declared per-field via data-ph-en/data-ph-ar
@@ -144,7 +139,7 @@
       if (ccSrch) ccSrch.placeholder = isAr ? 'بحث...' : 'Search...';
 
       // Restart custom animations
-      setTimeout(() => {
+      setTimeout(function () {
         if (window.animateName) window.animateName();
       }, 50);
       if (window.startTyping) window.startTyping();
@@ -161,7 +156,7 @@
     }
 
     // ══ LUCIDE ICONS ══
-    lucide.createIcons();
+    if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
 
     // ══ THEME TOGGLE ══
     (function initTheme() {
@@ -192,6 +187,10 @@
       requestAnimationFrame(function () { html.classList.remove('theme-preload'); });
     })();
 
+    try {
+      if (localStorage.getItem('lang') === 'ar') toggleLang();
+    } catch (error) { }
+
     function toggleTheme() {
       var html = document.documentElement;
       var isDark = html.getAttribute('data-theme') !== 'light';
@@ -208,21 +207,20 @@
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         var curEl = document.getElementById('cur');
         var ringEl = document.getElementById('cur-ring');
-        if (newTheme === 'light') {
-          curEl.style.background = '#059669';
-          ringEl.style.borderColor = 'rgba(5,150,105,.45)';
-        } else {
-          curEl.style.background = '#00ff87';
-          ringEl.style.borderColor = 'rgba(0,255,135,.45)';
+        if (curEl && ringEl) {
+          if (newTheme === 'light') {
+            curEl.style.background = '#059669';
+            ringEl.style.borderColor = 'rgba(5,150,105,.45)';
+          } else {
+            curEl.style.background = '#00ff87';
+            ringEl.style.borderColor = 'rgba(0,255,135,.45)';
+          }
         }
       }
 
       setTimeout(function () {
         html.classList.remove('theme-transition');
       }, 450);
-
-      // Re-create Lucide icons after theme change
-      lucide.createIcons();
     }
 
     function updateThemeIcon(theme) {
@@ -239,8 +237,12 @@
         }
       }
       if (themeButton) {
-        var nextThemeLabel = theme === 'light' ? 'dark' : 'light';
-        themeButton.setAttribute('aria-label', 'Switch to ' + nextThemeLabel + ' theme');
-        themeButton.setAttribute('title', 'Switch to ' + nextThemeLabel + ' theme');
+        var isArTheme = document.documentElement.lang === 'ar';
+        var nextThemeLabel = theme === 'light' ? (isArTheme ? 'الوضع الداكن' : 'dark') : (isArTheme ? 'الوضع الفاتح' : 'light');
+        themeButton.setAttribute('aria-label', isArTheme ? 'التبديل إلى ' + nextThemeLabel : 'Switch to ' + nextThemeLabel + ' theme');
+        themeButton.setAttribute('title', themeButton.getAttribute('aria-label'));
       }
     }
+
+    window.toggleLang = toggleLang;
+    window.toggleTheme = toggleTheme;

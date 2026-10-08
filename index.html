@@ -4,6 +4,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <style>
+    /* Prevent FOUC (Flash of Unstyled Content) before main.css loads */
+    html.splash-pending {
+      background: #080c0a;
+      overflow: hidden !important;
+    }
+
+    html.splash-pending[data-theme="light"] {
+      background: #ffffff;
+    }
+
+    html.splash-pending nav,
+    html.splash-pending main,
+    html.splash-pending footer,
+    html.splash-pending .scroll-progress-container,
+    html.splash-pending .theme-lang-toggle,
+    html.splash-active nav,
+    html.splash-active main,
+    html.splash-active footer,
+    html.splash-active .scroll-progress-container,
+    html.splash-active .theme-lang-toggle {
+      opacity: 0 !important;
+      visibility: hidden !important;
+    }
+
+    html.splash-pending .portfolio-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background: inherit;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        var supportsSystemTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+        var initialTheme = savedTheme || (supportsSystemTheme && supportsSystemTheme.matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', initialTheme);
+        document.documentElement.classList.add('theme-preload');
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute('content', initialTheme === 'light' ? '#ffffff' : '#080c0a');
+      } catch (error) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+      document.documentElement.classList.add('splash-pending');
+    })();
+  </script>
   <title>Mina Ashraf | Full-Stack .NET &amp; Flutter Developer in Egypt</title>
   <link rel="preconnect" href="https://unpkg.com">
   <link rel="preconnect" href="https://i.ibb.co">
@@ -15,7 +69,9 @@
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#080c0a">
   <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://engminaashraf.vercel.app/">
+  <link rel="manifest" href="site.webmanifest">
 
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website">
@@ -241,7 +297,12 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&amp;family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&amp;family=DM+Mono:wght@400;500&amp;family=Sora:wght@300;400;500;600;700&amp;family=Cairo:wght@400;500;600;700;800;900&amp;display=swap"
-    rel="stylesheet">
+    rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&amp;family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&amp;family=DM+Mono:wght@400;500&amp;family=Sora:wght@300;400;500;600;700&amp;family=Cairo:wght@400;500;600;700;800;900&amp;display=swap"
+      rel="stylesheet">
+  </noscript>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.447.0/dist/umd/lucide.min.js" defer></script>
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
@@ -251,7 +312,7 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FM9PS0SG34"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-FM9PS0SG34');
   </script>
@@ -362,7 +423,8 @@
 
     <!-- Right: Utility actions -->
     <div class="nav-right">
-      <a class="nl nav-cta mono" href="#contact" data-en="Hire Me" data-ar="وظّفني" title="Hire a Full-Stack .NET & Flutter Developer" onclick="goTo('contact'); return false;">Hire Me</a>
+      <a class="nl nav-cta mono" href="#contact" data-en="Hire Me" data-ar="وظّفني"
+        title="Hire a Full-Stack .NET & Flutter Developer" onclick="goTo('contact'); return false;">Hire Me</a>
       <button class="lang-toggle" id="langBtn" onclick="toggleLang()" aria-label="Toggle Language">
         <i data-lucide="globe" style="width: 14px; height: 14px;"></i>
         <span id="langLabel">عربي</span>
@@ -418,9 +480,11 @@
             <span class="shimmer-text" data-en="Available for opportunities" data-ar="متاح للفرص الوظيفية">Available for
               opportunities</span>
           </div>
-          <h1 class="hname" data-en="MINA<br><em>ASHRAF</em>" data-ar="مينا<br><em>أشرف</em>">MINA<br><em>ASHRAF</em></h1>
+          <h1 class="hname" data-en="MINA<br><em>ASHRAF</em>" data-ar="مينا<br><em>أشرف</em>">MINA<br><em>ASHRAF</em>
+          </h1>
           <h2 class="hero-role" style="margin: 0; font-weight: normal;">
-            <span data-en="Full-Stack .NET & Flutter Developer — Egypt" data-ar="مطور Full-Stack .NET و Flutter — مصر">Full-Stack .NET & Flutter Developer — Egypt</span>
+            <span data-en="Full-Stack .NET & Flutter Developer — Egypt"
+              data-ar="مطور Full-Stack .NET و Flutter — مصر">Full-Stack .NET & Flutter Developer — Egypt</span>
           </h2>
           <p class="hero-desc">
             <span
@@ -438,7 +502,8 @@
               </svg>
               <span data-en="View Projects" data-ar="المشاريع">View Projects</span>
             </a>
-            <a href="#contact" class="btn-s" title="Hire a .NET & Flutter Developer" onclick="goTo('contact');return false;">
+            <a href="#contact" class="btn-s" title="Hire a .NET & Flutter Developer"
+              onclick="goTo('contact');return false;">
               <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                 <polyline points="22,6 12,12 2,6" />
@@ -531,7 +596,9 @@
                 data-ar="أحرص على كتابة <strong class='keyword-glow bright'>كود نظيف ومبادئ SOLID</strong> وتقديم حلول تمحورت حول المستخدم. كمطور <strong class='keyword-glow bright'>Back-End</strong> في <a href='#experience' onclick='goTo(&quot;experience&quot;); return false;' class='keyword-glow bright' title='View my Backend Developer Experience' style='text-decoration: underline;'>Mega Team</a>، أعمل ضمن فرق متعددة التخصصات. هدفي أن أصبح <strong class='keyword-glow accent'>Technical Lead</strong> وأدمج <strong class='keyword-glow bright'>الذكاء الاصطناعي</strong> مع <strong class='keyword-glow bright'>تطوير الويب</strong>.">I'm
                 dedicated to writing <strong class="keyword-glow bright">Clean/SOLID code</strong> and delivering
                 user-centric solutions. As a <strong class="keyword-glow bright">Backend Developer</strong>
-                at <a href="#experience" onclick="goTo('experience'); return false;" class="keyword-glow bright" title="View my Backend Developer Experience" style="text-decoration: underline;">Mega Team</a>, I collaborate within cross-functional teams.
+                at <a href="#experience" onclick="goTo('experience'); return false;" class="keyword-glow bright"
+                  title="View my Backend Developer Experience" style="text-decoration: underline;">Mega Team</a>, I
+                collaborate within cross-functional teams.
                 My
                 goal is to evolve
                 into a <strong class="keyword-glow accent">Technical Lead</strong>, bridging <strong
@@ -1240,13 +1307,20 @@
                 width="64" height="64">
             </div>
             <div class="edu-head-main" style="flex: 1;">
-              <div class="edu-degree"><span data-en="Bachelor of Computer Science and Artificial Intelligence"
+              <div class="edu-degree">
+                <span class="hide-mobile" data-en="Bachelor of Computer Science and Artificial Intelligence"
                   data-ar="بكالوريوس علوم الحاسب والذكاء الاصطناعي">Bachelor of Computer Science and Artificial
                   Intelligence</span>
+                <span class="show-mobile" data-en="BSc. Computer Science & AI"
+                  data-ar="بكالوريوس حاسبات وذكاء اصطناعي">BSc. Computer Science & AI</span>
               </div>
-              <div class="edu-school"><span data-en="Assiut National University — Faculty of Computers & Information"
+              <div class="edu-school">
+                <span class="hide-mobile" data-en="Assiut National University — Faculty of Computers & Information"
                   data-ar="جامعة أسيوط الأهلية — كلية الحاسبات والمعلومات">Assiut National University — Faculty of
-                  Computers & Information</span></div>
+                  Computers & Information</span>
+                <span class="show-mobile" data-en="ANU — Faculty of Computers & Info"
+                  data-ar="جامعة أسيوط الأهلية — حاسبات ومعلومات">ANU — Faculty of Computers & Info</span>
+              </div>
               <div class="edu-meta">
                 <span class="edu-date">
                   <i data-lucide="calendar" class="edu-meta-icon"></i>
@@ -1827,7 +1901,11 @@
               <div class="proj-name">
                 <span data-en="Dental-ERP" data-ar="نظام Dental-ERP">Dental-ERP</span>
               </div>
-              <p class="proj-desc"><span data-en="Comprehensive Full-Stack dental ERP system built with Next.js, Prisma, and MySQL, featuring AI-driven insights." data-ar="نظام ERP متكامل لإدارة عيادات الأسنان مبني بـ Next.js و Prisma و MySQL مع ميزات الذكاء الاصطناعي.">Comprehensive Full-Stack dental ERP system built with Next.js, Prisma, and MySQL, featuring AI-driven insights.</span></p>
+              <p class="proj-desc"><span
+                  data-en="Comprehensive Full-Stack dental ERP system built with Next.js, Prisma, and MySQL, featuring AI-driven insights."
+                  data-ar="نظام ERP متكامل لإدارة عيادات الأسنان مبني بـ Next.js و Prisma و MySQL مع ميزات الذكاء الاصطناعي.">Comprehensive
+                  Full-Stack dental ERP system built with Next.js, Prisma, and MySQL, featuring AI-driven
+                  insights.</span></p>
               <div class="proj-tags">
                 <span class="ptag">Next.js 16</span><span class="ptag">Prisma</span><span class="ptag">MySQL</span>
               </div>
@@ -1916,7 +1994,10 @@
               <div class="proj-name">
                 <span data-en="Tabibak System" data-ar="نظام طبيبك">Tabibak System</span>
               </div>
-              <p class="proj-desc"><span data-en="Full-Stack Healthcare Booking System built with HTML, CSS, and JS with doctor management." data-ar="نظام حجز مواعيد طبية متكامل مع إدارة الأطباء مبني بتقنيات الويب.">Full-Stack Healthcare Booking System built with HTML, CSS, and JS with doctor management.</span></p>
+              <p class="proj-desc"><span
+                  data-en="Full-Stack Healthcare Booking System built with HTML, CSS, and JS with doctor management."
+                  data-ar="نظام حجز مواعيد طبية متكامل مع إدارة الأطباء مبني بتقنيات الويب.">Full-Stack Healthcare
+                  Booking System built with HTML, CSS, and JS with doctor management.</span></p>
               <div class="proj-tags">
                 <span class="ptag">HTML</span><span class="ptag">CSS</span><span class="ptag">JS</span>
               </div>
@@ -1959,7 +2040,11 @@
               <div class="proj-name">
                 <span data-en="AqarX App" data-ar="تطبيق AqarX">AqarX App</span>
               </div>
-              <p class="proj-desc"><span data-en="A robust ASP.NET MVC real estate platform for searching, listing, and managing residential properties with SQL Server." data-ar="منصة عقارات متكاملة مبنية بـ ASP.NET MVC للبحث وإدارة الوحدات السكنية باستخدام SQL Server.">A robust ASP.NET MVC real estate platform for searching, listing, and managing residential properties with SQL Server.</span></p>
+              <p class="proj-desc"><span
+                  data-en="A robust ASP.NET MVC real estate platform for searching, listing, and managing residential properties with SQL Server."
+                  data-ar="منصة عقارات متكاملة مبنية بـ ASP.NET MVC للبحث وإدارة الوحدات السكنية باستخدام SQL Server.">A
+                  robust ASP.NET MVC real estate platform for searching, listing, and managing residential properties
+                  with SQL Server.</span></p>
               <div class="proj-tags">
                 <span class="ptag">ASP.NET MVC</span><span class="ptag">SQL Server</span><span class="ptag">EF
                   Core</span>
@@ -2170,13 +2255,14 @@
                 </svg></div>
               <div>
                 <div class="cl-label"><span data-en="Email" data-ar="البريد الإلكتروني">Email</span></div>
-                <div class="cl-val">Engminaashraf019@gmail.com</div>
+                <div class="cl-val"><span data-en="Send an Email" data-ar="أرسل بريداً إلكترونياً">Send an Email</span>
+                </div>
               </div><span class="cl-arr" data-en="→" data-ar="←">→</span>
             </a>
             <a href="https://wa.me/201283956913" target="_blank" class="cl wa-channel">
-              <div class="cl-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%">
+              <div class="cl-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="100%" height="100%">
                   <path
-                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347" />
+                    d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
                 </svg></div>
               <div>
                 <div class="cl-label">WhatsApp</div>
@@ -2191,7 +2277,8 @@
                 </svg></div>
               <div>
                 <div class="cl-label">LinkedIn</div>
-                <div class="cl-val">linkedin.com/in/eng-mina-ashraf</div>
+                <div class="cl-val"><span data-en="Connect on LinkedIn" data-ar="تواصل على لينكد إن">Connect on
+                    LinkedIn</span></div>
               </div><span class="cl-arr" data-en="→" data-ar="←">→</span>
             </a>
             <a href="https://github.com/Eng-MinaAshraf" target="_blank" class="cl gh-channel">
@@ -2201,7 +2288,8 @@
                 </svg></div>
               <div>
                 <div class="cl-label">GitHub</div>
-                <div class="cl-val">github.com/Eng-MinaAshraf</div>
+                <div class="cl-val"><span data-en="Explore my GitHub" data-ar="تصفح جيت هاب">Explore my GitHub</span>
+                </div>
               </div><span class="cl-arr" data-en="→" data-ar="←">→</span>
             </a>
           </div>
@@ -2244,7 +2332,7 @@
                   </div>
                   <div class="cf-phone-control">
                     <input class="cf-input" id="cf-phone" type="tel" placeholder="123456789" data-ph-en="123456789"
-                      data-ph-ar="١٢٨٣٩٥٦٩١٣" title="Phone Number" required maxlength="15"
+                      data-ph-ar="123456789" title="Phone Number" required maxlength="15"
                       aria-describedby="cf-phone-err">
                   </div>
                 </div>
@@ -2361,11 +2449,9 @@
         LinkedIn
       </a>
       <a href="https://wa.me/201283956913" target="_blank" class="foot-link" aria-label="Footer Link">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
           <path
-            d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
-          </path>
+            d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
         </svg>
         WhatsApp
       </a>
@@ -2391,237 +2477,294 @@
       </div>
 
       <!-- Analytics Banner -->
-        <div id="adm-analytics" style="display:flex;gap:15px;margin-bottom:30px;overflow-x:auto;padding-bottom:5px;">
-          <div style="flex:1;background:var(--card);border:1px solid var(--brd2);border-radius:12px;padding:15px 20px;text-align:center;min-width:120px;">
-            <div style="font-size:12px;color:var(--text3);margin-bottom:5px;">الزيارات (Views)</div>
-            <div id="stat-pageviews" style="font-size:24px;font-weight:800;color:var(--accent);">--</div>
-          </div>
-          <div style="flex:1;background:var(--card);border:1px solid var(--brd2);border-radius:12px;padding:15px 20px;text-align:center;min-width:120px;">
-            <div style="font-size:12px;color:var(--text3);margin-bottom:5px;">الزوار (Unique)</div>
-            <div id="stat-visitors" style="font-size:24px;font-weight:800;color:var(--text);">--</div>
-          </div>
-          <div style="flex:1;background:var(--card);border:1px solid var(--brd2);border-radius:12px;padding:15px 20px;text-align:center;min-width:120px;">
-            <div style="font-size:12px;color:var(--text3);margin-bottom:5px;">تنزيل CV</div>
-            <div id="stat-cv" style="font-size:24px;font-weight:800;color:var(--text);">--</div>
-          </div>
-          <div style="flex:1;background:var(--card);border:1px solid var(--brd2);border-radius:12px;padding:15px 20px;text-align:center;min-width:120px;">
-            <div style="font-size:12px;color:var(--text3);margin-bottom:5px;">نقرات Demo</div>
-            <div id="stat-demo" style="font-size:24px;font-weight:800;color:var(--text);">--</div>
-          </div>
+      <div id="adm-analytics" style="display:flex;gap:15px;margin-bottom:30px;overflow-x:auto;padding-bottom:5px;">
+        <div
+          style="flex:1;background:var(--card);border:1px solid var(--brd2);border-radius:12px;padding:15px 20px;text-align:center;min-width:120px;">
+          <div style="font-size:12px;color:var(--text3);margin-bottom:5px;">الزيارات (Views)</div>
+          <div id="stat-pageviews" style="font-size:24px;font-weight:800;color:var(--accent);">--</div>
         </div>
-        
-        
-        <!-- CMS TABS -->
-        <div style="display:flex; gap:10px; margin-bottom:20px; overflow-x:auto; padding-bottom:5px;">
-          <button class="adm-tab-btn active" onclick="switchAdminTab('projects', this)" style="background:var(--accent); color:var(--bg); border:none; padding:10px 20px; border-radius:8px; font-weight:700; cursor:pointer; font-family:Cairo,sans-serif; flex-shrink:0;">المشاريع</button>
-          <button class="adm-tab-btn" onclick="switchAdminTab('certs', this)" style="background:var(--card); color:var(--text); border:1px solid var(--brd2); padding:10px 20px; border-radius:8px; font-weight:600; cursor:pointer; font-family:Cairo,sans-serif; flex-shrink:0;">الشهادات</button>
-          <button class="adm-tab-btn" onclick="switchAdminTab('exp', this)" style="background:var(--card); color:var(--text); border:1px solid var(--brd2); padding:10px 20px; border-radius:8px; font-weight:600; cursor:pointer; font-family:Cairo,sans-serif; flex-shrink:0;">الخبرات</button>
-          <button class="adm-tab-btn" onclick="switchAdminTab('skills', this)" style="background:var(--card); color:var(--text); border:1px solid var(--brd2); padding:10px 20px; border-radius:8px; font-weight:600; cursor:pointer; font-family:Cairo,sans-serif; flex-shrink:0;">المهارات</button>
+        <div
+          style="flex:1;background:var(--card);border:1px solid var(--brd2);border-radius:12px;padding:15px 20px;text-align:center;min-width:120px;">
+          <div style="font-size:12px;color:var(--text3);margin-bottom:5px;">الزوار (Unique)</div>
+          <div id="stat-visitors" style="font-size:24px;font-weight:800;color:var(--text);">--</div>
         </div>
-        <div id="tab-projects" class="adm-tab-content" style="display:block;">
+        <div
+          style="flex:1;background:var(--card);border:1px solid var(--brd2);border-radius:12px;padding:15px 20px;text-align:center;min-width:120px;">
+          <div style="font-size:12px;color:var(--text3);margin-bottom:5px;">تنزيل CV</div>
+          <div id="stat-cv" style="font-size:24px;font-weight:800;color:var(--text);">--</div>
+        </div>
+        <div
+          style="flex:1;background:var(--card);border:1px solid var(--brd2);border-radius:12px;padding:15px 20px;text-align:center;min-width:120px;">
+          <div style="font-size:12px;color:var(--text3);margin-bottom:5px;">نقرات Demo</div>
+          <div id="stat-demo" style="font-size:24px;font-weight:800;color:var(--text);">--</div>
+        </div>
+      </div>
+
+
+      <!-- CMS TABS -->
+      <div style="display:flex; gap:10px; margin-bottom:20px; overflow-x:auto; padding-bottom:5px;">
+        <button class="adm-tab-btn active" onclick="switchAdminTab('projects', this)"
+          style="background:var(--accent); color:var(--bg); border:none; padding:10px 20px; border-radius:8px; font-weight:700; cursor:pointer; font-family:Cairo,sans-serif; flex-shrink:0;">المشاريع</button>
+        <button class="adm-tab-btn" onclick="switchAdminTab('certs', this)"
+          style="background:var(--card); color:var(--text); border:1px solid var(--brd2); padding:10px 20px; border-radius:8px; font-weight:600; cursor:pointer; font-family:Cairo,sans-serif; flex-shrink:0;">الشهادات</button>
+        <button class="adm-tab-btn" onclick="switchAdminTab('exp', this)"
+          style="background:var(--card); color:var(--text); border:1px solid var(--brd2); padding:10px 20px; border-radius:8px; font-weight:600; cursor:pointer; font-family:Cairo,sans-serif; flex-shrink:0;">الخبرات</button>
+        <button class="adm-tab-btn" onclick="switchAdminTab('skills', this)"
+          style="background:var(--card); color:var(--text); border:1px solid var(--brd2); padding:10px 20px; border-radius:8px; font-weight:600; cursor:pointer; font-family:Cairo,sans-serif; flex-shrink:0;">المهارات</button>
+      </div>
+      <div id="tab-projects" class="adm-tab-content" style="display:block;">
         <!-- FORM -->
-      <div
-        style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px;margin-bottom:20px">
-        <div id="adm-form-title" style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:22px">إضافة
-          بروجكت جديد ✦</div>
-        <div style="display:grid;gap:16px">
+        <div
+          style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px;margin-bottom:20px">
+          <div id="adm-form-title" style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:22px">إضافة
+            بروجكت جديد ✦</div>
+          <div style="display:grid;gap:16px">
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-            <div>
-              <div style="font-size:12px;color:var(--text2);margin-bottom:7px">اسم البروجكت (إنجليزي) *</div><input
-                id="a-en" type="text" placeholder="My Project"
-                style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-            </div>
-            <div>
-              <div style="font-size:12px;color:var(--text2);margin-bottom:7px">اسم البروجكت (عربي)</div><input id="a-ar"
-                type="text" placeholder="مشروعي"
-                style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-            </div>
-          </div>
-
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-            <div>
-              <div style="font-size:12px;color:var(--text2);margin-bottom:7px">وصف (إنجليزي) *</div><textarea id="a-den"
-                rows="3" placeholder="What does this project do?"
-                style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none;resize:vertical"></textarea>
-            </div>
-            <div>
-              <div style="font-size:12px;color:var(--text2);margin-bottom:7px">وصف (عربي)</div><textarea id="a-dar"
-                rows="3" placeholder="إيه اللي بيعمله المشروع؟"
-                style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none;resize:vertical"></textarea>
-            </div>
-          </div>
-
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-            <div>
-              <div style="font-size:12px;color:var(--text2);margin-bottom:7px">نوع البروجكت</div>
-              <select id="a-cat"
-                style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-                <option value="data">Data Analysis</option>
-                <option value="frontend">Frontend</option>
-                <option value="web">Web App</option>
-                <option value="fullstack">Full Stack</option>
-                <option value="mobile">Mobile</option>
-                <option value="backend">Backend</option>
-                <option value="csharp">C# Console</option>
-                <option value="ai">AI / ML</option>
-              </select>
-            </div>
-            <div>
-              <div style="font-size:12px;color:var(--text2);margin-bottom:7px">التقنيات (افصل بفاصلة)</div><input
-                id="a-tags" type="text" placeholder="C#, .NET, SQL Server"
-                style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-            </div>
-          </div>
-
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-            <div>
-              <div style="font-size:12px;color:var(--text2);margin-bottom:7px">رابط GitHub</div><input id="a-gh"
-                type="text" placeholder="https://github.com/Eng-MinaAshraf/..."
-                style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-            </div>
-            <div>
-              <div style="font-size:12px;color:var(--text2);margin-bottom:7px">رابط Demo (اختياري)</div><input
-                id="a-demo" type="text" placeholder="https://..."
-                style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-            </div>
-          </div>
-
-          <div>
-              <div style="font-size:12px;color:var(--text2);margin-bottom:7px">روابط الصور (URL - افصل بينهم بفاصلة , أو سطر جديد) لتظهر في الـ Modal</div>
-              <div style="display:flex;gap:10px;">
-                <textarea id="a-img" rows="2" placeholder="https://img1.png, https://img2.png" style="flex:1;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none;resize:vertical"></textarea>
-                <button type="button" id="a-upload-btn" onclick="openCloudinaryWidget()" style="background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:0 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:13px;transition:opacity 0.2s">رفع صور ☁</button>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div>
+                <div style="font-size:12px;color:var(--text2);margin-bottom:7px">اسم البروجكت (إنجليزي) *</div><input
+                  id="a-en" type="text" placeholder="My Project"
+                  style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+              </div>
+              <div>
+                <div style="font-size:12px;color:var(--text2);margin-bottom:7px">اسم البروجكت (عربي)</div><input
+                  id="a-ar" type="text" placeholder="مشروعي"
+                  style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
               </div>
             </div>
-            
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div>
+                <div style="font-size:12px;color:var(--text2);margin-bottom:7px">وصف (إنجليزي) *</div><textarea
+                  id="a-den" rows="3" placeholder="What does this project do?"
+                  style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none;resize:vertical"></textarea>
+              </div>
+              <div>
+                <div style="font-size:12px;color:var(--text2);margin-bottom:7px">وصف (عربي)</div><textarea id="a-dar"
+                  rows="3" placeholder="إيه اللي بيعمله المشروع؟"
+                  style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none;resize:vertical"></textarea>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div>
+                <div style="font-size:12px;color:var(--text2);margin-bottom:7px">نوع البروجكت</div>
+                <select id="a-cat"
+                  style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+                  <option value="data">Data Analysis</option>
+                  <option value="frontend">Frontend</option>
+                  <option value="web">Web App</option>
+                  <option value="fullstack">Full Stack</option>
+                  <option value="mobile">Mobile</option>
+                  <option value="backend">Backend</option>
+                  <option value="csharp">C# Console</option>
+                  <option value="ai">AI / ML</option>
+                </select>
+              </div>
+              <div>
+                <div style="font-size:12px;color:var(--text2);margin-bottom:7px">التقنيات (افصل بفاصلة)</div><input
+                  id="a-tags" type="text" placeholder="C#, .NET, SQL Server"
+                  style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div>
+                <div style="font-size:12px;color:var(--text2);margin-bottom:7px">رابط GitHub</div><input id="a-gh"
+                  type="text" placeholder="https://github.com/Eng-MinaAshraf/..."
+                  style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+              </div>
+              <div>
+                <div style="font-size:12px;color:var(--text2);margin-bottom:7px">رابط Demo (اختياري)</div><input
+                  id="a-demo" type="text" placeholder="https://..."
+                  style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:12px;color:var(--text2);margin-bottom:7px">روابط الصور (URL - افصل بينهم بفاصلة , أو
+                سطر جديد) لتظهر في الـ Modal</div>
+              <div style="display:flex;gap:10px;">
+                <textarea id="a-img" rows="2" placeholder="https://img1.png, https://img2.png"
+                  style="flex:1;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none;resize:vertical"></textarea>
+                <button type="button" id="a-upload-btn" onclick="openCloudinaryWidget()"
+                  style="background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:0 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:13px;transition:opacity 0.2s">رفع
+                  صور ☁</button>
+              </div>
+            </div>
+
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;">
               <div>
-                <div style="font-size:12px;color:var(--text2);margin-bottom:7px">تفاصيل ومميزات (إنجليزي) - كل ميزة في سطر</div>
+                <div style="font-size:12px;color:var(--text2);margin-bottom:7px">تفاصيل ومميزات (إنجليزي) - كل ميزة في
+                  سطر</div>
                 <textarea id="a-feats-en" rows="3" placeholder="- User Authentication
-- Real-time chat" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none;resize:vertical"></textarea>
+- Real-time chat"
+                  style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none;resize:vertical"></textarea>
               </div>
               <div>
-                <div style="font-size:12px;color:var(--text2);margin-bottom:7px">تفاصيل ومميزات (عربي) - كل ميزة في سطر</div>
+                <div style="font-size:12px;color:var(--text2);margin-bottom:7px">تفاصيل ومميزات (عربي) - كل ميزة في سطر
+                </div>
                 <textarea id="a-feats-ar" rows="3" placeholder="- تسجيل الدخول
-- محادثات فورية" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none;resize:vertical"></textarea>
+- محادثات فورية"
+                  style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none;resize:vertical"></textarea>
               </div>
             </div>
 
             <div style="margin-top:14px;">
-                <div style="font-size:12px;color:var(--text2);margin-bottom:7px">التقنيات داخل الـ Modal (مثال: database:SQL Server, code:React) - مفصولة بفاصلة ,</div>
-                <input id="a-techs" type="text" placeholder="database:SQL, smartphone:Flutter" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+              <div style="font-size:12px;color:var(--text2);margin-bottom:7px">التقنيات داخل الـ Modal (مثال:
+                database:SQL Server, code:React) - مفصولة بفاصلة ,</div>
+              <input id="a-techs" type="text" placeholder="database:SQL, smartphone:Flutter"
+                style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
             </div>
-            
 
-          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text2)">
-            <input type="checkbox" id="a-wip" style="accent-color:var(--accent);width:17px;height:17px"> البروجكت لسه In
-            Progress
-          </label>
 
-          <div style="display:flex;gap:10px">
-            <button id="a-submit-btn" onclick="adminSubmit()"
-              style="flex:1;background:var(--accent);color:#000;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;font-family:Cairo,sans-serif;cursor:pointer;transition:background .18s"
-              onmouseover="this.style.background='#fff'" onmouseout="this.style.background='var(--accent)'">إضافة
-              البروجكت ✓</button>
-            <button id="a-cancel-btn" onclick="resetAdminForm()"
-              style="display:none;background:none;border:1px solid var(--brd);color:var(--text2);border-radius:10px;padding:14px 22px;font-size:14px;font-family:Cairo,sans-serif;cursor:pointer">إلغاء</button>
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text2)">
+              <input type="checkbox" id="a-wip" style="accent-color:var(--accent);width:17px;height:17px"> البروجكت لسه
+              In
+              Progress
+            </label>
+
+            <div style="display:flex;gap:10px">
+              <button id="a-submit-btn" onclick="adminSubmit()"
+                style="flex:1;background:var(--accent);color:#000;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;font-family:Cairo,sans-serif;cursor:pointer;transition:background .18s"
+                onmouseover="this.style.background='#fff'" onmouseout="this.style.background='var(--accent)'">إضافة
+                البروجكت ✓</button>
+              <button id="a-cancel-btn" onclick="resetAdminForm()"
+                style="display:none;background:none;border:1px solid var(--brd);color:var(--text2);border-radius:10px;padding:14px 22px;font-size:14px;font-family:Cairo,sans-serif;cursor:pointer">إلغاء</button>
+            </div>
           </div>
+        </div>
+
+        <!-- LIST -->
+        <div style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px">
+          <div style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:18px">البروجكتات المضافة</div>
+          <div id="adm-list"></div>
+        </div>
+
+      </div>
+
+
+      <!-- CERTIFICATES TAB -->
+      <div id="tab-certs" class="adm-tab-content" style="display:none;">
+        <div
+          style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px;margin-bottom:20px">
+          <div id="a-cert-title-txt" style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:22px">إضافة
+            شهادة جديدة 🏆</div>
+          <div style="display:grid;gap:16px">
+            <input id="a-cert-title" type="text" placeholder="Certificate Title (e.g. Meta Front-End)"
+              style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+            <input id="a-cert-issuer" type="text" placeholder="Issuer (e.g. Coursera)"
+              style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+            <input id="a-cert-date" type="text" placeholder="Date (e.g. Aug 2023)"
+              style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+            <input id="a-cert-link" type="text" placeholder="Credential URL"
+              style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+            <div style="display:flex;gap:10px">
+              <input id="a-cert-img" type="text" placeholder="Image URL (Cloudinary)"
+                style="flex:1;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+              <button type="button" onclick="openCloudinaryWidget('a-cert-img', false)"
+                style="background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:0 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:13px;">رفع
+                ☁️</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:22px">
+            <button id="a-cert-submit-btn" onclick="submitCert()"
+              style="flex:1;background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:12px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px;transition:transform 0.2s">حفظ
+              الشهادة 💾</button>
+            <button id="a-cert-cancel-btn" onclick="resetCertForm()"
+              style="display:none;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:12px 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px">إلغاء</button>
+          </div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px">
+          <div style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:18px">الشهادات الحالية</div>
+          <div id="adm-cert-list"></div>
         </div>
       </div>
 
-      <!-- LIST -->
-      <div style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px">
-        <div style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:18px">البروجكتات المضافة</div>
-        <div id="adm-list"></div>
+      <!-- EXPERIENCE TAB -->
+      <div id="tab-exp" class="adm-tab-content" style="display:none;">
+        <div
+          style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px;margin-bottom:20px">
+          <div id="a-exp-title-txt" style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:22px">إضافة
+            خبرة جديدة 💼</div>
+          <div style="display:grid;gap:16px">
+            <input id="a-exp-role-en" type="text" placeholder="Role (EN)"
+              style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+            <input id="a-exp-role-ar" type="text" placeholder="المنصب (AR)"
+              style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+            <input id="a-exp-company" type="text" placeholder="Company Name"
+              style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+            <input id="a-exp-period" type="text" placeholder="Period (e.g. Jun 2025 – Aug 2025)"
+              style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+            <textarea id="a-exp-desc-en" rows="2" placeholder="Description (EN)"
+              style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none"></textarea>
+            <textarea id="a-exp-desc-ar" rows="2" placeholder="الوصف (AR)"
+              style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none"></textarea>
+            <textarea id="a-exp-bullets-en" rows="3" placeholder="Bullets (EN) - one per line"
+              style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none"></textarea>
+            <textarea id="a-exp-bullets-ar" rows="3" placeholder="المهام (AR) - سطر لكل مهمة"
+              style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none"></textarea>
+            <div style="display:flex;gap:10px">
+              <input id="a-exp-logo" type="text" placeholder="Company Logo URL"
+                style="flex:1;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+              <button type="button" onclick="openCloudinaryWidget('a-exp-logo', false)"
+                style="background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:0 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:13px;">رفع
+                ☁️</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:22px">
+            <button id="a-exp-submit-btn" onclick="submitExp()"
+              style="flex:1;background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:12px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px;transition:transform 0.2s">حفظ
+              الخبرة 💾</button>
+            <button id="a-exp-cancel-btn" onclick="resetExpForm()"
+              style="display:none;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:12px 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px">إلغاء</button>
+          </div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px">
+          <div style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:18px">الخبرات الحالية</div>
+          <div id="adm-exp-list"></div>
+        </div>
       </div>
 
+      <!-- SKILLS TAB -->
+      <div id="tab-skills" class="adm-tab-content" style="display:none;">
+        <div
+          style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px;margin-bottom:20px">
+          <div id="a-skill-title-txt" style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:22px">
+            إضافة مهارة جديدة ⚡</div>
+          <div style="display:grid;gap:16px">
+            <input id="a-skill-name" type="text" placeholder="Skill Name (e.g. React)"
+              style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+            <select id="a-skill-cat"
+              style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+              <option value="frontend">Frontend & Design</option>
+              <option value="backend">Backend & Architecture</option>
+              <option value="mobile">Mobile & AI</option>
+              <option value="tools">Tools & DevOps</option>
+            </select>
+            <div style="display:flex;gap:10px">
+              <input id="a-skill-icon" type="text" placeholder="Icon URL (SVG/PNG/Lucide)"
+                style="flex:1;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
+              <button type="button" onclick="openCloudinaryWidget('a-skill-icon', false)"
+                style="background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:0 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:13px;">رفع
+                ☁️</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:22px">
+            <button id="a-skill-submit-btn" onclick="submitSkill()"
+              style="flex:1;background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:12px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px;transition:transform 0.2s">حفظ
+              المهارة 💾</button>
+            <button id="a-skill-cancel-btn" onclick="resetSkillForm()"
+              style="display:none;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:12px 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px">إلغاء</button>
+          </div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px">
+          <div style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:18px">المهارات الحالية</div>
+          <div id="adm-skill-list"></div>
+        </div>
       </div>
 
-        
-        <!-- CERTIFICATES TAB -->
-        <div id="tab-certs" class="adm-tab-content" style="display:none;">
-          <div style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px;margin-bottom:20px">
-            <div id="a-cert-title-txt" style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:22px">إضافة شهادة جديدة 🏆</div>
-            <div style="display:grid;gap:16px">
-              <input id="a-cert-title" type="text" placeholder="Certificate Title (e.g. Meta Front-End)" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-              <input id="a-cert-issuer" type="text" placeholder="Issuer (e.g. Coursera)" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-              <input id="a-cert-date" type="text" placeholder="Date (e.g. Aug 2023)" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-              <input id="a-cert-link" type="text" placeholder="Credential URL" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-              <div style="display:flex;gap:10px">
-                <input id="a-cert-img" type="text" placeholder="Image URL (Cloudinary)" style="flex:1;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-                <button type="button" onclick="openCloudinaryWidget('a-cert-img', false)" style="background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:0 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:13px;">رفع ☁️</button>
-              </div>
-            </div>
-            <div style="display:flex;gap:10px;margin-top:22px">
-              <button id="a-cert-submit-btn" onclick="submitCert()" style="flex:1;background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:12px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px;transition:transform 0.2s">حفظ الشهادة 💾</button>
-              <button id="a-cert-cancel-btn" onclick="resetCertForm()" style="display:none;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:12px 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px">إلغاء</button>
-            </div>
-          </div>
-          <div style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px">
-            <div style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:18px">الشهادات الحالية</div>
-            <div id="adm-cert-list"></div>
-          </div>
-        </div>
-
-        <!-- EXPERIENCE TAB -->
-        <div id="tab-exp" class="adm-tab-content" style="display:none;">
-          <div style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px;margin-bottom:20px">
-            <div id="a-exp-title-txt" style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:22px">إضافة خبرة جديدة 💼</div>
-            <div style="display:grid;gap:16px">
-              <input id="a-exp-role-en" type="text" placeholder="Role (EN)" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-              <input id="a-exp-role-ar" type="text" placeholder="المنصب (AR)" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-              <input id="a-exp-company" type="text" placeholder="Company Name" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-              <input id="a-exp-period" type="text" placeholder="Period (e.g. Jun 2025 – Aug 2025)" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-              <textarea id="a-exp-desc-en" rows="2" placeholder="Description (EN)" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none"></textarea>
-              <textarea id="a-exp-desc-ar" rows="2" placeholder="الوصف (AR)" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none"></textarea>
-              <textarea id="a-exp-bullets-en" rows="3" placeholder="Bullets (EN) - one per line" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none"></textarea>
-              <textarea id="a-exp-bullets-ar" rows="3" placeholder="المهام (AR) - سطر لكل مهمة" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none"></textarea>
-              <div style="display:flex;gap:10px">
-                <input id="a-exp-logo" type="text" placeholder="Company Logo URL" style="flex:1;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-                <button type="button" onclick="openCloudinaryWidget('a-exp-logo', false)" style="background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:0 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:13px;">رفع ☁️</button>
-              </div>
-            </div>
-            <div style="display:flex;gap:10px;margin-top:22px">
-              <button id="a-exp-submit-btn" onclick="submitExp()" style="flex:1;background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:12px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px;transition:transform 0.2s">حفظ الخبرة 💾</button>
-              <button id="a-exp-cancel-btn" onclick="resetExpForm()" style="display:none;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:12px 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px">إلغاء</button>
-            </div>
-          </div>
-          <div style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px">
-            <div style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:18px">الخبرات الحالية</div>
-            <div id="adm-exp-list"></div>
-          </div>
-        </div>
-
-        <!-- SKILLS TAB -->
-        <div id="tab-skills" class="adm-tab-content" style="display:none;">
-          <div style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px;margin-bottom:20px">
-            <div id="a-skill-title-txt" style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:22px">إضافة مهارة جديدة ⚡</div>
-            <div style="display:grid;gap:16px">
-              <input id="a-skill-name" type="text" placeholder="Skill Name (e.g. React)" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-              <select id="a-skill-cat" style="width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-                <option value="frontend">Frontend & Design</option>
-                <option value="backend">Backend & Architecture</option>
-                <option value="mobile">Mobile & AI</option>
-                <option value="tools">Tools & DevOps</option>
-              </select>
-              <div style="display:flex;gap:10px">
-                <input id="a-skill-icon" type="text" placeholder="Icon URL (SVG/PNG/Lucide)" style="flex:1;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-                <button type="button" onclick="openCloudinaryWidget('a-skill-icon', false)" style="background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:0 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:13px;">رفع ☁️</button>
-              </div>
-            </div>
-            <div style="display:flex;gap:10px;margin-top:22px">
-              <button id="a-skill-submit-btn" onclick="submitSkill()" style="flex:1;background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:12px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px;transition:transform 0.2s">حفظ المهارة 💾</button>
-              <button id="a-skill-cancel-btn" onclick="resetSkillForm()" style="display:none;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:12px 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px">إلغاء</button>
-            </div>
-          </div>
-          <div style="background:var(--card);border:1px solid var(--brd2);border-radius:16px;padding:28px">
-            <div style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:18px">المهارات الحالية</div>
-            <div id="adm-skill-list"></div>
-          </div>
-        </div>
-
-        <!-- HOW TO OPEN -->
+      <!-- HOW TO OPEN -->
       <div
         style="margin-top:20px;background:var(--adim);border:1px solid var(--brd);border-radius:12px;padding:18px 22px;font-size:13px;color:var(--text3);line-height:2">
         <strong style="color:var(--text2)">إزاي تفتح الأدمن تاني؟</strong><br>
@@ -2836,33 +2979,64 @@
   <script src="js/analytics.js" defer></script>
 
   <template id="admin-list-item-template">
-    <div class="adm-list-item-drag-wrap" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--bg2);border-radius:11px;margin-bottom:10px">
-      <div class="drag-handle" style="cursor:grab;color:var(--text3);display:flex;align-items:center;padding:0 5px;" title="Drag to reorder"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg></div>
-      <img class="admin-item-img" style="width:68px;height:48px;border-radius:7px;object-fit:cover;flex-shrink:0;display:none;">
-      <div class="admin-item-noimg" style="width:68px;height:48px;border-radius:7px;background:var(--bg3);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text3);text-align:center;padding:4px">No img</div>
+    <div class="adm-list-item-drag-wrap"
+      style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--bg2);border-radius:11px;margin-bottom:10px">
+      <div class="drag-handle" style="cursor:grab;color:var(--text3);display:flex;align-items:center;padding:0 5px;"
+        title="Drag to reorder"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="12" r="1" />
+          <circle cx="9" cy="5" r="1" />
+          <circle cx="9" cy="19" r="1" />
+          <circle cx="15" cy="12" r="1" />
+          <circle cx="15" cy="5" r="1" />
+          <circle cx="15" cy="19" r="1" />
+        </svg></div>
+      <img class="admin-item-img"
+        style="width:68px;height:48px;border-radius:7px;object-fit:cover;flex-shrink:0;display:none;">
+      <div class="admin-item-noimg"
+        style="width:68px;height:48px;border-radius:7px;background:var(--bg3);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text3);text-align:center;padding:4px">
+        No img</div>
       <div style="flex:1;font-family:Cairo,sans-serif;min-width:0">
         <div class="admin-item-name" style="font-size:14px;font-weight:700;color:var(--text)"></div>
-        <div style="font-size:12px;color:var(--text3);margin-top:3px"><span class="admin-item-badge"></span><span class="admin-item-wip" style="display:none;"> · In Progress</span></div>
+        <div style="font-size:12px;color:var(--text3);margin-top:3px"><span class="admin-item-badge"></span><span
+            class="admin-item-wip" style="display:none;"> · In Progress</span></div>
       </div>
       <div style="display:flex;gap:8px">
-        <button class="admin-item-edit-btn" style="background:var(--adim);border:1px solid var(--brd);color:var(--accent);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-family:Cairo,sans-serif">تعديل</button>
-        <button class="admin-item-del-btn" style="background:none;border:1px solid rgba(255,77,77,.35);color:#ff4d4d;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-family:Cairo,sans-serif">مسح</button>
+        <button class="admin-item-edit-btn"
+          style="background:var(--adim);border:1px solid var(--brd);color:var(--accent);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-family:Cairo,sans-serif">تعديل</button>
+        <button class="admin-item-del-btn"
+          style="background:none;border:1px solid rgba(255,77,77,.35);color:#ff4d4d;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-family:Cairo,sans-serif">مسح</button>
       </div>
     </div>
   </template>
 
-    <template id="admin-generic-item-template">
-      <div class="adm-list-item-drag-wrap" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--bg2);border-radius:11px;margin-bottom:10px">
-        <div class="drag-handle" style="cursor:grab;color:var(--text3);display:flex;align-items:center;padding:0 5px;" title="Drag to reorder"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg></div>
-        <img class="admin-item-img" style="width:48px;height:48px;border-radius:7px;object-fit:cover;flex-shrink:0;display:none;background:var(--card);">
-        <div style="flex:1;min-width:0">
-          <div class="admin-item-title" style="font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
-          <div class="admin-item-sub" style="font-size:11px;color:var(--text3);margin-top:4px"></div>
+  <template id="admin-generic-item-template">
+    <div class="adm-list-item-drag-wrap"
+      style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--bg2);border-radius:11px;margin-bottom:10px">
+      <div class="drag-handle" style="cursor:grab;color:var(--text3);display:flex;align-items:center;padding:0 5px;"
+        title="Drag to reorder"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="12" r="1" />
+          <circle cx="9" cy="5" r="1" />
+          <circle cx="9" cy="19" r="1" />
+          <circle cx="15" cy="12" r="1" />
+          <circle cx="15" cy="5" r="1" />
+          <circle cx="15" cy="19" r="1" />
+        </svg></div>
+      <img class="admin-item-img"
+        style="width:48px;height:48px;border-radius:7px;object-fit:cover;flex-shrink:0;display:none;background:var(--card);">
+      <div style="flex:1;min-width:0">
+        <div class="admin-item-title"
+          style="font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
         </div>
-        <button class="admin-item-edit-btn" style="background:var(--bg3);border:none;color:var(--text2);padding:7px 12px;border-radius:6px;cursor:pointer;font-family:Cairo,sans-serif;font-size:11px;font-weight:700;transition:all .15s">تعديل</button>
-        <button class="admin-item-del-btn" style="background:rgba(239,68,68,0.1);border:none;color:#ef4444;padding:7px 12px;border-radius:6px;cursor:pointer;font-family:Cairo,sans-serif;font-size:11px;font-weight:700;transition:all .15s">مسح</button>
+        <div class="admin-item-sub" style="font-size:11px;color:var(--text3);margin-top:4px"></div>
       </div>
-    </template>
+      <button class="admin-item-edit-btn"
+        style="background:var(--bg3);border:none;color:var(--text2);padding:7px 12px;border-radius:6px;cursor:pointer;font-family:Cairo,sans-serif;font-size:11px;font-weight:700;transition:all .15s">تعديل</button>
+      <button class="admin-item-del-btn"
+        style="background:rgba(239,68,68,0.1);border:none;color:#ef4444;padding:7px 12px;border-radius:6px;cursor:pointer;font-family:Cairo,sans-serif;font-size:11px;font-weight:700;transition:all .15s">مسح</button>
+    </div>
+  </template>
 
 
   <template id="extra-project-template">
@@ -2876,14 +3050,18 @@
           </div>
           <div class="browser-address">portfolio-project.web.app</div>
         </div>
-        <img class="proj-img-element proj-img" style="object-fit:cover; display:none;" loading="lazy" alt="Project Image">
-        <div class="proj-noimg-element proj-img" style="background:var(--bg3);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:12px;font-family:monospace;padding:8px;text-align:center">No Image</div>
+        <img class="proj-img-element proj-img" style="object-fit:cover; display:none;" loading="lazy"
+          alt="Project Image">
+        <div class="proj-noimg-element proj-img"
+          style="background:var(--bg3);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:12px;font-family:monospace;padding:8px;text-align:center">
+          No Image</div>
       </div>
-      
+
       <div class="proj-body">
         <div class="proj-badges">
           <span class="proj-badge badge-text"></span>
-          <span class="proj-badge wip wip-badge" style="display:none;"><span data-en="In Progress" data-ar="قيد التنفيذ">In Progress</span></span>
+          <span class="proj-badge wip wip-badge" style="display:none;"><span data-en="In Progress"
+              data-ar="قيد التنفيذ">In Progress</span></span>
         </div>
         <div class="proj-num num-text"></div>
         <div class="proj-name">
@@ -2893,15 +3071,30 @@
         <div class="proj-tags tags-container"></div>
         <div class="proj-links links-container">
           <a class="pl pl-gh gh-link" target="_blank" aria-label="GitHub Repository" style="display:none;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+              </path>
+            </svg>
             <span>GITHUB</span>
           </a>
-          <button class="pl pl-view view-btn" style="display:none;background:none;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:13px;color:var(--text);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          <button class="pl pl-view view-btn"
+            style="display:none;background:none;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:13px;color:var(--text);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
             <span data-en="VIEW" data-ar="عرض">VIEW</span>
           </button>
           <a class="pl pl-view demo-link" target="_blank" aria-label="View Project Details" style="display:none;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" x2="21" y1="14" y2="3"></line></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" x2="21" y1="14" y2="3"></line>
+            </svg>
             <span data-en="DEMO" data-ar="معاينة">DEMO</span>
           </a>
         </div>
@@ -2912,9 +3105,3 @@
 </body>
 
 </html>
-
-
-
-
-
-

@@ -5,8 +5,20 @@ const RATE_LIMIT_MAP = new Map();
 const RATE_LIMIT_WINDOW = 60000; // 60 seconds
 const MAX_REQUESTS_PER_WINDOW = 3;
 
+function clientIp(req) {
+  const fwd = req.headers['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.length) return fwd.split(',')[0].trim();
+  if (Array.isArray(fwd) && fwd[0]) return String(fwd[0]).split(',')[0].trim();
+  return req.headers['x-real-ip'] || 'unknown';
+}
+
 function rateLimit(ip) {
   const now = Date.now();
+  if (RATE_LIMIT_MAP.size > 400) {
+    for (const [key, record] of RATE_LIMIT_MAP) {
+      if (now - record.start > RATE_LIMIT_WINDOW) RATE_LIMIT_MAP.delete(key);
+    }
+  }
   const record = RATE_LIMIT_MAP.get(ip);
   if (!record) {
     RATE_LIMIT_MAP.set(ip, { count: 1, start: now });
@@ -32,8 +44,18 @@ function sanitize(str) {
 }
 
 module.exports = async function handler(req, res) {
-  // CORS headers
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const origin = req.headers.origin || '';
+  const allowedOrigins = [
+    'http://localhost:3000',
+    'http://localhost:5500',
+    'http://127.0.0.1:3000',
+    'http://127.0.0.1:5500',
+    'https://engminaashraf.vercel.app'
+  ];
+  if (origin && allowedOrigins.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
@@ -45,8 +67,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
 
-  // Rate limiting by IP
-  const ip = req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || 'unknown';
+  const ip = clientIp(req);
   if (rateLimit(ip)) {
     return res.status(429).json({ ok: false, error: 'Too many requests. Please try again later.' });
   }
@@ -60,7 +81,7 @@ module.exports = async function handler(req, res) {
   if (!email || typeof email !== 'string' || !/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/.test(email.trim())) {
     return res.status(400).json({ ok: false, error: 'Invalid email' });
   }
-  if (!phone || typeof phone !== 'string' || phone.trim().length < 4) {
+  if (!phone || typeof phone !== 'string' || phone.trim().length < 4 || phone.trim().length > 32) {
     return res.status(400).json({ ok: false, error: 'Invalid phone' });
   }
   if (!message || typeof message !== 'string' || message.trim().length < 10 || message.trim().length > 2000) {

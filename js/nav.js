@@ -19,12 +19,18 @@
         navBurger.setAttribute('aria-label', isOpen ? (document.documentElement.lang === 'ar' ? 'إغلاق القائمة' : 'Close menu') : (document.documentElement.lang === 'ar' ? 'فتح القائمة' : 'Open menu'));
       }
       if (isOpen) {
+        document.body.style.overflow = 'hidden';
         window.requestAnimationFrame(function () {
           const firstLink = navMobile.querySelector('a[href]');
           if (firstLink) firstLink.focus();
         });
-      } else if (shouldRestoreFocus && navBurger) {
-        navBurger.focus();
+      } else {
+        if (!document.querySelector('.modal-overlay.active') && !(document.getElementById('adm-ov') && document.getElementById('adm-ov').style.visibility === 'visible')) {
+          document.body.style.overflow = '';
+        }
+        if (shouldRestoreFocus && navBurger) {
+          navBurger.focus();
+        }
       }
     }
 
@@ -100,7 +106,7 @@
       const ctaRect = ctaSection ? ctaSection.getBoundingClientRect() : null;
       const ctaVisible = ctaRect && ctaRect.top < winHeight * 0.5;
 
-      // Show/hide button
+      if (!scrollTopBtn) return;
       if (scrollY > 300) {
         scrollTopBtn.classList.add('visible');
       } else {
@@ -189,6 +195,7 @@
 
     window.ScrollWrites.push((state) => {
       if (!state) return;
+      if (!scrollTopBtn) return;
       if (state.scrollY > 300) scrollTopBtn.classList.add('visible');
       else scrollTopBtn.classList.remove('visible');
 
@@ -217,7 +224,7 @@
 
 
     // Click handler — smart direction
-    scrollTopBtn.addEventListener('click', function () {
+    if (scrollTopBtn) scrollTopBtn.addEventListener('click', function () {
       if (scrollBtnMode === 'down') {
         // Scroll to last section (cta)
         const target = ctaSection || footerEl;
@@ -226,12 +233,15 @@
         }
       } else {
         // Scroll to top with reveal reset
-        document.querySelectorAll('.reveal').forEach(el => {
-          el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-          el.classList.remove('visible');
-        });
+        if (!(window.prefersReducedMotion && window.prefersReducedMotion()) && typeof obs !== 'undefined') {
+          document.querySelectorAll('.reveal').forEach(el => {
+            el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+            el.classList.remove('visible');
+          });
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
         setTimeout(() => {
+          if (typeof obs === 'undefined') return;
           document.querySelectorAll('.reveal').forEach(el => {
             el.style.transition = '';
             obs.observe(el);
@@ -241,25 +251,6 @@
     });
 
     // ══ TOP SCROLL PROGRESS LOGIC ══
-    const updateScrollProgress = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      let scrollPercent = 0;
-      if (docHeight > 0) {
-        scrollPercent = Math.round((scrollTop / docHeight) * 100);
-      }
-
-      const bar = document.getElementById('scrollProgressBar');
-      if (bar) {
-        bar.style.width = scrollPercent + '%';
-      }
-    };
-
-
-    /* 
-      -- TEMPORARILY DISABLED (Replaced by Batching System) --
-      window.addEventListener('scroll', updateScrollProgress, { passive: true });
-    */
     window.ScrollReads.push(() => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -273,7 +264,7 @@
     window.ScrollWrites.push((percent) => {
       const bar = document.getElementById('scrollProgressBar');
       if (bar) {
-        bar.style.width = percent + '%';
+        bar.style.transform = 'scaleX(' + (percent / 100) + ')';
       }
     });
 
@@ -281,8 +272,9 @@
       if(window.runGlobalScroll) window.requestAnimationFrame(window.runGlobalScroll);
     }, { passive: true });
     
-    // Initial run
-    if(window.runGlobalScroll) window.runGlobalScroll();
+    if (window.runGlobalScroll) {
+      window.requestAnimationFrame(window.runGlobalScroll);
+    }
 
 
     // 1.1 Active Navigation Link Indicator (Intersection Observer)
@@ -317,4 +309,4 @@
         activeObserver.observe(section);
       });
     }
-
+

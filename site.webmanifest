@@ -1,21 +1,17 @@
 {
   "name": "Mina Ashraf Portfolio",
-  "short_name": "Mina.Dev",
-  "description": "Portfolio of Mina Ashraf, Full-Stack .NET & Flutter Developer",
+  "short_name": "Mina.DEV",
+  "description": "Portfolio of Mina Ashraf, Full-Stack .NET and Flutter developer.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#080c0a",
-  "theme_color": "#2cbd49",
+  "theme_color": "#080c0a",
+  "lang": "en",
   "icons": [
     {
-      "src": "/assets/icon-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/assets/icon-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 370 402'%3E%3Crect width='370' height='402' fill='%23080c0a'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ]
 }

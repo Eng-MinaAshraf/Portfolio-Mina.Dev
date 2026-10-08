@@ -204,7 +204,7 @@
       return div.innerHTML;
     }
 
-    async function handleForm(e) {
+    window.handleForm = async function handleForm(e) {
       e.preventDefault();
       var form = e.target;
       var btn = document.getElementById('cf-btn');
@@ -286,9 +286,9 @@
         hasError = true;
       }
 
-      // WhatsApp number validation
+      // WhatsApp number validation (E.164 national number: 7–15 digits)
       var phoneClean = phoneNum.replace(/[\s\-]/g, '');
-      if (!/^\d{10}$/.test(phoneClean)) {
+      if (!/^\d{7,15}$/.test(phoneClean)) {
         if (!hasError) {
           phoneErr.querySelector('span:last-child').textContent = isAr ? 'ادخل رقم هاتف صحيح' : 'Enter a valid phone number';
           phoneErr.classList.add('show');
@@ -297,7 +297,7 @@
           phoneInput.focus();
         }
         hasError = true;
-      } else if (phoneClean.startsWith('0')) {
+      } else if (countryCode === '+20' && phoneClean.startsWith('0')) {
         if (!hasError) {
           phoneErr.querySelector('span:last-child').textContent = isAr ? 'لا تبدأ بصفر — ادخل الرقم بدون صفر البداية' : 'Don\'t start with 0 — enter number without leading zero';
           phoneErr.classList.add('show');
@@ -410,8 +410,8 @@
         if (f) {
           if (typeof f.requestSubmit === 'function') {
             f.requestSubmit();
-          } else {
-            f.dispatchEvent(new Event('submit', { cancelable: true }));
+          } else if (typeof window.handleForm === 'function') {
+            window.handleForm({ preventDefault: function () {}, target: f });
           }
         }
       });
@@ -430,4 +430,4 @@
       var sErr = document.getElementById('cf-submit-err');
       if (sErr) sErr.classList.remove('show');
     });
-
+

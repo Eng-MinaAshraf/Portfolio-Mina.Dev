@@ -51,12 +51,15 @@
     window.ScrollReads = window.ScrollReads || [];
     window.ScrollWrites = window.ScrollWrites || [];
 
+    const sectionScaleState = new WeakMap();
+
     window.ScrollReads.push(() => {
       const scrollY = window.scrollY;
+      const vh = window.innerHeight;
       let navScrolled = false;
       let navFloating = false;
       if (navEl) {
-        if (scrollY > window.innerHeight * 0.75) {
+        if (scrollY > vh * 0.75) {
           navFloating = true;
           navScrolled = true;
         } else if (scrollY > 20) {
@@ -64,38 +67,51 @@
         }
       }
 
-      const sectionsData = sectionsToScale.map(sec => {
-        const top = sec.offsetTop;
-        const height = sec.offsetHeight || window.innerHeight;
-        return { sec, top, height, scrollY };
+      const skipScale = window.prefersReducedMotion && window.prefersReducedMotion();
+      const sectionsData = skipScale ? [] : sectionsToScale.map(sec => {
+        const rect = sec.getBoundingClientRect();
+        const height = rect.height || vh;
+        let progress = 0;
+        if (rect.top < 0) {
+          progress = Math.min(-rect.top / height, 1);
+        }
+        return { sec, progress };
       });
 
-      return { navScrolled, navFloating, sectionsData };
+      return { navScrolled, navFloating, sectionsData, skipScale };
     });
 
     window.ScrollWrites.push((state) => {
       if (navEl) {
         if (state.navFloating) navEl.classList.add('floating');
         else navEl.classList.remove('floating');
-        
+
         if (state.navScrolled) navEl.classList.add('scrolled');
         else navEl.classList.remove('scrolled');
       }
 
+      if (state.skipScale) {
+        sectionsToScale.forEach(sec => {
+          sec.style.transform = '';
+          sec.style.borderRadius = '';
+          sec.style.boxShadow = '';
+        });
+        return;
+      }
+
       state.sectionsData.forEach(data => {
-        if (data.scrollY > data.top) {
-          const progress = Math.min((data.scrollY - data.top) / data.height, 1);
-          const scale = 1 - (progress * 0.06);
-          const borderRadius = progress * 40;
+        const prev = sectionScaleState.get(data.sec);
+        if (prev !== undefined && Math.abs(prev - data.progress) < 0.004) return;
+        sectionScaleState.set(data.sec, data.progress);
 
-          data.sec.style.transform = "scale(" + scale + ")";
-          data.sec.style.borderRadius = "0 0 " + borderRadius + "px " + borderRadius + "px";
-
-          if (progress > 0.01) {
-            data.sec.style.boxShadow = "0 20px 80px rgba(0, 0, 0, " + (progress * 0.65) + ")";
-          } else {
-            data.sec.style.boxShadow = 'none';
-          }
+        if (data.progress > 0) {
+          const scale = 1 - (data.progress * 0.06);
+          const borderRadius = data.progress * 40;
+          data.sec.style.transform = 'scale(' + scale + ')';
+          data.sec.style.borderRadius = '0 0 ' + borderRadius + 'px ' + borderRadius + 'px';
+          data.sec.style.boxShadow = data.progress > 0.01
+            ? '0 20px 80px rgba(0, 0, 0, ' + (data.progress * 0.65) + ')'
+            : 'none';
         } else {
           data.sec.style.transform = 'scale(1)';
           data.sec.style.borderRadius = '0px';
@@ -161,10 +177,12 @@
     function animateName() {
       const hname = document.querySelector('.hname');
       if (!hname) return;
-      const html = hname.innerHTML;
-      const lines = html.split(/<br\s*\/?>/i);
+      const source = hname.getAttribute('data-en') || hname.innerHTML;
+      const isArActive = document.documentElement.lang === 'ar';
+      const html = isArActive && hname.getAttribute('data-ar') ? hname.getAttribute('data-ar') : source;
+      const lines = String(html).split(/<br\s*\/?>/i);
       hname.innerHTML = lines.map(line => {
-        return `<span class="reveal-line"><span class="reveal-word">${line}</span></span>`;
+        return '<span class="reveal-line"><span class="reveal-word">' + line + '</span></span>';
       }).join('<br>');
     }
 
@@ -186,8 +204,10 @@
     let charIndex = 0;
     let isDeleting = false;
     let typingTimer = null;
+    let typingPaused = false;
 
     function typeRole() {
+      if (typingPaused) return;
       const roleContainer = document.querySelector('.hero-role span');
       if (!roleContainer) return;
 
@@ -224,6 +244,14 @@
       if (typingTimer) clearTimeout(typingTimer);
       charIndex = 0;
       isDeleting = false;
+      typingPaused = false;
+      if (window.prefersReducedMotion && window.prefersReducedMotion()) {
+        const roleContainer = document.querySelector('.hero-role span');
+        if (!roleContainer) return;
+        const isArActive = document.documentElement.lang === 'ar';
+        roleContainer.textContent = isArActive ? rolesAr[0] : rolesEn[0];
+        return;
+      }
       typeRole();
     }
 
@@ -235,6 +263,15 @@
 
       const isArActive = document.documentElement.lang === 'ar';
       const counters = document.querySelectorAll('.hs-val');
+      if (window.prefersReducedMotion && window.prefersReducedMotion()) {
+        counters.forEach(counter => {
+          const target = parseInt(counter.getAttribute('data-target'), 10);
+          if (isNaN(target)) return;
+          const suffix = counter.getAttribute('data-target') === '840' ? '+' : '';
+          counter.textContent = window.translateNum(target + suffix, isArActive);
+        });
+        return;
+      }
       counters.forEach(counter => {
         const target = parseInt(counter.getAttribute('data-target'), 10);
         if (isNaN(target)) return;
@@ -252,12 +289,12 @@
           const currentCount = Math.floor(easedProgress * target);
 
           const rawVal = currentCount + suffix;
-          counter.innerText = window.translateNum(rawVal, isArActive);
+          counter.textContent = window.translateNum(rawVal, isArActive);
 
           if (progress < 1) {
             requestAnimationFrame(updateCount);
           } else {
-            counter.innerText = window.translateNum(target + suffix, isArActive);
+            counter.textContent = window.translateNum(target + suffix, isArActive);
           }
         }
 
@@ -270,4 +307,13 @@
     window.startTyping = startTyping;
     window.animateCounters = animateCounters;
 
-
+    document.addEventListener('visibilitychange', function () {
+      typingPaused = document.hidden;
+      if (document.hidden) {
+        if (typingTimer) clearTimeout(typingTimer);
+      } else if (window.prefersReducedMotion && !window.prefersReducedMotion()) {
+        startTyping();
+      }
+    });
+
+

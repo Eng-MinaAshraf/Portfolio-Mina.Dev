@@ -15,6 +15,7 @@
         stopFlCycle();
 
         // Wait 1.5s for the initial entrance animation to finish before applying 'has-active' and highlighting
+        if (window.prefersReducedMotion && window.prefersReducedMotion()) return;
         flDelayTimeout = setTimeout(() => {
           flGrid.classList.add('has-active');
           flCurrentIdx = 0;

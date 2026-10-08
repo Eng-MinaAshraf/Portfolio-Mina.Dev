@@ -1,7 +1,11 @@
     // ══ PROJECT FILTER ══
     function filterProj(cat, btn) {
-      document.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('act'));
+      document.querySelectorAll('.pf-btn').forEach(b => {
+        b.classList.remove('act');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('act');
+      btn.setAttribute('aria-pressed', 'true');
       let visibleIdx = 0;
       document.querySelectorAll('.proj-card').forEach(c => {
         const isMatch = (cat === 'all' || c.dataset.cat === cat);
@@ -56,13 +60,29 @@
       });
 
       function startAuto() {
+        clearInterval(timer);
+        if (window.prefersReducedMotion && window.prefersReducedMotion()) return;
         timer = setInterval(function () { goTo(idx + 1); }, 5000);
       }
 
       wrap.addEventListener('mouseenter', function () { clearInterval(timer); });
       wrap.addEventListener('mouseleave', startAuto);
 
-      startAuto();
+      if ('IntersectionObserver' in window) {
+        const sliderObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) startAuto();
+            else clearInterval(timer);
+          });
+        }, { threshold: 0.2 });
+        sliderObs.observe(wrap);
+      } else {
+        startAuto();
+      }
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) clearInterval(timer);
+        else startAuto();
+      });
     });
 
     // ═══ PROJECT DATA & MODAL LOGIC ═══
@@ -298,7 +318,7 @@
         tags: ["ASP.NET Core MVC", "SQL Server", "EF Core", "C#", "Bootstrap"],
         github: "https://github.com/Eng-MinaAshraf/Real-Estate-Project",
         demo: null,
-        video: `<div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/1214271400?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="My movie 2"></iframe></div><script src="https://player.vimeo.com/api/player.js"><\/script>`,
+        video: "https://player.vimeo.com/video/1214271400?badge=0&autopause=0&autoplay=1&muted=1&loop=1",
         imgs: [
           "https://i.ibb.co/WN0w7RL2/Logo.png",
           "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80",
@@ -307,11 +327,35 @@
         ]
       }
     };
+    window.projectData = projectData;
+    window.filterProj = filterProj;
+
+    function extractVideoSrc(video) {
+      if (!video) return '';
+      if (/^https:\/\/(player\.vimeo\.com|www\.youtube\.com|youtube\.com|www\.youtube-nocookie\.com)\//i.test(video)) {
+        return video;
+      }
+      const match = String(video).match(/src=["'](https:\/\/(?:player\.vimeo\.com|www\.youtube\.com|www\.youtube-nocookie\.com)[^"']+)["']/i);
+      return match ? match[1].replace(/&amp;/g, '&') : '';
+    }
 
     function openVideoModal(videoHtml) {
       const modal = document.getElementById('video-modal');
       const content = document.getElementById('video-modal-content');
-      content.innerHTML = videoHtml;
+      const src = extractVideoSrc(videoHtml);
+      content.replaceChildren();
+      if (!src) return;
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'padding:56.25% 0 0 0;position:relative;';
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = 'Project video';
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;';
+      wrap.appendChild(iframe);
+      content.appendChild(wrap);
       modal.classList.add('active');
       ModalA11y.open(modal, closeVideoModal, '[aria-label="Close Video"]');
     }
@@ -319,9 +363,60 @@
       const modal = document.getElementById('video-modal');
       const content = document.getElementById('video-modal-content');
       modal.classList.remove('active');
-      setTimeout(() => { content.innerHTML = ''; }, 300);
-      if (!document.getElementById('project-modal').classList.contains('active')) {
-        document.body.style.overflow = '';
-      }
+      setTimeout(() => { content.replaceChildren(); }, 300);
       ModalA11y.close(modal);
     }
+    window.openVideoModal = openVideoModal;
+    window.closeVideoModal = closeVideoModal;
+
+    (function loadPublicExtraProjects() {
+      const grid = document.getElementById('extra-projects');
+      if (!grid) return;
+      const template = document.getElementById('extra-project-template');
+      if (!template) return;
+      const SUPABASE_URL = 'https://lhzqvrdopycmzlzilfrr.supabase.co';
+      const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxoenF2cmRvcHljbXpsemlsZnJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxODQ3NjAsImV4cCI6MjEwMjc2MDc2MH0.Y3Nqhf9cfzrcH9Oec3BcrHsSOEgIa5VGFPsxK6zHcBg';
+
+      fetch(SUPABASE_URL + '/rest/v1/projects?select=*&order=num.asc', {
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY
+        }
+      }).then(function (res) {
+        if (!res.ok) return [];
+        return res.json();
+      }).then(function (rows) {
+        if (!Array.isArray(rows) || !rows.length) return;
+        grid.replaceChildren();
+        rows.forEach(function (p) {
+          const clone = template.content.cloneNode(true);
+          const card = clone.querySelector('.proj-card');
+          if (card && p.cat) card.dataset.cat = p.cat;
+          const img = clone.querySelector('.proj-img-element');
+          const noimg = clone.querySelector('.proj-noimg-element');
+          if (img && p.img && /^https?:\/\//i.test(p.img)) {
+            img.src = p.img;
+            img.alt = p.nameEn || 'Project';
+            img.style.display = 'block';
+            if (noimg) noimg.style.display = 'none';
+          }
+          const badge = clone.querySelector('.badge-text');
+          if (badge) badge.textContent = p.badge || '';
+          const num = clone.querySelector('.num-text');
+          if (num) num.textContent = (p.num || '') + ' / PROJECT';
+          const nameText = clone.querySelector('.name-text');
+          if (nameText) {
+            nameText.textContent = (p.nameEn || '').toUpperCase();
+            nameText.dataset.en = (p.nameEn || '').toUpperCase();
+            nameText.dataset.ar = (p.nameAr || p.nameEn || '').toUpperCase();
+          }
+          const descText = clone.querySelector('.desc-text');
+          if (descText) {
+            descText.textContent = p.descEn || '';
+            descText.dataset.en = p.descEn || '';
+            descText.dataset.ar = p.descAr || p.descEn || '';
+          }
+          grid.appendChild(clone);
+        });
+      }).catch(function () { });
+    })();

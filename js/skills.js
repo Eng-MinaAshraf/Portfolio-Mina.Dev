@@ -2,6 +2,14 @@
     const skillCards = document.querySelectorAll('.skill-cat');
     const skillsGrid = document.querySelector('.skills-grid');
 
+    // A11y: Inject aria-labels into skill cards for screen readers
+    skillCards.forEach(card => {
+      const titleEl = card.querySelector('h3, h4');
+      if (titleEl && !card.hasAttribute('aria-label')) {
+        card.setAttribute('aria-label', (titleEl.getAttribute('data-en') || titleEl.textContent) + ' Skill');
+      }
+    });
+
     // Independent skills card manual hover/expand animated counting percentage and progress bar fill
     function animateSinglePercent(card) {
       if (card.dataset.animating === 'true') return;
@@ -80,25 +88,34 @@
         card.addEventListener('mousemove', e => {
           if (skillsGrid && skillsGrid.classList.contains('intro-running')) return;
           if (window.prefersReducedMotion()) return;
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          card.style.setProperty('--mouse-x', `${x}px`);
-          card.style.setProperty('--mouse-y', `${y}px`);
+          if (card._tiltRaf) return;
+          const clientX = e.clientX;
+          const clientY = e.clientY;
+          card._tiltRaf = window.requestAnimationFrame(() => {
+            card._tiltRaf = 0;
+            const rect = card.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
 
-          // Ultra-subtle 3D Tilt calculation
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
-          const rotateX = -(y - centerY) / 60;
-          const rotateY = (x - centerX) / 60;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = -(y - centerY) / 60;
+            const rotateY = (x - centerX) / 60;
 
-          card.style.transform = `perspective(1000px) translateY(-3px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            card.style.transform = `perspective(1000px) translateY(-3px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+          });
         });
 
         card.addEventListener('mouseleave', () => {
           if (skillsGrid && skillsGrid.classList.contains('intro-running')) return;
           card.style.transition = 'transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.4s ease, box-shadow 0.4s ease';
           card.style.transform = 'perspective(1000px) translateY(0) rotateX(0deg) rotateY(0deg)';
+          if (card._tiltRaf) {
+            cancelAnimationFrame(card._tiltRaf);
+            card._tiltRaf = 0;
+          }
 
           // Reset states on leave
           card.removeAttribute('data-hovered');
@@ -225,7 +242,18 @@
           entries.forEach(entry => {
             if (entry.isIntersecting && !tourStarted && !tourCompleted) {
               tourStarted = true;
-              runSkillsIntroTour();
+              if (window.prefersReducedMotion && window.prefersReducedMotion()) {
+                tourCompleted = true;
+                skillCards.forEach(card => {
+                  const percent = card.getAttribute('data-percent');
+                  const fill = card.querySelector('.progress-bar-fill');
+                  const percentText = card.querySelector('.progress-percent');
+                  if (fill && percent) fill.style.width = percent + '%';
+                  if (percentText && percent) percentText.textContent = window.translateNum(percent + '%', document.documentElement.lang === 'ar');
+                });
+              } else {
+                runSkillsIntroTour();
+              }
               sectionObserver.unobserve(entry.target);
             }
           });
@@ -246,4 +274,4 @@
         });
       }
     }
-
+

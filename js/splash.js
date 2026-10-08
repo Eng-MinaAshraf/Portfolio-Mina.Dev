@@ -34,6 +34,7 @@
         document.documentElement.classList.add('splash-docked');
         splash.classList.add('is-complete');
         document.documentElement.classList.remove('splash-active');
+        window.dispatchEvent(new Event('portfolio:splash-complete'));
       }
 
       function clamp(value, min, max) {

@@ -1,6 +1,5 @@
 // ══ ADMIN ══
 const AKEY = 'mina_projects';
-const APASS = '1392005';
 let adminOpen = false;
 let editingId = null;
 
@@ -47,7 +46,6 @@ window.openAdminLogin = function () {
   errEl.style.display = 'none';
   passInput.value = '';
   modal.classList.add('active');
-  document.body.style.overflow = 'hidden';
 
   // Refresh lucide icons inside login modal
   if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -59,31 +57,45 @@ window.openAdminLogin = function () {
 window.closeAdminLogin = function () {
   const modal = document.getElementById('admin-login-modal');
   modal.classList.remove('active');
-  document.body.style.overflow = '';
   location.hash = '';
   ModalA11y.close(modal);
 };
 
-window.handleAdminLogin = function (e) {
+let adminPassMemory = '';
+
+window.handleAdminLogin = async function (e) {
   e.preventDefault();
   const passInput = document.getElementById('admin-password-input');
   const errEl = document.getElementById('admin-login-error');
-  const modalContainer = document.querySelector('#admin-login-modal .modal-container');
+  const submitBtn = e.target && e.target.querySelector ? e.target.querySelector('[type="submit"]') : null;
+  const password = passInput ? passInput.value : '';
 
-  if (passInput.value === APASS) {
+  if (errEl) errEl.style.display = 'none';
+  if (!password.trim()) {
+    if (errEl) errEl.style.display = 'block';
+    return;
+  }
+
+  if (submitBtn) submitBtn.disabled = true;
+  try {
+    const res = await fetch('/api/admin-auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: password })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      if (errEl) errEl.style.display = 'block';
+      return;
+    }
     sessionStorage.setItem('admin_ok', '1');
+    adminPassMemory = password;
     closeAdminLogin();
     setTimeout(showAdminPanel, 400);
-  } else {
-    errEl.style.display = 'block';
-    passInput.value = '';
-    passInput.focus();
-
-    // Add a premium shake animation to the modal container on error
-    modalContainer.style.animation = 'shake 0.4s ease';
-    setTimeout(() => {
-      modalContainer.style.animation = '';
-    }, 400);
+  } catch (err) {
+    if (errEl) errEl.style.display = 'block';
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
   }
 };
 
@@ -93,7 +105,6 @@ async function showAdminPanel() {
   adm.style.visibility = 'visible';
   adm.style.pointerEvents = 'all';
   adm.querySelector('.adm-scroll').style.transform = 'scale(1) translateY(0)';
-  document.body.style.overflow = 'hidden';
   adminOpen = true;
   editingId = null;
   resetAdminForm();
@@ -132,7 +143,6 @@ function closeAdmin() {
   adm.style.visibility = 'hidden';
   adm.style.pointerEvents = 'none';
   adm.querySelector('.adm-scroll').style.transform = 'scale(0.95) translateY(20px)';
-  document.body.style.overflow = '';
   adminOpen = false;
   editingId = null;
   location.hash = '';
@@ -176,7 +186,7 @@ async function saveAP(ps) {
           'Authorization': `Bearer ${SUPABASE_KEY}`,
           'Content-Type': 'application/json',
           'Prefer': 'resolution=merge-duplicates',
-          'x-admin-pass': APASS // Custom header for Supabase RLS Security
+          'x-admin-pass': adminPassMemory
         },
         body: JSON.stringify(ps)
       });
@@ -323,7 +333,7 @@ async function adminDelete(id) {
         headers: {
           'apikey': SUPABASE_KEY,
           'Authorization': 'Bearer ' + SUPABASE_KEY,
-          'x-admin-pass': APASS
+          'x-admin-pass': adminPassMemory
         }
       });
     } catch (e) {
@@ -412,7 +422,7 @@ async function renderExtraProjects() {
 
     const img = clone.querySelector('.proj-img-element');
     const noimg = clone.querySelector('.proj-noimg-element');
-    if (p.img) {
+    if (p.img && /^https?:\/\//i.test(p.img)) {
       img.src = p.img;
       img.alt = p.nameEn;
       img.style.display = 'block';
@@ -460,8 +470,14 @@ async function renderExtraProjects() {
 
     const ghLink = clone.querySelector('.gh-link');
     if (p.gh) {
-      ghLink.href = p.gh;
-      ghLink.style.display = 'inline-flex';
+      try {
+        var ghUrl = new URL(p.gh, window.location.href);
+        if (ghUrl.protocol === 'http:' || ghUrl.protocol === 'https:') {
+          ghLink.href = ghUrl.href;
+          ghLink.rel = 'noopener noreferrer';
+          ghLink.style.display = 'inline-flex';
+        }
+      } catch (error) { }
     }
 
     const viewBtn = clone.querySelector('.view-btn');
@@ -589,7 +605,7 @@ async function saveTableData(table, fallbackKey, items) {
           'Authorization': 'Bearer ' + SUPABASE_KEY,
           'Content-Type': 'application/json',
           'Prefer': 'resolution=merge-duplicates',
-          'x-admin-pass': localStorage.getItem('A_PASS')
+          'x-admin-pass': adminPassMemory
         },
         body: JSON.stringify(items)
       });
@@ -608,7 +624,7 @@ async function deleteTableItem(table, id) {
         headers: {
           'apikey': SUPABASE_KEY,
           'Authorization': 'Bearer ' + SUPABASE_KEY,
-          'x-admin-pass': localStorage.getItem('A_PASS')
+          'x-admin-pass': adminPassMemory
         }
       });
     } catch (e) {
@@ -890,18 +906,24 @@ async function renderExtraExperiences() {
   document.querySelectorAll('.extra-exp-item').forEach(e => e.remove());
 
   const isAr = document.documentElement.lang === 'ar';
+  const esc = (str) => {
+    if (!str) return '';
+    return String(str).replace(/[&<>'"]/g, t => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'}[t]));
+  };
   
   exps.forEach((p, idx) => {
     const item = document.createElement('div');
     item.className = 'exp-item extra-exp-item reveal reveal-right active'; // Make them visible initially
-    const role = isAr ? (p.roleAr || p.roleEn) : p.roleEn;
-    const desc = isAr ? (p.descAr || p.descEn) : p.descEn;
+    const role = esc(isAr ? (p.roleAr || p.roleEn) : p.roleEn);
+    const desc = esc(isAr ? (p.descAr || p.descEn) : p.descEn);
     const bullets = isAr ? (p.bulletsAr && p.bulletsAr.length ? p.bulletsAr : p.bulletsEn) : p.bulletsEn;
+    const comp = esc(p.company);
+    const period = esc(p.period);
     
     let bulletsHtml = '';
     if (bullets && bullets.length) {
       bulletsHtml = '<div class="exp-bullets">' + bullets.map(b => 
-        '<div class="exp-bullet"><i data-lucide="check" class="exp-bullet-icon"></i><span>' + b + '</span></div>'
+        '<div class="exp-bullet"><i data-lucide="check" class="exp-bullet-icon"></i><span>' + esc(b) + '</span></div>'
       ).join('') + '</div>';
     }
 
@@ -911,15 +933,15 @@ async function renderExtraExperiences() {
         <div class="exp-head">
           <div style="display: flex; gap: 16px; align-items: center; flex: 1; min-width: 0; flex-wrap: wrap;">
             <div class="exp-logo-wrap">
-              ${p.logo ? `<img src="${p.logo}" alt="Logo" loading="lazy" width="64" height="64">` : ''}
+              ${p.logo ? `<img src="${esc(p.logo)}" alt="Logo" loading="lazy" width="64" height="64">` : ''}
             </div>
             <div style="flex: 1; min-width: 0;">
               <div class="exp-period">
                 <i data-lucide="calendar" class="exp-period-icon"></i>
-                <span>${p.period}</span>
+                <span>${period}</span>
               </div>
               <div class="exp-role"><span>${role}</span></div>
-              <div class="exp-company">${p.company}</div>
+              <div class="exp-company">${comp}</div>
             </div>
           </div>
         </div>
@@ -938,6 +960,11 @@ async function renderExtraSkills() {
   
   document.querySelectorAll('.extra-skill-item').forEach(e => e.remove());
 
+  const esc = (str) => {
+    if (!str) return '';
+    return String(str).replace(/[&<>'"]/g, t => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'}[t]));
+  };
+
   skills.forEach(p => {
     let gridSelector = '';
     if (p.cat === 'frontend') gridSelector = '#skills .skills-grid .skill-category:nth-child(1) .skill-list';
@@ -952,12 +979,12 @@ async function renderExtraSkills() {
     li.className = 'extra-skill-item';
     let iconHtml = '';
     if (p.icon && (p.icon.startsWith('http') || p.icon.startsWith('data:'))) {
-      iconHtml = `<img src="${p.icon}" style="width:20px;height:20px;object-fit:contain" />`;
+      iconHtml = `<img src="${esc(p.icon)}" style="width:20px;height:20px;object-fit:contain" />`;
     } else {
-      iconHtml = `<i data-lucide="${p.icon || 'code'}"></i>`;
+      iconHtml = `<i data-lucide="${esc(p.icon || 'code')}"></i>`;
     }
     
-    li.innerHTML = `<div class="skill-name">${iconHtml}<span>${p.name}</span></div>`;
+    li.innerHTML = `<div class="skill-name">${iconHtml}<span>${esc(p.name)}</span></div>`;
     list.appendChild(li);
   });
   if (window.lucide) lucide.createIcons();
@@ -980,6 +1007,11 @@ async function renderExtraCertificates() {
   document.querySelectorAll('.extra-cert-card').forEach(e => e.remove());
   document.querySelectorAll('.extra-cert-dot').forEach(e => e.remove());
 
+  const esc = (str) => {
+    if (!str) return '';
+    return String(str).replace(/[&<>'"]/g, t => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'}[t]));
+  };
+
   certs.forEach((p, index) => {
     // 1. Create Card
     const card = document.createElement('div');
@@ -990,15 +1022,15 @@ async function renderExtraCertificates() {
     
     card.innerHTML = `
       <div class="cert-img-wrap">
-        <img src="${p.img || 'https://via.placeholder.com/600x400'}" alt="${p.title}" class="cert-img" loading="lazy">
+        <img src="${esc(p.img || 'https://via.placeholder.com/600x400')}" alt="${esc(p.title)}" class="cert-img" loading="lazy">
         <div class="cert-glow"></div>
       </div>
       <div class="cert-info">
-        <h3 class="cert-title">${p.title}</h3>
-        <p class="cert-issuer">${p.issuer}</p>
+        <h3 class="cert-title">${esc(p.title)}</h3>
+        <p class="cert-issuer">${esc(p.issuer)}</p>
         <div class="cert-meta">
-          <span class="cert-date"><i data-lucide="calendar"></i> ${p.date}</span>
-          ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" class="cert-link">Credential <i data-lucide="external-link"></i></a>` : ''}
+          <span class="cert-date"><i data-lucide="calendar"></i> ${esc(p.date)}</span>
+          ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener" class="cert-link">Credential <i data-lucide="external-link"></i></a>` : ''}
         </div>
       </div>
     `;

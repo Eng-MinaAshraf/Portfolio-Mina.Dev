@@ -1,6 +1,17 @@
     // ═══ SHARED MODAL ACCESSIBILITY HELPER (focus trap + Escape + focus restore) ═══
     const ModalA11y = (function () {
       const stack = [];
+      let bodyLockCount = 0;
+
+      function lockBody() {
+        bodyLockCount += 1;
+        document.body.style.overflow = 'hidden';
+      }
+
+      function unlockBody() {
+        bodyLockCount = Math.max(0, bodyLockCount - 1);
+        if (bodyLockCount === 0) document.body.style.overflow = '';
+      }
 
       function getFocusable(container) {
         return Array.from(container.querySelectorAll(
@@ -45,6 +56,7 @@
         const handler = (e) => handleKeydown(e, overlay, onClose);
         document.addEventListener('keydown', handler, true);
         stack.push({ overlay, trigger, handler });
+        lockBody();
 
         setTimeout(() => {
           const preferred = initialFocusSelector ? overlay.querySelector(initialFocusSelector) : null;
@@ -65,6 +77,7 @@
         const state = stack[idx];
         document.removeEventListener('keydown', state.handler, true);
         stack.splice(idx, 1);
+        unlockBody();
         if (state.trigger && typeof state.trigger.focus === 'function' && document.contains(state.trigger)) {
           setTimeout(() => state.trigger.focus(), 0);
         }
@@ -76,6 +89,20 @@
     let modalTimer = null;
     let currentSlideIdx = 0;
     let modalImgs = [];
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, function (ch) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+      });
+    }
+
+    function safeHttpUrl(url) {
+      try {
+        var parsed = new URL(url, window.location.href);
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return parsed.href;
+      } catch (error) { }
+      return '';
+    }
 
     window.openProjModal = function (id) {
       const proj = projectData[id];
@@ -96,7 +123,7 @@
       feats.forEach(f => {
         const li = document.createElement('li');
         li.className = 'modal-feature-item';
-        li.innerHTML = `<i data-lucide="check" class="modal-feature-icon"></i> <span>${window.translateNum(f, isAr)}</span>`;
+        li.innerHTML = `<i data-lucide="check" class="modal-feature-icon"></i> <span>${escapeHtml(window.translateNum(f, isAr))}</span>`;
         featList.appendChild(li);
       });
 
@@ -112,25 +139,30 @@
 
       // Populate CTAs
       const btnGit = document.getElementById('modal-btn-git');
-      btnGit.href = proj.github;
+      const safeGit = safeHttpUrl(proj.github);
+      btnGit.href = safeGit || '#';
+      btnGit.rel = 'noopener noreferrer';
+      btnGit.style.display = safeGit ? '' : 'none';
 
       const btnDemo = document.getElementById('modal-btn-demo');
       const btnVideo = document.getElementById('modal-btn-video');
 
+      btnDemo.rel = 'noopener noreferrer';
       if (proj.demo && !proj.video) {
-        btnDemo.style.display = 'inline-flex';
-        btnDemo.href = proj.demo;
+        const safeDemo = safeHttpUrl(proj.demo);
+        btnDemo.style.display = safeDemo ? 'inline-flex' : 'none';
+        btnDemo.href = safeDemo || '#';
         if (btnVideo) btnVideo.style.display = 'none';
       } else if (proj.video && !proj.demo) {
         btnDemo.style.display = 'none';
         if (btnVideo) {
           btnVideo.style.display = 'inline-flex';
-          btnVideo.onclick = () => openVideoModal(proj.video);
+          btnVideo.onclick = () => window.openVideoModal(proj.video);
         }
       } else if (proj.demo && proj.video) {
-        // If both exist, show demo
-        btnDemo.style.display = 'inline-flex';
-        btnDemo.href = proj.demo;
+        const safeDemo = safeHttpUrl(proj.demo);
+        btnDemo.style.display = safeDemo ? 'inline-flex' : 'none';
+        btnDemo.href = safeDemo || '#';
         if (btnVideo) btnVideo.style.display = 'none';
       } else {
         btnDemo.style.display = 'none';
@@ -143,9 +175,15 @@
       track.innerHTML = '';
 
       modalImgs.forEach(imgUrl => {
+        const safeSrc = safeHttpUrl(imgUrl);
+        if (!safeSrc) return;
         const slide = document.createElement('div');
         slide.className = 'modal-slide';
-        slide.innerHTML = `<img src="${imgUrl}" alt="Project slide" loading="lazy">`;
+        const img = document.createElement('img');
+        img.src = safeSrc;
+        img.alt = 'Project slide';
+        img.loading = 'lazy';
+        slide.appendChild(img);
         track.appendChild(slide);
       });
 
@@ -155,7 +193,16 @@
       modalImgs.forEach((_, idx) => {
         const dot = document.createElement('span');
         dot.className = `modal-slide-dot ${idx === 0 ? 'active' : ''}`;
+        dot.setAttribute('role', 'button');
+        dot.setAttribute('tabindex', '0');
+        dot.setAttribute('aria-label', 'Slide ' + (idx + 1));
         dot.onclick = () => goToModalSlide(idx);
+        dot.onkeydown = (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            goToModalSlide(idx);
+          }
+        };
         dotsContainer.appendChild(dot);
       });
 
@@ -170,28 +217,21 @@
       }
 
       // Add cursor listeners inside modal for premium hover effects.
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      if (window.applyCursorHover) {
         setTimeout(() => {
-          const cur = document.getElementById('cur');
-          const ring = document.getElementById('cur-ring');
-          document.querySelectorAll('#project-modal a, #project-modal button, #project-modal .modal-slide-dot').forEach(el => {
-            el.addEventListener('mouseenter', () => { cur.style.width = '14px'; cur.style.height = '14px'; ring.style.width = '50px'; ring.style.height = '50px'; ring.style.borderColor = 'rgba(0,255,135,.8)' });
-            el.addEventListener('mouseleave', () => { cur.style.width = '10px'; cur.style.height = '10px'; ring.style.width = '36px'; ring.style.height = '36px'; ring.style.borderColor = 'rgba(0,255,135,.45)' });
-          });
+          document.querySelectorAll('#project-modal a, #project-modal button, #project-modal .modal-slide-dot').forEach(window.applyCursorHover);
         }, 100);
       }
 
       // Show Modal
       const modal = document.getElementById('project-modal');
       modal.classList.add('active');
-      document.body.style.overflow = 'hidden'; // Lock background scrolling
       ModalA11y.open(modal, closeProjModal, '.modal-close-btn');
     };
 
     window.closeProjModal = function () {
       const modal = document.getElementById('project-modal');
       modal.classList.remove('active');
-      document.body.style.overflow = ''; // Unlock scrolling
       window.activeProjId = null;
 
       // Stop slideshow timer
@@ -228,8 +268,9 @@
     function startModalSlideshowTimer() {
       clearInterval(modalTimer);
       if (modalImgs.length < 2) return;
+      if (window.prefersReducedMotion && window.prefersReducedMotion()) return;
       modalTimer = setInterval(() => {
         nextModalSlide();
-      }, 4000); // Change slide every 4 seconds
+      }, 4000);
     }
-
+

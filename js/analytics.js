@@ -32,7 +32,7 @@
         },
         body: JSON.stringify({ stat_name: statName })
       });
-    } catch (err) { }
+    } catch (err) { console.warn('[analytics] incrementStat failed:', err); }
   }
 
   document.addEventListener('DOMContentLoaded', () => {

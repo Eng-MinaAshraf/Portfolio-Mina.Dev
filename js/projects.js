@@ -418,5 +418,5 @@
           }
           grid.appendChild(clone);
         });
-      }).catch(function () { });
+      }).catch(function (err) { console.warn('[projects] Supabase fetch failed:', err); });
     })();

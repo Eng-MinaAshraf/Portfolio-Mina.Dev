@@ -1,4 +1,4 @@
-
+﻿
     
 
     /* ═══ LIGHT MODE ═══ */
@@ -158,7 +158,7 @@
       border-radius: 50%;
       background: var(--adim);
       color: var(--accent);
-      transition: all .2s;
+      transition: opacity 0.2s, transform 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
       margin-inline-start: var(--space-1);
       padding: 0
     }
@@ -600,7 +600,7 @@
       font-weight: var(--font-weight-bold);
       padding: 6px 15px;
       border-radius: var(--radius-sm);
-      transition: all 0.3s ease;
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s ease;
     }
 
     .nav-cta::after {
@@ -637,7 +637,7 @@
       font-family: "DM Mono", monospace;
       font-size: 12px;
       font-weight: 600;
-      transition: all .2s;
+      transition: opacity 0.2s, transform 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
       letter-spacing: 1px;
       margin-inline-start: var(--space-2)
     }
@@ -1384,7 +1384,7 @@
       letter-spacing: 1px;
       border-radius: var(--radius-sm);
       text-decoration: none;
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
       text-transform: uppercase;
       border: none;
       position: relative;
@@ -1442,7 +1442,7 @@
       letter-spacing: 1px;
       border-radius: var(--radius-sm);
       text-decoration: none;
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
       text-transform: uppercase;
       will-change: transform;
       backface-visibility: hidden;
@@ -1819,7 +1819,7 @@
       display: flex;
       align-items: center;
       gap: 11px;
-      transition: all .2s;
+      transition: opacity 0.2s, transform 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
       text-decoration: none;
       color: var(--text)
     }
@@ -2449,7 +2449,7 @@ html[lang="ar"] .card-footer {
       border-radius: 50%;
       background: var(--exp-dot-bg);
       border: 2px solid var(--exp-dot-brd);
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       z-index: 5;
     }
 
@@ -2471,7 +2471,7 @@ html[lang="ar"] .card-footer {
       border: 1px solid var(--brd2);
       border-radius: 16px;
       padding: var(--space-5);
-      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.4s, transform 0.4s, background-color 0.4s, color 0.4s, border-color 0.4s, box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
       position: relative;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
       text-align: var(--exp-text-align);
@@ -2497,7 +2497,7 @@ html[lang="ar"] .card-footer {
       border: 1px solid var(--exp-logo-brd);
       overflow: hidden;
       flex-shrink: 0;
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     .exp-logo-wrap img {
@@ -2507,7 +2507,7 @@ html[lang="ar"] .card-footer {
       padding: 6px;
       filter: grayscale(100%) brightness(1.2) contrast(1);
       opacity: 0.75;
-      transition: all 0.3s ease;
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s ease;
     }
     
     html[data-theme="light"] .exp-logo-wrap img {
@@ -2759,7 +2759,7 @@ html[lang="ar"] .card-footer {
       border: 1.5px solid var(--edu-logo-brd);
       overflow: hidden;
       flex-shrink: 0;
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
       z-index: 1;
     }
 
@@ -3132,7 +3132,7 @@ html[lang="ar"] .card-footer {
       border: 1px solid rgba(255, 255, 255, 0.08);
       padding: 5px var(--space-3);
       border-radius: var(--radius-sm);
-      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.25s, transform 0.25s, background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
       cursor: default;
     }
 
@@ -3184,7 +3184,7 @@ html[lang="ar"] .card-footer {
       border: 1px solid var(--brd2);
       background: rgba(255, 255, 255, 0.02);
       color: var(--text2);
-      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.25s, transform 0.25s, background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
       letter-spacing: .5px
     }
 
@@ -3484,7 +3484,7 @@ html[lang="ar"] .card-footer {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.08);
       color: rgba(255, 255, 255, 0.8);
-      transition: all 0.2s ease;
+      transition: opacity 0.2s, transform 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s ease;
     }
 
     .proj-card:hover .ptag {
@@ -3525,7 +3525,7 @@ html[lang="ar"] .card-footer {
       border-radius: var(--radius-sm);
       text-decoration: none;
       letter-spacing: .5px;
-      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.25s, transform 0.25s, background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
       text-transform: uppercase
     }
 
@@ -3675,7 +3675,7 @@ html[lang="ar"] .card-footer {
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: opacity 0.25s, transform 0.25s, background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s ease;
       z-index: 10;
     }
 
@@ -3795,7 +3795,7 @@ html[lang="ar"] .card-footer {
       text-decoration: none;
       text-transform: uppercase;
       font-weight: var(--font-weight-bold);
-      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.25s, transform 0.25s, background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
       cursor: pointer;
     }
 
@@ -3881,7 +3881,7 @@ html[lang="ar"] .card-footer {
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.4);
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: opacity 0.25s, transform 0.25s, background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s ease;
     }
 
     .modal-slide-dot.active {
@@ -3905,7 +3905,7 @@ html[lang="ar"] .card-footer {
       cursor: pointer;
       z-index: 5;
       opacity: 0;
-      transition: all 0.25s ease;
+      transition: opacity 0.25s, transform 0.25s, background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s ease;
     }
 
     .modal-visuals:hover .modal-arrow {
@@ -4039,7 +4039,7 @@ html[lang="ar"] .card-footer {
       border: 1px solid var(--brd2);
       border-radius: 16px;
       padding: 28px var(--space-6);
-      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.4s, transform 0.4s, background-color 0.4s, color 0.4s, border-color 0.4s, box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
       position: relative;
       overflow: hidden;
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.03);
@@ -4091,13 +4091,13 @@ html[lang="ar"] .card-footer {
       justify-content: center;
       color: var(--accent);
       margin-bottom: var(--space-5);
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     .serv-icon i {
       width: 24px;
       height: 24px;
-      transition: all 0.3s ease;
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s ease;
     }
 
     html[data-theme="light"] .serv-icon {
@@ -4174,7 +4174,7 @@ html[lang="ar"] .card-footer {
       color: var(--accent);
       opacity: 0.15;
       transform: translateX(-8px);
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -4343,7 +4343,7 @@ html[lang="ar"] .card-footer {
       border: 1px solid var(--brd2);
       border-radius: 14px;
       text-decoration: none;
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
       color: var(--text);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.02);
     }
@@ -4393,7 +4393,7 @@ html[lang="ar"] .card-footer {
       color: rgba(255, 255, 255, 0.6);
       flex-shrink: 0;
       overflow: hidden;
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     html[data-theme="light"] .cl-icon {
@@ -4514,7 +4514,7 @@ html[lang="ar"] .card-footer {
       display: flex;
       flex-direction: column;
       gap: var(--space-4);
-      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.4s, transform 0.4s, background-color 0.4s, color 0.4s, border-color 0.4s, box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     .cf-label {
@@ -4567,7 +4567,7 @@ html[lang="ar"] .card-footer {
       font-size: 13.5px;
       color: var(--input-color);
       outline: none;
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     html[data-theme="light"] .cf-input {
@@ -4627,7 +4627,7 @@ html[lang="ar"] .card-footer {
       font-weight: var(--font-weight-bold);
       letter-spacing: 0.5px;
       text-transform: uppercase;
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -4716,7 +4716,7 @@ html[lang="ar"] .card-footer {
       font-size: 13px;
       color: var(--text-primary);
       cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
       user-select: none;
     }
 
@@ -4998,7 +4998,7 @@ html[lang="ar"] .card-footer {
       padding: var(--space-6) var(--space-5);
       text-align: center;
       text-decoration: none;
-      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.4s, transform 0.4s, background-color 0.4s, color 0.4s, border-color 0.4s, box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -5031,7 +5031,7 @@ html[lang="ar"] .card-footer {
       border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
       flex-shrink: 0;
-      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.4s, transform 0.4s, background-color 0.4s, color 0.4s, border-color 0.4s, box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     .fl-logo img {
@@ -5040,7 +5040,7 @@ html[lang="ar"] .card-footer {
       object-fit: cover;
       filter: invert(0.9) grayscale(1) contrast(1.2) brightness(1.1);
       opacity: 0.65;
-      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.4s, transform 0.4s, background-color 0.4s, color 0.4s, border-color 0.4s, box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     .fl-card:hover .fl-logo {
@@ -5115,7 +5115,7 @@ html[lang="ar"] .card-footer {
       color: var(--accent);
       font-family: "DM Mono", monospace;
       letter-spacing: .5px;
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
       margin-top: var(--space-1);
       opacity: 0.35;
       font-weight: bold;
@@ -5313,7 +5313,7 @@ html[lang="ar"] .card-footer {
       font-weight: var(--font-weight-medium);
       color: var(--text3);
       text-decoration: none;
-      transition: all 0.3s ease;
+      transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s ease;
       position: relative;
       padding-bottom: var(--space-1);
       display: inline-flex;

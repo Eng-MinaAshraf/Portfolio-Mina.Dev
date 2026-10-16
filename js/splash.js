@@ -161,6 +161,12 @@
           completeSplash();
           return;
         }
+        var isMobile = window.matchMedia('(max-width: 768px)').matches;
+        if (isMobile) {
+          requestAnimationFrame(function () { splash.classList.add('splash-p1', 'splash-p2'); });
+          schedule(600, completeSplash);
+          return;
+        }
         requestAnimationFrame(function () { splash.classList.add('splash-p1'); });
         schedule(1200, function () { splash.classList.add('splash-p2'); });
         schedule(2600, function () { splash.classList.add('splash-p3'); });

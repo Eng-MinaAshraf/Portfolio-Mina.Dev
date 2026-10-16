@@ -242,7 +242,8 @@
           entries.forEach(entry => {
             if (entry.isIntersecting && !tourStarted && !tourCompleted) {
               tourStarted = true;
-              if (window.prefersReducedMotion && window.prefersReducedMotion()) {
+              const isMobile = window.matchMedia('(max-width: 768px)').matches;
+              if (isMobile || (window.prefersReducedMotion && window.prefersReducedMotion())) {
                 tourCompleted = true;
                 skillCards.forEach(card => {
                   const percent = card.getAttribute('data-percent');

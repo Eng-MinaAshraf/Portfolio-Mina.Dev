@@ -67,7 +67,8 @@
         }
       }
 
-      const skipScale = window.prefersReducedMotion && window.prefersReducedMotion();
+      const isMobileDevice = window.matchMedia('(max-width: 768px)').matches;
+      const skipScale = isMobileDevice || (window.prefersReducedMotion && window.prefersReducedMotion());
       const sectionsData = skipScale ? [] : sectionsToScale.map(sec => {
         const rect = sec.getBoundingClientRect();
         const height = rect.height || vh;

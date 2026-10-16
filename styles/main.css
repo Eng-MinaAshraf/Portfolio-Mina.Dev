@@ -2377,30 +2377,46 @@ html[lang="ar"] .card-footer {
         --exp-role-size: 16px;
       }
       
-      .exp-head > div {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: var(--space-3) !important;
+      .exp-head > div,
+      .exp-head-row {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        gap: 10px !important;
+        width: 100% !important;
       }
-      html[dir="rtl"] .exp-head > div {
-        align-items: flex-end !important;
+      html[dir="rtl"] .exp-head > div,
+      html[dir="rtl"] .exp-head-row,
+      html[lang="ar"] .exp-head > div,
+      html[lang="ar"] .exp-head-row {
+        flex-direction: row !important;
+        direction: rtl !important;
       }
-      .exp-head > div > div:last-child {
+      .exp-head > div > div:last-child,
+      .exp-head-row > div:last-child {
         display: flex;
         flex-direction: column;
-        width: 100%;
+        flex: 1;
+        min-width: 0;
       }
-      .exp-role {
-        order: -1;
+      html[dir="rtl"] .exp-head > div > div:last-child,
+      html[dir="rtl"] .exp-head-row > div:last-child,
+      html[lang="ar"] .exp-head > div > div:last-child,
+      html[lang="ar"] .exp-head-row > div:last-child {
+        text-align: right;
+        align-items: flex-start;
       }
       .exp-period {
         order: 0;
-        margin-top: var(--space-1);
-        margin-bottom: var(--space-1);
-        width: 100%;
+        margin-top: 0;
+        margin-bottom: 2px;
+      }
+      .exp-role {
+        order: 1;
       }
       .exp-company {
-        order: 1;
+        order: 2;
       }
     }
 
@@ -2538,12 +2554,35 @@ html[lang="ar"] .card-footer {
       opacity: 1;
     }
 
+    /* Shared row layout: logo + text always inline, never wraps */
+    .exp-head-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+      flex-wrap: nowrap;
+    }
+
+    .edu-head-row {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+    }
+
+    .exp-head-row > div:last-child,
+    .edu-head-row > .edu-head-main {
+      flex: 1;
+      min-width: 0;
+    }
+
     .exp-head {
       display: flex;
       align-items: center;
       justify-content: flex-start;
       margin-bottom: var(--space-4);
-      flex-wrap: wrap; /* Fix responsive layout */
     }
 
     .exp-role {
@@ -7637,13 +7676,34 @@ html[lang="ar"] .proj-card .proj-desc {
 
 @media (max-width: 600px) {
   .exp-logo-wrap {
-    width: 64px;
-    height: 64px;
+    width: 48px;
+    height: 48px;
   }
 
   .edu-logo-wrap {
-    width: 76px;
-    height: 76px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .exp-head-row {
+    gap: 10px;
+  }
+
+  .edu-head-row {
+    gap: 12px;
+  }
+
+  .exp-role {
+    font-size: clamp(11px, 3.2vw, 15px);
+    letter-spacing: 0.5px;
+  }
+
+  .exp-company {
+    font-size: clamp(10px, 2.8vw, 13px);
+  }
+
+  .exp-period span {
+    font-size: clamp(9px, 2.5vw, 12px);
   }
 
   .proj-card .proj-desc,

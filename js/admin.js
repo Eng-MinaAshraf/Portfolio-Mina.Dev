@@ -929,7 +929,7 @@ async function renderExtraExperiences() {
       <div class="exp-dot"></div>
       <div class="exp-card">
         <div class="exp-head">
-          <div style="display: flex; gap: 16px; align-items: center; flex: 1; min-width: 0; flex-wrap: wrap;">
+          <div class="exp-head-row">
             <div class="exp-logo-wrap">
               ${p.logo ? `<img src="${esc(p.logo)}" alt="Logo" loading="lazy" width="64" height="64">` : ''}
             </div>

@@ -387,6 +387,7 @@
         return res.json();
       }).then(function (rows) {
         if (!Array.isArray(rows) || !rows.length) return;
+        const isArActive = document.documentElement.lang === 'ar';
         grid.replaceChildren();
         rows.forEach(function (p) {
           const clone = template.content.cloneNode(true);
@@ -396,25 +397,34 @@
           const noimg = clone.querySelector('.proj-noimg-element');
           if (img && p.img && /^https?:\/\//i.test(p.img)) {
             img.src = p.img;
-            img.alt = p.nameEn || 'Project';
+            img.alt = (isArActive ? (p.nameAr || p.nameEn) : p.nameEn) || 'Project';
             img.style.display = 'block';
             if (noimg) noimg.style.display = 'none';
           }
           const badge = clone.querySelector('.badge-text');
           if (badge) badge.textContent = p.badge || '';
           const num = clone.querySelector('.num-text');
-          if (num) num.textContent = (p.num || '') + ' / PROJECT';
+          if (num) {
+            const rawNum = p.num || '';
+            num.textContent = isArActive
+              ? (window.translateNum ? window.translateNum(rawNum, true) : rawNum) + ' / مشروع'
+              : rawNum + ' / PROJECT';
+          }
           const nameText = clone.querySelector('.name-text');
           if (nameText) {
-            nameText.textContent = (p.nameEn || '').toUpperCase();
-            nameText.dataset.en = (p.nameEn || '').toUpperCase();
-            nameText.dataset.ar = (p.nameAr || p.nameEn || '').toUpperCase();
+            const upperEn = (p.nameEn || '').toUpperCase();
+            const upperAr = (p.nameAr || p.nameEn || '').toUpperCase();
+            nameText.dataset.en = upperEn;
+            nameText.dataset.ar = upperAr;
+            nameText.textContent = isArActive ? upperAr : upperEn;
           }
           const descText = clone.querySelector('.desc-text');
           if (descText) {
-            descText.textContent = p.descEn || '';
-            descText.dataset.en = p.descEn || '';
-            descText.dataset.ar = p.descAr || p.descEn || '';
+            const descEn = p.descEn || '';
+            const descAr = p.descAr || p.descEn || '';
+            descText.dataset.en = descEn;
+            descText.dataset.ar = descAr;
+            descText.textContent = isArActive ? descAr : descEn;
           }
           grid.appendChild(clone);
         });

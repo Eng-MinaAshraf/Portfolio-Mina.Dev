@@ -15,8 +15,10 @@
 
     // ══ LANGUAGE TOGGLE ══
     let isAr = false;
-    function toggleLang() {
-      isAr = !isAr;
+
+    // Pure UI update function — applies all text/attribute translations
+    // based on the current isAr state. Does NOT toggle or save to localStorage.
+    function applyLangUI() {
       const html = document.documentElement;
       html.lang = isAr ? 'ar' : 'en';
       html.dir = isAr ? 'rtl' : 'ltr';
@@ -119,7 +121,6 @@
       // Contact form submit button
       const cfBtn = document.getElementById('cf-btn');
       if (cfBtn) cfBtn.textContent = isAr ? 'إرسال الرسالة ←' : 'Send Message →';
-      try { localStorage.setItem('lang', isAr ? 'ar' : 'en'); } catch (error) { }
 
       // Update placeholders
       // Placeholder translations are declared per-field via data-ph-en/data-ph-ar
@@ -155,6 +156,13 @@
       }
     }
 
+    // User-facing toggle: flips isAr, persists to localStorage, then applies UI
+    function toggleLang() {
+      isAr = !isAr;
+      try { localStorage.setItem('lang', isAr ? 'ar' : 'en'); } catch (error) { }
+      applyLangUI();
+    }
+
     // ══ LUCIDE ICONS ══
     if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
 
@@ -187,8 +195,16 @@
       requestAnimationFrame(function () { html.classList.remove('theme-preload'); });
     })();
 
+    // ── Initial language application ──
+    // The early inline script in <head> already set html.lang and html.dir
+    // from localStorage, so we just need to sync the JS state and update UI text.
     try {
-      if (localStorage.getItem('lang') === 'ar') toggleLang();
+      var earlyLang = document.documentElement.lang;
+      if (earlyLang === 'ar') {
+        isAr = true;
+        // Apply all text translations without re-toggling isAr
+        applyLangUI();
+      }
     } catch (error) { }
 
     function toggleTheme() {

@@ -434,14 +434,20 @@ async function renderExtraProjects() {
       clone.querySelector('.wip-badge').style.display = 'inline-flex';
     }
 
-    clone.querySelector('.num-text').textContent = p.num + ' / PROJECT';
+    const isAr = document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl';
+    const numEl = clone.querySelector('.num-text');
+    if (numEl) {
+      numEl.textContent = isAr
+        ? (window.translateNum ? window.translateNum(p.num, true) : p.num) + ' / مشروع'
+        : p.num + ' / PROJECT';
+    }
 
     const nameText = clone.querySelector('.name-text');
     const upperEn = p.nameEn.toUpperCase();
     const upperAr = (p.nameAr || p.nameEn).toUpperCase();
     nameText.dataset.en = upperEn;
     nameText.dataset.ar = upperAr;
-    nameText.textContent = upperEn;
+    nameText.textContent = isAr ? upperAr : upperEn;
 
     const descText = clone.querySelector('.desc-text');
     let descEnSafe = p.descEn || '';

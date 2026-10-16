@@ -60,7 +60,8 @@
       // Update burger button accessible label
       const burgerBtn = document.getElementById('navBurger');
       if (burgerBtn) {
-        const menuOpen = navMobile && navMobile.classList.contains('open');
+        const mobileNavEl = document.getElementById('navMobile');
+        const menuOpen = mobileNavEl && mobileNavEl.classList.contains('open');
         burgerBtn.setAttribute('aria-label', menuOpen
           ? (isAr ? 'إغلاق القائمة' : 'Close menu')
           : (isAr ? 'فتح القائمة' : 'Open menu'));
@@ -69,7 +70,8 @@
       // Update scroll nav button language attributes
       const sttBtn = document.getElementById('scrollToTopBtn');
       if (sttBtn) {
-        if (scrollBtnMode === 'down') {
+        const isDown = (typeof scrollBtnMode !== 'undefined' && scrollBtnMode === 'down') || (window.scrollBtnMode === 'down');
+        if (isDown) {
           sttBtn.setAttribute('aria-label', isAr ? 'النزول للأسفل' : 'Scroll to bottom');
           sttBtn.setAttribute('title', isAr ? 'النزول للأسفل' : 'Go to Bottom');
         } else {
@@ -152,7 +154,7 @@
       // If project modal is active, reload its contents
       const modal = document.getElementById('project-modal');
       if (modal && modal.classList.contains('active') && window.activeProjId) {
-        openProjModal(window.activeProjId);
+        if (typeof openProjModal === 'function') openProjModal(window.activeProjId);
       }
     }
 
@@ -198,14 +200,23 @@
     // ── Initial language application ──
     // The early inline script in <head> already set html.lang and html.dir
     // from localStorage, so we just need to sync the JS state and update UI text.
-    try {
-      var earlyLang = document.documentElement.lang;
-      if (earlyLang === 'ar') {
-        isAr = true;
-        // Apply all text translations without re-toggling isAr
-        applyLangUI();
+    function initLang() {
+      try {
+        var savedLang = null;
+        try { savedLang = localStorage.getItem('lang'); } catch (e) { }
+        var earlyLang = document.documentElement.lang;
+        if (savedLang === 'ar' || earlyLang === 'ar') {
+          isAr = true;
+          applyLangUI();
+        }
+      } catch (error) {
+        console.error('[theme-lang] Init error:', error);
       }
-    } catch (error) { }
+    }
+    initLang();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initLang);
+    }
 
     function toggleTheme() {
       var html = document.documentElement;

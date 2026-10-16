@@ -97,6 +97,7 @@
     const footerEl = document.querySelector('footer');
     const ctaSection = document.getElementById('cta');
     let scrollBtnMode = 'up'; // 'up' or 'down'
+    window.scrollBtnMode = scrollBtnMode;
 
     function updateScrollBtnState() {
       const scrollY = window.scrollY;

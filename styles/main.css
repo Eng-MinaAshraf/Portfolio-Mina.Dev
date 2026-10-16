@@ -1,4 +1,4 @@
-﻿
+
     
 
     /* ═══ LIGHT MODE ═══ */
@@ -7887,8 +7887,9 @@ html[data-theme="light"] .vapor-cloud {
 }
 
 .portfolio-splash.is-complete {
-  visibility: hidden;
-  opacity: 0;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 html.splash-active .nav-logo .logo-icon {

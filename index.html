@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://www.google-analytics.com https://widget.cloudinary.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://lhzqvrdopycmzlzilfrr.supabase.co https://api.telegram.org https://api.cloudinary.com https://res.cloudinary.com; frame-src https://player.vimeo.com https://www.youtube.com https://www.youtube-nocookie.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://www.google-analytics.com https://widget.cloudinary.com https://upload-widget.cloudinary.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://cdn.jsdelivr.net https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://lhzqvrdopycmzlzilfrr.supabase.co https://api.telegram.org https://api.cloudinary.com https://res.cloudinary.com; frame-src https://player.vimeo.com https://www.youtube.com https://www.youtube-nocookie.com;">
   <style>
     /* Prevent FOUC (Flash of Unstyled Content) before main.css loads */
     html.splash-pending {
@@ -2917,9 +2917,9 @@
         adminLoaded = true;
         const scripts = [
           { src: "https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js", integrity: "sha384-BSxuMLxX+FCbTdYec3TbXlnMGEEM2QXTFdtDaveen71o+jswm2J36+xFqp8k4VHM" },
-          { src: "https://cdn.jsdelivr.net/npm/marked/marked.min.js", integrity: "sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+" },
-          { src: "https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js", integrity: "sha384-a7SzOxErzJ3ZpQz0zJ32d67dSitNzPcbfybc/ykU9KJhMgZkwqfSxlhhdJRS+XGL" },
-          { src: "https://widget.cloudinary.com/v2.0/global/all.js", integrity: "sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb" },
+          { src: "https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js", integrity: "sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+" },
+          { src: "https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js", integrity: "sha384-P0JNneQf81HOl9VwNXK76cQ9VMD6Nfsnepxb0cCOg8+UzEdzgPHAPV4wVQrvYQSx" },
+          { src: "https://widget.cloudinary.com/v2.0/global/all.js" },
           { src: "js/admin.js" }
         ];
         let loaded = 0;
@@ -2930,11 +2930,16 @@
             s.integrity = scriptObj.integrity;
             s.crossOrigin = "anonymous";
           }
-          s.onload = () => {
+          const onDone = () => {
             loaded++;
             if (loaded === scripts.length && window.openAdmin) {
               window.openAdmin();
             }
+          };
+          s.onload = onDone;
+          s.onerror = (err) => {
+            console.warn('[Admin Loader] Failed to load script:', scriptObj.src, err);
+            onDone();
           };
           document.body.appendChild(s);
         });

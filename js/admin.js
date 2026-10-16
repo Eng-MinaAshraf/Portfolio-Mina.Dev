@@ -940,7 +940,7 @@ async function renderExtraExperiences() {
         ${desc ? `<p class="exp-desc"><span>${desc}</span></p>` : ''}
         ${bulletsHtml}
       </div>
-    `;
+    `);
     tl.appendChild(item);
   });
   if (window.lucide) lucide.createIcons();
@@ -1025,7 +1025,7 @@ async function renderExtraCertificates() {
           ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener" class="cert-link">Credential <i data-lucide="external-link"></i></a>` : ''}
         </div>
       </div>
-    `;
+    `);
     track.appendChild(card);
 
     // 2. Create Dot

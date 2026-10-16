@@ -2418,6 +2418,36 @@ html[lang="ar"] .card-footer {
       .exp-company {
         order: 2;
       }
+      .edu-head-row {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        flex-wrap: nowrap !important;
+        gap: 10px !important;
+        width: 100% !important;
+      }
+      html[dir="rtl"] .edu-head-row,
+      html[lang="ar"] .edu-head-row {
+        flex-direction: row !important;
+        direction: rtl !important;
+      }
+      .edu-head-row > .edu-head-main {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+      }
+      html[dir="rtl"] .edu-head-row > .edu-head-main,
+      html[lang="ar"] .edu-head-row > .edu-head-main {
+        text-align: right;
+        align-items: flex-start;
+      }
+      .edu-logo-wrap {
+        width: 48px !important;
+        height: 48px !important;
+        flex-shrink: 0 !important;
+        margin-top: 2px !important;
+      }
     }
 
     /* ═══ APPLY TOKENS ═══ */
@@ -2567,7 +2597,7 @@ html[lang="ar"] .card-footer {
     .edu-head-row {
       display: flex;
       gap: 20px;
-      align-items: center;
+      align-items: flex-start;
       justify-content: flex-start;
       flex-wrap: nowrap;
     }
@@ -7675,22 +7705,78 @@ html[lang="ar"] .proj-card .proj-desc {
 }
 
 @media (max-width: 600px) {
-  .exp-logo-wrap {
-    width: 48px;
-    height: 48px;
+  .edu-card {
+    padding: var(--space-4) !important;
+  }
+
+  .exp-logo-wrap,
+  .edu-logo-wrap {
+    width: 48px !important;
+    height: 48px !important;
+    flex-shrink: 0 !important;
   }
 
   .edu-logo-wrap {
-    width: 56px;
-    height: 56px;
+    margin-top: 2px !important;
   }
 
-  .exp-head-row {
-    gap: 10px;
+  .exp-head-row,
+  .edu-head-row {
+    gap: 10px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
   }
 
   .edu-head-row {
-    gap: 12px;
+    align-items: flex-start !important;
+  }
+
+  html[dir="rtl"] .edu-head-row,
+  html[lang="ar"] .edu-head-row {
+    direction: rtl !important;
+    flex-direction: row !important;
+  }
+
+  .edu-head-row > .edu-head-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  html[dir="rtl"] .edu-head-row > .edu-head-main,
+  html[lang="ar"] .edu-head-row > .edu-head-main {
+    text-align: right;
+  }
+
+  .edu-degree,
+  html[lang="ar"] .edu-degree {
+    font-size: clamp(13px, 3.8vw, 17px) !important;
+    line-height: 1.3 !important;
+    margin-bottom: 4px !important;
+    letter-spacing: 0.3px;
+  }
+
+  .edu-school {
+    font-size: clamp(11px, 3vw, 13.5px) !important;
+    line-height: 1.35 !important;
+    margin-bottom: 6px !important;
+    margin-top: 0 !important;
+  }
+
+  .edu-meta {
+    margin-top: 4px !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+  }
+
+  .edu-date {
+    font-size: clamp(10px, 2.6vw, 12px) !important;
+    line-height: 1.3 !important;
+  }
+
+  .edu-track-badge {
+    font-size: clamp(9px, 2.4vw, 11px) !important;
+    padding: 2px 8px !important;
   }
 
   .exp-role {

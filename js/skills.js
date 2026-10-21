@@ -242,7 +242,10 @@
           entries.forEach(entry => {
             if (entry.isIntersecting && !tourStarted && !tourCompleted) {
               tourStarted = true;
-              if (window.prefersReducedMotion && window.prefersReducedMotion()) {
+              // On phones the tour expands/collapses cards one by one, changing the page height
+              // for ~35s while the user scrolls (content jumps when the last card closes).
+              // Show the final values directly there; cards can still be tapped to expand.
+              if ((window.prefersReducedMotion && window.prefersReducedMotion()) || window.matchMedia('(max-width: 768px)').matches) {
                 tourCompleted = true;
                 skillCards.forEach(card => {
                   const percent = card.getAttribute('data-percent');

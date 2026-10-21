@@ -63,14 +63,12 @@
 
     // 2. Canvas Particles Background (deferred until the browser is idle)
     function initParticles() {
-      const isMobile = window.matchMedia('(max-width: 768px)').matches;
-      if (isMobile) return;
       const canvas = document.getElementById('hero-particles');
       if (!canvas) return;
       canvas.setAttribute('aria-hidden', 'true');
       const ctx = canvas.getContext('2d');
       let particles = [];
-      const particleCount = 32;
+      const particleCount = window.matchMedia('(max-width: 768px)').matches ? 18 : 32;
       let cssW = 1;
       let cssH = 1;
 
@@ -194,12 +192,11 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-      if (window.matchMedia('(max-width: 768px)').matches) return;
       if (window.prefersReducedMotion && window.prefersReducedMotion()) return;
       const starSVG = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>';
-      const isNarrow = false;
-      const dotCount = 22;
-      const starCount = 14;
+      const isNarrow = window.matchMedia('(max-width: 768px)').matches;
+      const dotCount = isNarrow ? 12 : 22;
+      const starCount = isNarrow ? 8 : 14;
 
       for (let i = 0; i < dotCount; i++) {
         const dot = document.createElement('div');

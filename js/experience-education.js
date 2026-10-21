@@ -8,7 +8,6 @@
       window.ScrollWrites = window.ScrollWrites || [];
 
       window.ScrollReads.push(() => {
-        const isMobile = window.matchMedia('(max-width: 768px)').matches;
         const rect = timeline.getBoundingClientRect();
         const windowHeight = window.innerHeight;
         const triggerPoint = windowHeight * 0.7;
@@ -19,21 +18,17 @@
         const isAtBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 60);
         if (isAtBottom) percent = 100;
         
-        const dotTops = isMobile ? [] : Array.from(expItems).map(item => {
+        const dotTops = Array.from(expItems).map(item => {
           const dot = item.querySelector('.exp-dot');
           return dot ? dot.getBoundingClientRect().top : Infinity;
         });
 
-        return { percent, windowHeight, dotTops, isMobile };
+        return { percent, windowHeight, dotTops };
       });
 
       window.ScrollWrites.push((state) => {
         if (!state) return;
         timelineProgress.style.height = state.percent + '%';
-        if (state.isMobile) {
-          expItems.forEach(item => { item.classList.remove('dimmed'); });
-          return;
-        }
         
         let activeIdx = -1;
         expItems.forEach((item, idx) => {

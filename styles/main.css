@@ -6889,26 +6889,6 @@ html[data-theme="light"] .nav-backdrop {
     min-height: 48px;
     padding-inline: var(--space-3);
   }
-
-  /* Mobile Performance Tuning: disable heavy background shimmers & particles */
-  .global-shimmer-dot,
-  .global-shimmer-star,
-  #hero-particles {
-    display: none !important;
-  }
-
-  /* Reduce GPU-costly blur on mobile nav */
-  nav,
-  nav.floating,
-  .nav-mobile {
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-  }
-
-  /* Smooth touch momentum */
-  body {
-    -webkit-overflow-scrolling: touch;
-  }
 }
 
 @media (max-width: 390px) {

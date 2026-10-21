@@ -9,8 +9,19 @@ body {
   font-family: "Sora", sans-serif;
   background: var(--bg);
   color: var(--text);
-  overflow-x: hidden;
   scroll-behavior: smooth
+}
+
+/* Clip horizontal overflow on body only. overflow-x:hidden on both html and body
+   turns each into its own scroll container, which breaks scroll locking on mobile. */
+body {
+  overflow-x: clip
+}
+
+/* Scroll lock for modals / mobile nav (toggled on <html> by modal-a11y.js and nav.js) */
+html.scroll-locked,
+html.scroll-locked body {
+  overflow: hidden
 }
 
 html[lang="ar"],

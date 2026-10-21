@@ -19,14 +19,14 @@
         navBurger.setAttribute('aria-label', isOpen ? (document.documentElement.lang === 'ar' ? 'إغلاق القائمة' : 'Close menu') : (document.documentElement.lang === 'ar' ? 'فتح القائمة' : 'Open menu'));
       }
       if (isOpen) {
-        document.body.style.overflow = 'hidden';
+        document.documentElement.classList.add('scroll-locked');
         window.requestAnimationFrame(function () {
           const firstLink = navMobile.querySelector('a[href]');
           if (firstLink) firstLink.focus();
         });
       } else {
         if (!document.querySelector('.modal-overlay.active') && !(document.getElementById('adm-ov') && document.getElementById('adm-ov').style.visibility === 'visible')) {
-          document.body.style.overflow = '';
+          document.documentElement.classList.remove('scroll-locked');
         }
         if (shouldRestoreFocus && navBurger) {
           navBurger.focus();

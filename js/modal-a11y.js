@@ -5,12 +5,12 @@
 
       function lockBody() {
         bodyLockCount += 1;
-        document.body.style.overflow = 'hidden';
+        document.documentElement.classList.add('scroll-locked');
       }
 
       function unlockBody() {
         bodyLockCount = Math.max(0, bodyLockCount - 1);
-        if (bodyLockCount === 0) document.body.style.overflow = '';
+        if (bodyLockCount === 0) document.documentElement.classList.remove('scroll-locked');
       }
 
       function getFocusable(container) {

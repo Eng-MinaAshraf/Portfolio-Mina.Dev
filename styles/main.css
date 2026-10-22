@@ -8390,3 +8390,108 @@ html[data-theme="dark"] .exp-item.active .exp-dot {
   .show-mobile { display: inline; }
   .hide-mobile { display: none; }
 }
+
+
+/* ════════════════ TYPOGRAPHY SCALE ════════════════
+   One consistent hierarchy for every section (sizes live in tokens.css):
+   Display (hero/CTA) > H2 section title > H3 feature card > H3 card title > lead > body-lg > body.
+   This block comes last on purpose: earlier rules were written per-section and contradicted each other
+   (e.g. a certificate card title was larger than its own section title, Contact/CTA titles were
+   ~40% larger than every other section on phones, project text was 12px while education text was 17px). */
+
+/* H2 — section titles: Contact used to be 48px on phones while all others were 34px */
+#contact .sec-title {
+  font-size: clamp(var(--font-2xl), 4vw, 52px);
+  line-height: 1.1;
+}
+
+html[lang="ar"] #contact .sec-title {
+  font-size: clamp(28px, 3.5vw, 44px);
+  line-height: 1.45;
+}
+
+html[lang="ar"] #certifications .sec-title {
+  font-size: clamp(28px, 3.5vw, 44px);
+}
+
+/* Display — CTA closing statement */
+.cta-title,
+html[lang="ar"] .cta-title {
+  font-size: var(--fs-cta);
+}
+
+/* H3 feature cards (certificates, testimonials) — must stay clearly below the section title */
+.cert-card h3,
+.testimonial-note h3 {
+  font-size: var(--fs-h3-feature);
+  font-weight: 800;
+}
+
+/* H3 card titles — one size and one weight everywhere */
+.card-title,
+.proj-name,
+.serv-name,
+.fl-name,
+.edu-col-title,
+html[lang="ar"] .card-title,
+html[lang="ar"] .proj-name,
+html[lang="ar"] .serv-name,
+html[lang="ar"] .fl-name,
+html[lang="ar"] .edu-col-title {
+  font-size: var(--fs-h3-card);
+  font-weight: 700;
+}
+
+/* Lead paragraphs (under titles) */
+.sec-sub,
+.hero-desc,
+.cta-sub,
+.edu-desc,
+html[lang="ar"] .hero-desc,
+html[lang="ar"] .cta-sub,
+html[lang="ar"] .edu-desc {
+  font-size: var(--fs-lead);
+}
+
+.hero-desc {
+  max-width: 520px;
+}
+
+/* Larger paragraphs inside feature cards and the About text */
+.cert-card p,
+.testimonial-note p,
+.about-text p,
+html[lang="ar"] .about-text p,
+.beyond-item {
+  font-size: var(--fs-body-lg);
+}
+
+html[lang="ar"] .cert-card p,
+html[lang="ar"] .testimonial-note p {
+  font-size: var(--fs-lead);
+}
+
+/* "Beyond code" block: 0.95rem (15.2px) next to 15px paragraphs looked accidental */
+.beyond-text-wrap,
+.beyond-text-desc {
+  font-size: var(--fs-body-lg);
+}
+
+/* Body text inside cards (was 12 / 12.5 / 13 / 13.5 depending on the card) */
+.exp-desc,
+.serv-desc,
+.proj-desc,
+.proj-card .proj-desc,
+html[lang="ar"] .serv-desc,
+html[lang="ar"] .proj-desc,
+html[lang="ar"] .proj-card .proj-desc {
+  font-size: var(--fs-body);
+}
+
+/* Single-line subtitles overflow at tablet widths once the lead size is consistent */
+@media (min-width: 840px) and (max-width: 1099px) {
+  .sec-sub--single-line {
+    white-space: normal;
+    max-width: 40rem;
+  }
+}

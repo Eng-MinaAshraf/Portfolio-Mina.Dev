@@ -49,6 +49,16 @@
   --font-weight-bold: 700;
   --font-weight-black: 800;
 
+  /* ═══ TYPE SCALE (single source of truth; applied in the TYPOGRAPHY SCALE block at the end of main.css) ═══
+     Roles:  Display (hero / CTA)  >  H2 section title  >  H3 feature card  >  H3 card title  >  lead  >  body-lg  >  body
+     Weights: display 900 · H2 800 · feature H3 800 · card H3 700 · body 400 */
+  --fs-lead: clamp(15px, 0.35vw + 13.6px, 16.5px);
+  --fs-body-lg: 15px;
+  --fs-body: 14px;
+  --fs-h3-card: 19px;
+  --fs-h3-feature: clamp(26px, 6.4vw, 36px);
+  --fs-cta: clamp(36px, 5.2vw, 60px);
+
   /* ═══ PHASE 5: SPACING TOKENS ═══ */
   --space-1: 4px;
   --space-2: 8px;
@@ -136,4 +146,15 @@ html[data-theme="light"] {
   --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.18);
   --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.22);
   --shadow-glow: 0 6px 24px rgba(5, 150, 105, 0.15);
+}
+
+/* Arabic (Cairo / Alexandria) glyphs sit smaller in the em-box than Latin ones, and the Arabic
+   headings are not condensed, so the scale is tuned separately instead of sharing Latin values. */
+html[lang="ar"] {
+  --fs-lead: clamp(15px, 1.25vw + 0.7rem, 17px);
+  --fs-body-lg: 15.5px;
+  --fs-body: 14.5px;
+  --fs-h3-card: 18px;
+  --fs-h3-feature: clamp(24px, 5.6vw, 32px);
+  --fs-cta: clamp(30px, 4.2vw, 50px);
 }

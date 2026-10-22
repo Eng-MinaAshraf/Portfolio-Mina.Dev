@@ -1159,7 +1159,7 @@
 
     .hero-star.star-2 {
       top: 60%;
-      right: -var(--space-5);
+      right: calc(-1 * var(--space-5));
       animation-delay: 1s;
       width: 10px;
       height: 10px;
@@ -5922,7 +5922,7 @@ html[lang="ar"] .card-footer {
       }
 
       footer {
-        margin: 0 -var(--space-2) -var(--space-2) -var(--space-2);
+        margin: 0 calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) calc(-1 * var(--space-2));
         border-radius: 0 0 16px 16px;
       }
     }
@@ -5977,7 +5977,7 @@ html[lang="ar"] .card-footer {
       }
 
       footer {
-        margin: 0 -var(--space-1) -var(--space-1) -var(--space-1);
+        margin: 0 calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) calc(-1 * var(--space-1));
         border-radius: 0 0 10px 10px;
         padding: var(--space-4) var(--space-4);
         flex-direction: column;
@@ -7218,6 +7218,40 @@ html[data-theme="light"] .nav-backdrop {
 .cert-dot.is-active {
   width: 26px;
   background: var(--accent);
+}
+
+/* Touch targets: enlarge the tappable area with an invisible pseudo-element so the
+   visual size and layout stay exactly the same (WCAG 2.5.8 / 44px guideline). */
+@media (max-width: 1024px), (pointer: coarse) {
+  .cert-dots {
+    gap: var(--space-3);
+  }
+
+  .cert-dot,
+  .cert-verify,
+  .testimonial-link,
+  .nav-logo {
+    position: relative;
+  }
+
+  .cert-dot::before {
+    content: "";
+    position: absolute;
+    inset: -18px -6px;
+  }
+
+  .cert-verify::after,
+  .testimonial-link::after {
+    content: "";
+    position: absolute;
+    inset: -15px -6px;
+  }
+
+  .nav-logo::after {
+    content: "";
+    position: absolute;
+    inset: -11px -4px;
+  }
 }
 
 .cert-nav:focus-visible,

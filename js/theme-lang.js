@@ -19,7 +19,6 @@
     // Pure UI update function — applies all text/attribute translations
     // based on the current isAr state. Does NOT toggle or save to localStorage.
     function applyLangUI() {
-      console.log('[APPLY_LANG_UI] called with isAr =', isAr);
       const html = document.documentElement;
       html.lang = isAr ? 'ar' : 'en';
       html.dir = isAr ? 'rtl' : 'ltr';
@@ -162,7 +161,6 @@
     // User-facing toggle: flips isAr, persists to localStorage and cookie, then applies UI
     function toggleLang() {
       isAr = !isAr;
-      console.log('[TOGGLE_LANG] called! New isAr =', isAr);
       try { localStorage.setItem('lang', isAr ? 'ar' : 'en'); } catch (error) { }
       try { document.cookie = "portfolio_lang=" + (isAr ? "ar" : "en") + ";path=/;max-age=31536000;SameSite=Lax"; } catch (error) { }
       applyLangUI();
@@ -213,7 +211,6 @@
           if (match) savedLang = match[1];
         }
         var earlyLang = document.documentElement.lang;
-        console.log('[INIT_LANG] savedLang =', savedLang, 'earlyLang =', earlyLang, 'document.readyState =', document.readyState);
         if (savedLang === 'ar' || earlyLang === 'ar') {
           isAr = true;
           applyLangUI();

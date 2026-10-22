@@ -43,6 +43,7 @@
     ].map(id => document.getElementById(id)).filter(Boolean);
 
     const navEl = document.querySelector('nav');
+    const compactScreenQuery = window.matchMedia('(max-width: 1024px), (pointer: coarse)');
 
 
     /* 
@@ -67,7 +68,9 @@
         }
       }
 
-      const skipScale = window.prefersReducedMotion && window.prefersReducedMotion();
+      // The scale/shadow/border-radius effect repaints large sections on every scroll frame,
+      // which makes scrolling visibly heavy on phones/tablets. Keep it for desktop pointers only.
+      const skipScale = (window.prefersReducedMotion && window.prefersReducedMotion()) || compactScreenQuery.matches;
       const sectionsData = skipScale ? [] : sectionsToScale.map(sec => {
         const rect = sec.getBoundingClientRect();
         const height = rect.height || vh;

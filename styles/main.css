@@ -8391,101 +8391,226 @@ html[data-theme="dark"] .exp-item.active .exp-dot {
   .hide-mobile { display: none; }
 }
 
-
 /* ════════════════ TYPOGRAPHY SCALE ════════════════
-   One consistent hierarchy for every section (sizes live in tokens.css):
-   Display (hero/CTA) > H2 section title > H3 feature card > H3 card title > lead > body-lg > body.
-   This block comes last on purpose: earlier rules were written per-section and contradicted each other
-   (e.g. a certificate card title was larger than its own section title, Contact/CTA titles were
-   ~40% larger than every other section on phones, project text was 12px while education text was 17px). */
+   Sizes live in tokens.css. Hierarchy (same in Arabic and English, tuned per script):
+   hero name 900  >  section title 800  >  feature title 800  >  card title 700  >  lead 500  >  body 400  >  labels.
+   Every selector is prefixed with html[lang] so it wins over the older per-section rules
+   (which contradicted each other: card title bigger than its section title, Contact/CTA ~40% larger than the
+   other sections on phones, card text between 12px and 17px, labels down to 8px). */
 
-/* H2 — section titles: Contact used to be 48px on phones while all others were 34px */
-#contact .sec-title {
-  font-size: clamp(var(--font-2xl), 4vw, 52px);
-  line-height: 1.1;
+/* Hero name */
+html[lang] h1.hname {
+  font-size: var(--fs-hero);
+  font-weight: 900;
 }
 
-html[lang="ar"] #contact .sec-title {
-  font-size: clamp(28px, 3.5vw, 44px);
-  line-height: 1.45;
+/* H2 — every section title uses the same size (Contact / Certificates had their own) */
+html[lang] .sec-title,
+html[lang] #contact .sec-title,
+html[lang] #certifications .sec-title {
+  font-size: var(--fs-h2);
+  font-weight: 800;
 }
 
-html[lang="ar"] #certifications .sec-title {
-  font-size: clamp(28px, 3.5vw, 44px);
+html[lang="en"] .sec-title,
+html[lang="en"] #contact .sec-title {
+  line-height: 1.04;
 }
 
-/* Display — CTA closing statement */
-.cta-title,
-html[lang="ar"] .cta-title {
+/* Display — closing call-to-action */
+html[lang] .cta-title {
   font-size: var(--fs-cta);
 }
 
-/* H3 feature cards (certificates, testimonials) — must stay clearly below the section title */
-.cert-card h3,
-.testimonial-note h3 {
+/* H3 feature cards (certificates, testimonials): clearly below the section title */
+html[lang] .cert-card h3,
+html[lang] .testimonial-note h3 {
   font-size: var(--fs-h3-feature);
   font-weight: 800;
 }
 
 /* H3 card titles — one size and one weight everywhere */
-.card-title,
-.proj-name,
-.serv-name,
-.fl-name,
-.edu-col-title,
-html[lang="ar"] .card-title,
-html[lang="ar"] .proj-name,
-html[lang="ar"] .serv-name,
-html[lang="ar"] .fl-name,
-html[lang="ar"] .edu-col-title {
+html[lang] .card-title,
+html[lang] .proj-name,
+html[lang] .serv-name,
+html[lang] .fl-name,
+html[lang] .edu-col-title {
   font-size: var(--fs-h3-card);
   font-weight: 700;
 }
 
-/* Lead paragraphs (under titles) */
-.sec-sub,
-.hero-desc,
-.cta-sub,
-.edu-desc,
-html[lang="ar"] .hero-desc,
-html[lang="ar"] .cta-sub,
-html[lang="ar"] .edu-desc {
+/* Lead paragraphs under titles: slightly larger and medium weight for a confident read */
+html[lang] .sec-sub,
+html[lang] .hero-desc,
+html[lang] .cta-sub,
+html[lang] .edu-desc {
   font-size: var(--fs-lead);
+  font-weight: 500;
 }
 
-.hero-desc {
-  max-width: 520px;
+html[lang] .hero-desc {
+  max-width: 540px;
+}
+
+/* Hero: the role line sat directly on the paragraph (0px gap when it wrapped to two lines) */
+html[lang] .hero-role + .hero-desc {
+  margin-top: var(--space-4);
 }
 
 /* Larger paragraphs inside feature cards and the About text */
-.cert-card p,
-.testimonial-note p,
-.about-text p,
-html[lang="ar"] .about-text p,
-.beyond-item {
-  font-size: var(--fs-body-lg);
-}
-
-html[lang="ar"] .cert-card p,
-html[lang="ar"] .testimonial-note p {
-  font-size: var(--fs-lead);
-}
-
-/* "Beyond code" block: 0.95rem (15.2px) next to 15px paragraphs looked accidental */
-.beyond-text-wrap,
-.beyond-text-desc {
+html[lang] .cert-card p,
+html[lang] .testimonial-note p,
+html[lang] .about-text p,
+html[lang] .beyond-item,
+html[lang] .beyond-text-wrap,
+html[lang] .beyond-text-desc {
   font-size: var(--fs-body-lg);
 }
 
 /* Body text inside cards (was 12 / 12.5 / 13 / 13.5 depending on the card) */
-.exp-desc,
-.serv-desc,
-.proj-desc,
-.proj-card .proj-desc,
-html[lang="ar"] .serv-desc,
-html[lang="ar"] .proj-desc,
-html[lang="ar"] .proj-card .proj-desc {
+html[lang] .exp-desc,
+html[lang] .serv-desc,
+html[lang] .proj-desc,
+html[lang] .proj-card .proj-desc {
   font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+/* Labels, tags and meta text: never below 12px (were 8 – 11.5px, hard to read on phones) */
+html[lang] .cl-label,
+html[lang] .cl-label span,
+html[lang] .proj-badge,
+html[lang] .cert-type,
+html[lang] .proj-num,
+html[lang] .ptag,
+html[lang] .pl span,
+html[lang] .hero-tag span,
+html[lang] .photo-badge-txt span,
+html[lang] .edu-mastery-pill span,
+html[lang] .edu-tag,
+html[lang] .cert-count,
+html[lang] .cert-meta span,
+html[lang] .pf-btn,
+html[lang] .fl-cat span,
+html[lang] .cc-o-code,
+html[lang] .foot-copy span,
+html[lang] .hs-lbl span,
+html[lang] .trait-b span,
+html[lang] .edu-sub-rating,
+html[lang] .edu-school .show-mobile {
+  font-size: var(--fs-label);
+}
+
+html[lang] .cf-label,
+html[lang] .foot-link {
+  font-size: var(--fs-label-lg);
+}
+
+/* These were already >= 12px on desktop (13 / 14 / 16px) and only tiny on phones, so the floor applies on phones only */
+@media (max-width: 768px) {
+  html[lang] .edu-track-badge span,
+  html[lang] .exp-period span,
+  html[lang] .edu-date span,
+  html[lang] .exp-company,
+  html[lang] .exp-company span {
+    font-size: var(--fs-label);
+  }
+}
+
+html[lang="en"] .sec-label span {
+  font-size: var(--fs-label);
+}
+
+/* Card headings that were SMALLER than the paragraph under them (title 12.5px vs text 14.5px on phones) */
+html[lang] .exp-role {
+  font-size: clamp(17px, 4.8vw, 20px);
+}
+
+html[lang="ar"] .exp-role {
+  font-size: clamp(16px, 4.4vw, 18px);
+}
+
+html[lang] .edu-degree {
+  font-size: clamp(19px, 3.2vw, 24px);
+}
+
+html[lang="ar"] .edu-degree {
+  font-size: clamp(18px, 3vw, 22px);
+}
+
+html[lang] .edu-sub-title {
+  font-size: 15px;
+}
+
+/* On phones the education header was forced to 13 - 17px with !important, smaller than the quote under it */
+@media (max-width: 600px) {
+  html[lang] .edu-degree {
+    font-size: clamp(17px, 4.7vw, 19px) !important;
+    line-height: 1.25 !important;
+  }
+
+  html[lang="ar"] .edu-degree {
+    font-size: clamp(16px, 4.3vw, 18px) !important;
+    line-height: 1.5 !important;
+  }
+
+  html[lang] .edu-school {
+    font-size: clamp(12.5px, 3.4vw, 14px) !important;
+  }
+}
+
+html[lang] .exp-bullet,
+html[lang] .exp-bullet span {
+  font-size: calc(var(--fs-body) - 0.5px);
+}
+
+/* Keyword <strong> in the hero paragraph was inline-block: a long phrase could not wrap, which left
+   "Building" alone on the first line with a big hole next to it. */
+html[lang] .hero-desc strong {
+  display: inline;
+}
+
+/* Fake browser address bar on project cards is purely decorative */
+html[lang] .browser-address {
+  font-size: var(--fs-micro);
+}
+
+/* Text blocks that touched their neighbour (2 - 5px between title and caption) */
+html[lang] .proj-num {
+  margin-bottom: 6px;
+}
+
+html[lang] .proj-name {
+  margin-bottom: 9px;
+}
+
+html[lang] .hs-lbl,
+html[lang] .trait-b,
+html[lang] .cl-val {
+  margin-top: 4px;
+}
+
+html[lang] .exp-company {
+  margin-top: 6px;
+}
+
+html[lang] .edu-mastery-pill {
+  margin-top: 8px;
+}
+
+/* Spacing: 96px above AND below every section left ~200px of empty space between sections on phones */
+:root {
+  --section-py: clamp(56px, 9vw, 96px);
+}
+
+html[lang] section:not(#hero):not(#cta) {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+}
+
+html[lang] #cta {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
 }
 
 /* Single-line subtitles overflow at tablet widths once the lead size is consistent */

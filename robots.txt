@@ -4,3 +4,7 @@ Disallow: /api/
 Disallow: /#admin
 
 Sitemap: https://engminaashraf.vercel.app/sitemap.xml
+
+# Content usage preferences (https://contentsignals.org/)
+User-agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=yes

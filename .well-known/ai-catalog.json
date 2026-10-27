@@ -1,0 +1,22 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Mina Ashraf Portfolio",
+    "identifier": "engminaashraf.vercel.app"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:engminaashraf.vercel.app:skill:mina-portfolio",
+      "displayName": "Mina Ashraf portfolio guide",
+      "description": "How to read Mina Ashraf's portfolio, find his projects and contact him.",
+      "type": "text/markdown",
+      "url": "https://engminaashraf.vercel.app/.well-known/agent-skills/mina-portfolio/SKILL.md",
+      "representativeQueries": [
+        "Who is Mina Ashraf?",
+        "Find a .NET and Flutter developer in Egypt",
+        "What projects has Mina Ashraf built?",
+        "How can I contact Mina Ashraf for a job?"
+      ]
+    }
+  ]
+}

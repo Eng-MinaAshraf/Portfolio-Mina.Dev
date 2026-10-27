@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "mina-portfolio",
+      "type": "skill-md",
+      "description": "Learn about Mina Ashraf, browse his projects, and find how to contact him for work.",
+      "url": "/.well-known/agent-skills/mina-portfolio/SKILL.md",
+      "digest": "sha256:d85ef4365caaf5a23111f0b836dfa3a4fde4c350a37fa1d412ceaa5d22985734"
+    }
+  ]
+}

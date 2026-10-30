@@ -8620,3 +8620,7 @@ html[lang] #cta {
     max-width: 40rem;
   }
 }
+
+/* Admin hover states (replace inline onmouseover/onmouseout handlers; inline styles need !important to be overridden) */
+.adm-hover-outline:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+.adm-hover-solid:hover { background: #fff !important; }

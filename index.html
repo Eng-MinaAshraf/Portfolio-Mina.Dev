@@ -31,35 +31,7 @@
       pointer-events: auto;
     }
   </style>
-  <script>
-    (function () {
-      try {
-        var savedTheme = localStorage.getItem('theme');
-        var supportsSystemTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-        var initialTheme = savedTheme || (supportsSystemTheme && supportsSystemTheme.matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', initialTheme);
-        document.documentElement.classList.add('theme-preload');
-        var themeMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeMeta) themeMeta.setAttribute('content', initialTheme === 'light' ? '#ffffff' : '#080c0a');
-      } catch (error) {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
-      // ── Early language restoration (prevents Flash of Wrong Language) ──
-      try {
-        var savedLang = null;
-        try { savedLang = localStorage.getItem('lang'); } catch (e) {}
-        if (!savedLang && document.cookie) {
-          var match = document.cookie.match(/(?:^|;\s*)portfolio_lang=([^;]+)/);
-          if (match) savedLang = match[1];
-        }
-        if (savedLang === 'ar') {
-          document.documentElement.lang = 'ar';
-          document.documentElement.dir = 'rtl';
-        }
-      } catch (e) {}
-      document.documentElement.classList.add('splash-pending');
-    })();
-  </script>
+  <script src="js/head-init.js?v=2.4"></script>
   <title>Mina Ashraf | Full-Stack .NET &amp; Flutter Developer in Egypt</title>
 
   <meta name="description"
@@ -297,7 +269,8 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&amp;family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&amp;family=DM+Mono:wght@400;500&amp;family=Sora:wght@300;400;500;600;700&amp;family=Cairo:wght@400;500;600;700;800;900&amp;display=swap"
-    rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    rel="preload" as="style" data-async-style>
+  <script src="js/font-swap.js?v=2.4"></script>
   <noscript>
     <link
       href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&amp;family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&amp;family=DM+Mono:wght@400;500&amp;family=Sora:wght@300;400;500;600;700&amp;family=Cairo:wght@400;500;600;700;800;900&amp;display=swap"
@@ -306,14 +279,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.447.0/dist/umd/lucide.min.js" integrity="sha384-Dz4ik2rSIBcZNYVxAlmQZ8rWcMR7xvP51Uek2nC8vKu0wOrSn0e085ubLPVjuowq" crossorigin="anonymous" defer></script>
   <link rel="stylesheet" href="styles/tokens.css?v=2.4">
   <link rel="stylesheet" href="styles/base.css?v=2.4">
-  <script>
-    window.addEventListener('error', function(e) {
-      console.error('[Error Boundary] Script Error:', e.message, 'at', e.filename, e.lineno);
-    });
-    window.addEventListener('unhandledrejection', function(e) {
-      console.error('[Error Boundary] Unhandled Promise Rejection:', e.reason);
-    });
-  </script>
+  <script src="js/error-boundary.js?v=2.4"></script>
   <link rel="stylesheet" href="styles/main.css?v=2.4">
 
 
@@ -413,24 +379,24 @@
     <!-- Center: Links in chronological scroll order -->
     <div class="nav-center">
       <a class="nl mono" href="#about" data-section="about" data-en="About" data-ar="عني"
-        onclick="goTo('about'); return false;">About</a>
+        data-action="goTo" data-args='["about"]' data-prevent>About</a>
       <a class="nl mono" href="#skills" data-section="skills" data-en="Skills" data-ar="المهارات"
-        onclick="goTo('skills'); return false;">Skills</a>
+        data-action="goTo" data-args='["skills"]' data-prevent>Skills</a>
       <a class="nl mono" href="#experience" data-section="experience" data-en="Experience" data-ar="الخبرة"
-        onclick="goTo('experience'); return false;">Experience</a>
+        data-action="goTo" data-args='["experience"]' data-prevent>Experience</a>
       <a class="nl mono" href="#projects" data-section="projects" data-en="Projects" data-ar="المشاريع"
-        onclick="goTo('projects'); return false;">Projects</a>
+        data-action="goTo" data-args='["projects"]' data-prevent>Projects</a>
     </div>
 
     <!-- Right: Utility actions -->
     <div class="nav-right">
       <a class="nl nav-cta mono" href="#contact" data-en="Hire Me" data-ar="وظّفني"
-        title="Hire a Full-Stack .NET & Flutter Developer" onclick="goTo('contact'); return false;">Hire Me</a>
-      <button type="button" class="lang-toggle" id="langBtn" onclick="toggleLang()" aria-label="Toggle Language">
+        title="Hire a Full-Stack .NET & Flutter Developer" data-action="goTo" data-args='["contact"]' data-prevent>Hire Me</a>
+      <button type="button" class="lang-toggle" id="langBtn" data-action="toggleLang" aria-label="Toggle Language">
         <i data-lucide="globe" style="width: 14px; height: 14px;"></i>
         <span id="langLabel">عربي</span>
       </button>
-      <button type="button" class="theme-toggle" id="themeBtn" aria-label="Toggle Theme" onclick="toggleTheme()"
+      <button type="button" class="theme-toggle" id="themeBtn" aria-label="Toggle Theme" data-action="toggleTheme"
         title="Toggle Light/Dark">
         <i data-lucide="moon" id="themeIconMoon"></i>
         <i data-lucide="sun" id="themeIconSun" style="display:none"></i>
@@ -453,15 +419,15 @@
     <!-- Mobile dropdown menu (tracks nav position) -->
     <div class="nav-mobile" id="navMobile" aria-label="Mobile navigation" aria-hidden="true">
       <a class="nl mono" href="#about" data-section="about" data-en="About" data-ar="عني"
-        onclick="goTo('about'); return false;">About</a>
+        data-action="goTo" data-args='["about"]' data-prevent>About</a>
       <a class="nl mono" href="#skills" data-section="skills" data-en="Skills" data-ar="المهارات"
-        onclick="goTo('skills'); return false;">Skills</a>
+        data-action="goTo" data-args='["skills"]' data-prevent>Skills</a>
       <a class="nl mono" href="#experience" data-section="experience" data-en="Experience" data-ar="الخبرة"
-        onclick="goTo('experience'); return false;">Experience</a>
+        data-action="goTo" data-args='["experience"]' data-prevent>Experience</a>
       <a class="nl mono" href="#projects" data-section="projects" data-en="Projects" data-ar="المشاريع"
-        onclick="goTo('projects'); return false;">Projects</a>
+        data-action="goTo" data-args='["projects"]' data-prevent>Projects</a>
       <a class="nl mono nav-mobile-cta" href="#contact" data-section="contact" data-en="Hire Me" data-ar="وظّفني"
-        onclick="goTo('contact'); return false;">Hire Me</a>
+        data-action="goTo" data-args='["contact"]' data-prevent>Hire Me</a>
     </div>
   </nav>
 
@@ -497,14 +463,14 @@
               <strong>UI/UX design</strong>.</span>
           </p>
           <div class="hero-btns">
-            <a href="#projects" class="btn-s" onclick="goTo('projects');return false;">
+            <a href="#projects" class="btn-s" data-action="goTo" data-args='["projects"]' data-prevent>
               <svg aria-hidden="true" width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                 <path d="m7 17 10-10M17 7H7M17 7v10" />
               </svg>
               <span data-en="View Projects" data-ar="المشاريع">View Projects</span>
             </a>
             <a href="#contact" class="btn-s" title="Hire a .NET & Flutter Developer"
-              onclick="goTo('contact');return false;">
+              data-action="goTo" data-args='["contact"]' data-prevent>
               <svg aria-hidden="true" width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                 <polyline points="22,6 12,12 2,6" />
@@ -568,7 +534,7 @@
         </div>
       </div>
       <!-- Scroll Mouse Indicator -->
-      <div class="scroll-indicator" onclick="goTo('about')" role="button" tabindex="0"
+      <div class="scroll-indicator" data-action="goTo" data-args='["about"]' role="button" tabindex="0"
         aria-label="Scroll to about section">
         <div class="mouse">
           <div class="wheel"></div>
@@ -597,7 +563,7 @@
                 data-ar="أحرص على كتابة <strong class='keyword-glow bright'>كود نظيف ومبادئ SOLID</strong> وتقديم حلول تمحورت حول المستخدم. كمطور <strong class='keyword-glow bright'>Back-End</strong> في <a href='#experience' onclick='goTo(&quot;experience&quot;); return false;' class='keyword-glow bright' title='View my Backend Developer Experience' style='text-decoration: underline;'>Mega Team</a>، أعمل ضمن فرق متعددة التخصصات. هدفي أن أصبح <strong class='keyword-glow accent'>Technical Lead</strong> وأدمج <strong class='keyword-glow bright'>الذكاء الاصطناعي</strong> مع <strong class='keyword-glow bright'>تطوير الويب</strong>.">I'm
                 dedicated to writing <strong class="keyword-glow bright">Clean/SOLID code</strong> and delivering
                 user-centric solutions. As a <strong class="keyword-glow bright">Backend Developer</strong>
-                at <a href="#experience" onclick="goTo('experience'); return false;" class="keyword-glow bright"
+                at <a href="#experience" data-action="goTo" data-args='["experience"]' data-prevent class="keyword-glow bright"
                   title="View my Backend Developer Experience" style="text-decoration: underline;">Mega Team</a>, I
                 collaborate within cross-functional teams.
                 My
@@ -1679,13 +1645,13 @@
 
         <!-- FILTERS -->
         <div class="proj-filter reveal d2">
-          <button type="button" class="pf-btn act" onclick="filterProj('all',this)" data-en="All" data-ar="الكل">All</button>
-          <button type="button" class="pf-btn" onclick="filterProj('data',this)" data-en="Data Analysis" data-ar="Data Analysis">Data
+          <button type="button" class="pf-btn act" data-action="filterProj" data-args='["all", "$el"]' data-en="All" data-ar="الكل">All</button>
+          <button type="button" class="pf-btn" data-action="filterProj" data-args='["data", "$el"]' data-en="Data Analysis" data-ar="Data Analysis">Data
             Analysis</button>
-          <button type="button" class="pf-btn" onclick="filterProj('mobile',this)" data-en="Mobile" data-ar="Mobile">Mobile</button>
-          <button type="button" class="pf-btn" onclick="filterProj('frontend',this)" data-en="Frontend"
+          <button type="button" class="pf-btn" data-action="filterProj" data-args='["mobile", "$el"]' data-en="Mobile" data-ar="Mobile">Mobile</button>
+          <button type="button" class="pf-btn" data-action="filterProj" data-args='["frontend", "$el"]' data-en="Frontend"
             data-ar="Frontend">Frontend</button>
-          <button type="button" class="pf-btn" onclick="filterProj('fullstack',this)" data-en="Full-Stack"
+          <button type="button" class="pf-btn" data-action="filterProj" data-args='["fullstack", "$el"]' data-en="Full-Stack"
             data-ar="Full-Stack">Full-Stack</button>
         </div>
 
@@ -1730,7 +1696,7 @@
                     </path>
                   </svg> <span>GitHub</span>
                 </a>
-                <button type="button" class="pl pl-view" onclick="openProjModal(1)">
+                <button type="button" class="pl pl-view" data-action="openProjModal" data-args='[1]'>
                   <i data-lucide="eye"></i> <span data-en="View" data-ar="عرض">View</span>
                 </button>
               </div>
@@ -1779,7 +1745,7 @@
                     </path>
                   </svg> <span>GitHub</span>
                 </a>
-                <button type="button" class="pl pl-view" onclick="openProjModal(2)">
+                <button type="button" class="pl pl-view" data-action="openProjModal" data-args='[2]'>
                   <i data-lucide="eye"></i> <span data-en="View" data-ar="عرض">View</span>
                 </button>
               </div>
@@ -1825,7 +1791,7 @@
                     </path>
                   </svg> <span>GitHub</span>
                 </a>
-                <button type="button" class="pl pl-view" onclick="openProjModal(3)">
+                <button type="button" class="pl pl-view" data-action="openProjModal" data-args='[3]'>
                   <i data-lucide="eye"></i> <span data-en="View" data-ar="عرض">View</span>
                 </button>
               </div>
@@ -1872,7 +1838,7 @@
                     </path>
                   </svg> <span>GitHub</span>
                 </a>
-                <button type="button" class="pl pl-view" onclick="openProjModal(4)">
+                <button type="button" class="pl pl-view" data-action="openProjModal" data-args='[4]'>
                   <i data-lucide="eye"></i> <span data-en="View" data-ar="عرض">View</span>
                 </button>
               </div>
@@ -1919,7 +1885,7 @@
                     </path>
                   </svg> <span>GitHub</span>
                 </a>
-                <button type="button" class="pl pl-view" onclick="openProjModal(5)">
+                <button type="button" class="pl pl-view" data-action="openProjModal" data-args='[5]'>
                   <i data-lucide="eye"></i> <span data-en="View" data-ar="عرض">View</span>
                 </button>
               </div>
@@ -1965,7 +1931,7 @@
                     </path>
                   </svg> <span>GitHub</span>
                 </a>
-                <button type="button" class="pl pl-view" onclick="openProjModal(6)">
+                <button type="button" class="pl pl-view" data-action="openProjModal" data-args='[6]'>
                   <i data-lucide="eye"></i> <span data-en="View" data-ar="عرض">View</span>
                 </button>
               </div>
@@ -2011,7 +1977,7 @@
                     </path>
                   </svg> <span>GitHub</span>
                 </a>
-                <button type="button" class="pl pl-view" onclick="openProjModal(7)">
+                <button type="button" class="pl pl-view" data-action="openProjModal" data-args='[7]'>
                   <i data-lucide="eye"></i> <span data-en="View" data-ar="عرض">View</span>
                 </button>
               </div>
@@ -2060,7 +2026,7 @@
                     </path>
                   </svg> <span>GitHub</span>
                 </a>
-                <button type="button" class="pl pl-view" onclick="openProjModal(8)">
+                <button type="button" class="pl pl-view" data-action="openProjModal" data-args='[8]'>
                   <i data-lucide="eye"></i> <span data-en="View" data-ar="عرض">View</span>
                 </button>
               </div>
@@ -2229,7 +2195,7 @@
                 data-ar="لا أنشر تقييمات مختلقة. شاركني أهداف مشروعك وسيسعدني مناقشة أسلوب العمل والخبرة المناسبة لاحتياجك.">I
                 don’t publish invented reviews. Share your project goals and I’ll be glad to discuss the work, process,
                 and relevant experience.</span></p>
-            <a href="#contact" onclick="goToContact(); return false;" class="testimonial-link"><span
+            <a href="#contact" data-action="goToContact" data-prevent class="testimonial-link"><span
                 data-en="Start a conversation" data-ar="ابدأ محادثة">Start a conversation</span><i
                 data-lucide="arrow-up-right" aria-hidden="true"></i></a>
           </div>
@@ -2295,7 +2261,7 @@
             </a>
           </div>
           <div class="reveal d3">
-            <form class="cf" onsubmit="handleForm(event)">
+            <form class="cf" data-submit="handleForm">
               <div><label for="cf-name" class="cf-label" data-en="Your Name" data-ar="اسمك">Your Name</label><input
                   class="cf-input" id="cf-name" type="text" placeholder="Mina Ashraf" data-ph-en="Mina Ashraf"
                   data-ph-ar="مينا أشرف" required minlength="2" maxlength="100"></div>
@@ -2387,7 +2353,7 @@
             full-time roles, internships, and exciting projects. Let's turn ideas into high-impact software.</span>
         </p>
         <div class="cta-btns">
-          <a href="#contact" onclick="goToContact(); return false;" class="btn-s reveal reveal-scale d4">
+          <a href="#contact" data-action="goToContact" data-prevent class="btn-s reveal reveal-scale d4">
             <svg aria-hidden="true" width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
               <polyline points="22,6 12,12 2,6" />
@@ -2407,7 +2373,7 @@
   <!-- ════════════════ FOOTER ════════════════ -->
   <footer style="position:relative">
     <div style="display:flex; align-items:center; gap:12px;">
-      <div class="foot-logo" onclick="handleLogoClick()" style="cursor: default; user-select: none;"><svg
+      <div class="foot-logo" data-action="handleLogoClick" style="cursor: default; user-select: none;"><svg
           class="foot-logo-icon" viewBox="0 0 370 402" aria-hidden="true">
           <defs>
             <linearGradient id="footgA" gradientUnits="userSpaceOnUse" x1="13" y1="12" x2="200" y2="402">
@@ -2471,10 +2437,8 @@
         <div
           style="font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;color:var(--accent);letter-spacing:2px">
           ADMIN PANEL</div>
-        <button type="button" onclick="closeAdmin()"
-          style="background:none;border:1px solid rgba(255,255,255,.15);color:var(--text2);padding:9px 22px;border-radius:9px;cursor:pointer;font-size:14px;font-family:Cairo,sans-serif;transition:all .18s"
-          onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
-          onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='var(--text2)'">إغلاق ✕</button>
+        <button type="button" data-action="closeAdmin"
+          style="background:none;border:1px solid rgba(255,255,255,.15);color:var(--text2);padding:9px 22px;border-radius:9px;cursor:pointer;font-size:14px;font-family:Cairo,sans-serif;transition:all .18s" class="adm-hover-outline">إغلاق ✕</button>
       </div>
 
       <!-- Analytics Banner -->
@@ -2504,13 +2468,13 @@
 
       <!-- CMS TABS -->
       <div style="display:flex; gap:10px; margin-bottom:20px; overflow-x:auto; padding-bottom:5px;">
-        <button type="button" class="adm-tab-btn active" onclick="switchAdminTab('projects', this)"
+        <button type="button" class="adm-tab-btn active" data-action="switchAdminTab" data-args='["projects", "$el"]'
           style="background:var(--accent); color:var(--bg); border:none; padding:10px 20px; border-radius:8px; font-weight:700; cursor:pointer; font-family:Cairo,sans-serif; flex-shrink:0;">المشاريع</button>
-        <button type="button" class="adm-tab-btn" onclick="switchAdminTab('certs', this)"
+        <button type="button" class="adm-tab-btn" data-action="switchAdminTab" data-args='["certs", "$el"]'
           style="background:var(--card); color:var(--text); border:1px solid var(--brd2); padding:10px 20px; border-radius:8px; font-weight:600; cursor:pointer; font-family:Cairo,sans-serif; flex-shrink:0;">الشهادات</button>
-        <button type="button" class="adm-tab-btn" onclick="switchAdminTab('exp', this)"
+        <button type="button" class="adm-tab-btn" data-action="switchAdminTab" data-args='["exp", "$el"]'
           style="background:var(--card); color:var(--text); border:1px solid var(--brd2); padding:10px 20px; border-radius:8px; font-weight:600; cursor:pointer; font-family:Cairo,sans-serif; flex-shrink:0;">الخبرات</button>
-        <button type="button" class="adm-tab-btn" onclick="switchAdminTab('skills', this)"
+        <button type="button" class="adm-tab-btn" data-action="switchAdminTab" data-args='["skills", "$el"]'
           style="background:var(--card); color:var(--text); border:1px solid var(--brd2); padding:10px 20px; border-radius:8px; font-weight:600; cursor:pointer; font-family:Cairo,sans-serif; flex-shrink:0;">المهارات</button>
       </div>
       <div id="tab-projects" class="adm-tab-content" style="display:block;">
@@ -2588,7 +2552,7 @@
               <div style="display:flex;gap:10px;">
                 <textarea id="a-img" rows="2" placeholder="https://img1.png, https://img2.png"
                   style="flex:1;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none;resize:vertical"></textarea>
-                <button type="button" id="a-upload-btn" onclick="openCloudinaryWidget()"
+                <button type="button" id="a-upload-btn" data-action="openCloudinaryWidget"
                   style="background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:0 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:13px;transition:opacity 0.2s">رفع
                   صور ☁</button>
               </div>
@@ -2626,11 +2590,10 @@
             </label>
 
             <div style="display:flex;gap:10px">
-              <button type="button" id="a-submit-btn" onclick="adminSubmit()"
-                style="flex:1;background:var(--accent);color:#000;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;font-family:Cairo,sans-serif;cursor:pointer;transition:background .18s"
-                onmouseover="this.style.background='#fff'" onmouseout="this.style.background='var(--accent)'">إضافة
+              <button type="button" id="a-submit-btn" data-action="adminSubmit"
+                style="flex:1;background:var(--accent);color:#000;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;font-family:Cairo,sans-serif;cursor:pointer;transition:background .18s" class="adm-hover-solid">إضافة
                 البروجكت ✓</button>
-              <button type="button" id="a-cancel-btn" onclick="resetAdminForm()"
+              <button type="button" id="a-cancel-btn" data-action="resetAdminForm"
                 style="display:none;background:none;border:1px solid var(--brd);color:var(--text2);border-radius:10px;padding:14px 22px;font-size:14px;font-family:Cairo,sans-serif;cursor:pointer">إلغاء</button>
             </div>
           </div>
@@ -2663,16 +2626,16 @@
             <div style="display:flex;gap:10px">
               <input id="a-cert-img" type="text" placeholder="Image URL (Cloudinary)"
                 style="flex:1;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-              <button type="button" onclick="openCloudinaryWidget('a-cert-img', false)"
+              <button type="button" data-action="openCloudinaryWidget" data-args='["a-cert-img", false]'
                 style="background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:0 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:13px;">رفع
                 ☁️</button>
             </div>
           </div>
           <div style="display:flex;gap:10px;margin-top:22px">
-            <button type="button" id="a-cert-submit-btn" onclick="submitCert()"
+            <button type="button" id="a-cert-submit-btn" data-action="submitCert"
               style="flex:1;background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:12px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px;transition:transform 0.2s">حفظ
               الشهادة 💾</button>
-            <button type="button" id="a-cert-cancel-btn" onclick="resetCertForm()"
+            <button type="button" id="a-cert-cancel-btn" data-action="resetCertForm"
               style="display:none;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:12px 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px">إلغاء</button>
           </div>
         </div>
@@ -2708,16 +2671,16 @@
             <div style="display:flex;gap:10px">
               <input id="a-exp-logo" type="text" placeholder="Company Logo URL"
                 style="flex:1;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-              <button type="button" onclick="openCloudinaryWidget('a-exp-logo', false)"
+              <button type="button" data-action="openCloudinaryWidget" data-args='["a-exp-logo", false]'
                 style="background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:0 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:13px;">رفع
                 ☁️</button>
             </div>
           </div>
           <div style="display:flex;gap:10px;margin-top:22px">
-            <button type="button" id="a-exp-submit-btn" onclick="submitExp()"
+            <button type="button" id="a-exp-submit-btn" data-action="submitExp"
               style="flex:1;background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:12px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px;transition:transform 0.2s">حفظ
               الخبرة 💾</button>
-            <button type="button" id="a-exp-cancel-btn" onclick="resetExpForm()"
+            <button type="button" id="a-exp-cancel-btn" data-action="resetExpForm"
               style="display:none;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:12px 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px">إلغاء</button>
           </div>
         </div>
@@ -2746,16 +2709,16 @@
             <div style="display:flex;gap:10px">
               <input id="a-skill-icon" type="text" placeholder="Icon URL (SVG/PNG/Lucide)"
                 style="flex:1;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:11px 14px;font-size:13px;font-family:Cairo,sans-serif;outline:none">
-              <button type="button" onclick="openCloudinaryWidget('a-skill-icon', false)"
+              <button type="button" data-action="openCloudinaryWidget" data-args='["a-skill-icon", false]'
                 style="background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:0 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:13px;">رفع
                 ☁️</button>
             </div>
           </div>
           <div style="display:flex;gap:10px;margin-top:22px">
-            <button type="button" id="a-skill-submit-btn" onclick="submitSkill()"
+            <button type="button" id="a-skill-submit-btn" data-action="submitSkill"
               style="flex:1;background:var(--accent);border:none;border-radius:9px;color:var(--bg);padding:12px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px;transition:transform 0.2s">حفظ
               المهارة 💾</button>
-            <button type="button" id="a-skill-cancel-btn" onclick="resetSkillForm()"
+            <button type="button" id="a-skill-cancel-btn" data-action="resetSkillForm"
               style="display:none;background:var(--bg2);border:1px solid var(--brd);border-radius:9px;color:var(--text);padding:12px 20px;font-weight:700;cursor:pointer;font-family:Cairo,sans-serif;font-size:14px">إلغاء</button>
           </div>
         </div>
@@ -2784,10 +2747,10 @@
 
   <!-- ════════════════ PROJECT DETAILS MODAL ════════════════ -->
   <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Project Details"
-    onclick="if(event.target === this) closeProjModal()">
+    data-action="closeProjModal" data-self-only>
     <div class="modal-container">
       <!-- Close Button -->
-      <button type="button" class="modal-close-btn" onclick="closeProjModal()" aria-label="Close modal">
+      <button type="button" class="modal-close-btn" data-action="closeProjModal" aria-label="Close modal">
         <i data-lucide="x"></i>
       </button>
 
@@ -2836,10 +2799,10 @@
         </div>
 
         <!-- Controls -->
-        <button type="button" class="modal-arrow prev" onclick="prevModalSlide()" aria-label="Previous slide">
+        <button type="button" class="modal-arrow prev" data-action="prevModalSlide" aria-label="Previous slide">
           <i data-lucide="chevron-left"></i>
         </button>
-        <button type="button" class="modal-arrow next" onclick="nextModalSlide()" aria-label="Next slide">
+        <button type="button" class="modal-arrow next" data-action="nextModalSlide" aria-label="Next slide">
           <i data-lucide="chevron-right"></i>
         </button>
 
@@ -2853,11 +2816,11 @@
 
   <!-- ══════════════ ADMIN LOGIN MODAL ══════════════ -->
   <div id="admin-login-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Admin Login"
-    style="z-index: 10100;" onclick="if(event.target === this) closeAdminLogin()">
+    style="z-index: 10100;" data-action="closeAdminLogin" data-self-only>
     <div class="modal-container"
       style="max-width: 420px; height: auto; max-height: 480px; flex-direction: column; padding: 32px; justify-content: center; align-items: center; text-align: center;">
       <!-- Close Button -->
-      <button type="button" class="modal-close-btn" onclick="closeAdminLogin()" aria-label="Close modal">
+      <button type="button" class="modal-close-btn" data-action="closeAdminLogin" aria-label="Close modal">
         <i data-lucide="x"></i>
       </button>
 
@@ -2874,7 +2837,7 @@
         data-en="Enter the secure credentials to manage projects." data-ar="أدخل كلمة المرور لإدارة المشاريع.">Enter the
         secure credentials to manage projects.</p>
 
-      <form id="admin-login-form" onsubmit="handleAdminLogin(event)"
+      <form id="admin-login-form" data-submit="handleAdminLogin"
         style="width: 100%; display: flex; flex-direction: column; gap: 16px;">
         <div style="position: relative; width: 100%;">
           <input type="password" id="admin-password-input" class="cf-input"
@@ -2893,10 +2856,10 @@
 
   <!-- VIDEO MODAL -->
   <div id="video-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Video"
-    onclick="if(event.target === this) closeVideoModal()" style="z-index: 99999;">
+    data-action="closeVideoModal" data-self-only style="z-index: 99999;">
     <div
       style="position: relative; width: 90%; max-width: 1000px; background: #000; border-radius: 12px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
-      <button type="button" aria-label="Close Video" onclick="closeVideoModal()"
+      <button type="button" aria-label="Close Video" data-action="closeVideoModal"
         style="position: absolute; top: 15px; right: 15px; z-index: 20; background: rgba(255,255,255,0.2); border: none; color: white; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x">
@@ -2919,72 +2882,8 @@
   <script src="js/certificates.js?v=2.4" defer></script>
   <script src="js/freelance.js?v=2.4" defer></script>
   <script src="js/contact-form.js?v=2.4" defer></script>
-  <script>
-    (function initAdminLoader() {
-      let adminLoaded = false;
-      function loadAdminPanel() {
-        if (adminLoaded) {
-          if (window.openAdmin) window.openAdmin();
-          return;
-        }
-        adminLoaded = true;
-        const scripts = [
-          { src: "https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js", integrity: "sha384-BSxuMLxX+FCbTdYec3TbXlnMGEEM2QXTFdtDaveen71o+jswm2J36+xFqp8k4VHM" },
-          { src: "https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js", integrity: "sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+" },
-          { src: "https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js", integrity: "sha384-P0JNneQf81HOl9VwNXK76cQ9VMD6Nfsnepxb0cCOg8+UzEdzgPHAPV4wVQrvYQSx" },
-          { src: "https://widget.cloudinary.com/v2.0/global/all.js" },
-          { src: "js/admin.js?v=2.4" }
-        ];
-        let loaded = 0;
-        scripts.forEach(scriptObj => {
-          const s = document.createElement('script');
-          s.src = scriptObj.src;
-          if (scriptObj.integrity) {
-            s.integrity = scriptObj.integrity;
-            s.crossOrigin = "anonymous";
-          }
-          const onDone = () => {
-            loaded++;
-            if (loaded === scripts.length && window.openAdmin) {
-              window.openAdmin();
-            }
-          };
-          s.onload = onDone;
-          s.onerror = (err) => {
-            console.warn('[Admin Loader] Failed to load script:', scriptObj.src, err);
-            onDone();
-          };
-          document.body.appendChild(s);
-        });
-      }
-
-      function checkHash() {
-        if (location.hash === '#admin') loadAdminPanel();
-      }
-      window.addEventListener('hashchange', checkHash);
-      if (location.hash === '#admin') checkHash();
-
-      document.addEventListener('keydown', e => {
-        if (e.ctrlKey && e.shiftKey && e.key === 'A') {
-          e.preventDefault();
-          loadAdminPanel();
-        }
-      });
-
-      let logoClickCount = 0;
-      let logoClickTimeout;
-      window.handleLogoClick = function () {
-        logoClickCount++;
-        clearTimeout(logoClickTimeout);
-        if (logoClickCount >= 5) {
-          logoClickCount = 0;
-          loadAdminPanel();
-        } else {
-          logoClickTimeout = setTimeout(() => { logoClickCount = 0; }, 1500);
-        }
-      };
-    })();
-  </script>
+  <script src="js/admin-loader.js?v=2.4" defer></script>
+  <script src="js/ui-events.js?v=2.4" defer></script>
   <script src="js/splash.js?v=2.4" defer></script>
   <script src="js/analytics.js?v=2.4" defer></script>
   <script src="js/webmcp.js?v=2.4" defer></script>

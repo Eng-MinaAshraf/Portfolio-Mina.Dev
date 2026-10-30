@@ -2,6 +2,10 @@ const globals = require('globals');
 
 module.exports = [
   {
+    files: ['../api/**/*.js', 'api/**/*.js'],
+    languageOptions: { sourceType: 'commonjs', globals: { ...globals.node } }
+  },
+  {
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'script',
@@ -21,7 +25,18 @@ module.exports = [
         DOMPurify: 'readonly',
         cloudinary: 'readonly',
         gtag: 'readonly',
-        dataLayer: 'readonly'
+        dataLayer: 'readonly',
+        // Defined in other script files loaded on the same page
+        ModalA11y: 'readonly',
+        openAdminLogin: 'readonly',
+        closeAdminLogin: 'readonly',
+        openProjModal: 'readonly',
+        closeProjModal: 'readonly',
+        goToModalSlide: 'readonly',
+        nextModalSlide: 'readonly',
+        animateName: 'readonly',
+        startTyping: 'readonly',
+        animateCounters: 'readonly'
       }
     },
     rules: {

@@ -100,7 +100,7 @@
       try {
         var parsed = new URL(url, window.location.href);
         if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return parsed.href;
-      } catch (error) { }
+      } catch (error) { /* ignore: storage or parsing unavailable */ }
       return '';
     }
 

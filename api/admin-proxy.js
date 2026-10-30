@@ -68,16 +68,31 @@ module.exports = async function handler(req, res) {
 
   // Allowed request, proxy to Supabase
   const SUPABASE_URL = process.env.SUPABASE_URL || 'https://lhzqvrdopycmzlzilfrr.supabase.co';
-  // Use Service Key if available to allow RLS lockdown, otherwise fallback to Anon Key
-  const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxoenF2cmRvcHljbXpsemlsZnJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxODQ3NjAsImV4cCI6MjEwMjc2MDc2MH0.Y3Nqhf9cfzrcH9Oec3BcrHsSOEgIa5VGFPsxK6zHcBg';
-  
-  const targetPath = req.query.path; // e.g. "projects"
-  const targetId = req.query.id; // for DELETE
-  
-  if (!targetPath) return res.status(400).json({ ok: false, error: 'Missing path' });
-  
+  // Fail closed: no key in code. Set SUPABASE_SERVICE_KEY (preferred) or SUPABASE_ANON_KEY in Vercel.
+  const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY;
+  if (!SUPABASE_KEY) {
+    console.error('Missing SUPABASE_SERVICE_KEY / SUPABASE_ANON_KEY environment variable');
+    return res.status(503).json({ ok: false, error: 'Admin is not configured' });
+  }
+
+  // Only these tables can be written; only numeric or UUID ids are accepted.
+  const ALLOWED_TABLES = ['projects', 'certificates', 'experiences', 'skills'];
+  const targetPath = req.query.path;
+  const targetId = req.query.id;
+
+  if (typeof targetPath !== 'string' || !ALLOWED_TABLES.includes(targetPath)) {
+    return res.status(400).json({ ok: false, error: 'Invalid path' });
+  }
+  if (targetId !== undefined &&
+      !(typeof targetId === 'string' && /^(\d{1,18}|[0-9a-fA-F-]{36})$/.test(targetId))) {
+    return res.status(400).json({ ok: false, error: 'Invalid id' });
+  }
+  if (req.method === 'DELETE' && !targetId) {
+    return res.status(400).json({ ok: false, error: 'Missing id' });
+  }
+
   let url = `${SUPABASE_URL}/rest/v1/${targetPath}`;
-  if (targetId) url += `?id=eq.${targetId}`;
+  if (targetId) url += `?id=eq.${encodeURIComponent(targetId)}`;
 
   try {
     const fetchRes = await fetch(url, {
@@ -92,8 +107,9 @@ module.exports = async function handler(req, res) {
     });
 
     if (!fetchRes.ok) {
-      const errorText = await fetchRes.text();
-      return res.status(fetchRes.status).json({ ok: false, error: errorText });
+      console.error('Supabase proxy error', fetchRes.status, await fetchRes.text());
+      return res.status(fetchRes.status === 401 || fetchRes.status === 403 ? fetchRes.status : 502)
+        .json({ ok: false, error: 'Request failed' });
     }
 
     return res.status(200).json({ ok: true });

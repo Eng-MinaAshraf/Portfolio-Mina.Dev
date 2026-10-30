@@ -32,15 +32,11 @@ function rateLimit(ip) {
   return record.count > MAX_REQUESTS_PER_WINDOW;
 }
 
+// Telegram text is sent without parse_mode, so no HTML escaping is needed (it would show as &lt;).
+// Strip control characters and cap the length instead.
 function sanitize(str) {
   if (typeof str !== 'string') return '';
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#x27;')
-    .slice(0, 5000);
+  return str.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').slice(0, 5000);
 }
 
 module.exports = async function handler(req, res) {
@@ -65,6 +61,14 @@ module.exports = async function handler(req, res) {
 
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
+  }
+
+  // Browsers always send Origin on cross-origin POSTs: refuse any that is not ours.
+  if (origin && !allowedOrigins.includes(origin)) {
+    return res.status(403).json({ ok: false, error: 'Forbidden origin' });
+  }
+  if (!String(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) {
+    return res.status(415).json({ ok: false, error: 'Unsupported media type' });
   }
 
   const ip = clientIp(req);

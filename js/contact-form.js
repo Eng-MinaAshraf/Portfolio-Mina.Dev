@@ -388,7 +388,7 @@
           signal: controller ? controller.signal : undefined
         });
         var data = {};
-        try { data = await resp.json(); } catch (parseErr) { }
+        try { data = await resp.json(); } catch (parseErr) { /* ignore: storage or parsing unavailable */ }
         clearTimeout(timeoutId);
 
         if (!resp.ok || !data.ok) {

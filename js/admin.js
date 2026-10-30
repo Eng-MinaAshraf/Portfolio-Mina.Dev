@@ -479,7 +479,7 @@ async function renderExtraProjects() {
           ghLink.rel = 'noopener noreferrer';
           ghLink.style.display = 'inline-flex';
         }
-      } catch (error) { }
+      } catch (error) { /* ignore: storage or parsing unavailable */ }
     }
 
     const viewBtn = clone.querySelector('.view-btn');

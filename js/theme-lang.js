@@ -161,8 +161,8 @@
     // User-facing toggle: flips isAr, persists to localStorage and cookie, then applies UI
     function toggleLang() {
       isAr = !isAr;
-      try { localStorage.setItem('lang', isAr ? 'ar' : 'en'); } catch (error) { }
-      try { document.cookie = "portfolio_lang=" + (isAr ? "ar" : "en") + ";path=/;max-age=31536000;SameSite=Lax"; } catch (error) { }
+      try { localStorage.setItem('lang', isAr ? 'ar' : 'en'); } catch (error) { /* ignore: storage or parsing unavailable */ }
+      try { document.cookie = "portfolio_lang=" + (isAr ? "ar" : "en") + ";path=/;max-age=31536000;SameSite=Lax"; } catch (error) { /* ignore: storage or parsing unavailable */ }
       applyLangUI();
     }
     window.toggleLang = toggleLang;
@@ -174,7 +174,7 @@
     (function initTheme() {
       var html = document.documentElement;
       var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (error) { }
+      try { saved = localStorage.getItem('theme'); } catch (error) { /* ignore: storage or parsing unavailable */ }
       var systemTheme = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
       var theme = saved || (systemTheme && systemTheme.matches ? 'dark' : 'light');
       html.setAttribute('data-theme', theme);
@@ -185,7 +185,7 @@
       if (!saved && systemTheme) {
         var followSystemTheme = function (event) {
           var manualTheme = null;
-          try { manualTheme = localStorage.getItem('theme'); } catch (error) { }
+          try { manualTheme = localStorage.getItem('theme'); } catch (error) { /* ignore: storage or parsing unavailable */ }
           if (manualTheme) return;
           var nextTheme = event.matches ? 'dark' : 'light';
           html.setAttribute('data-theme', nextTheme);
@@ -205,7 +205,7 @@
     function initLang() {
       try {
         var savedLang = null;
-        try { savedLang = localStorage.getItem('lang'); } catch (e) { }
+        try { savedLang = localStorage.getItem('lang'); } catch (e) { /* ignore: storage or parsing unavailable */ }
         if (!savedLang && typeof document !== 'undefined' && document.cookie) {
           var match = document.cookie.match(/(?:^|;\s*)portfolio_lang=([^;]+)/);
           if (match) savedLang = match[1];
@@ -231,7 +231,7 @@
 
       html.classList.add('theme-transition');
       html.setAttribute('data-theme', newTheme);
-      try { localStorage.setItem('theme', newTheme); } catch (error) { }
+      try { localStorage.setItem('theme', newTheme); } catch (error) { /* ignore: storage or parsing unavailable */ }
       var themeColorMeta = document.querySelector('meta[name="theme-color"]');
       if (themeColorMeta) themeColorMeta.setAttribute('content', newTheme === 'light' ? '#ffffff' : '#080c0a');
       updateThemeIcon(newTheme);

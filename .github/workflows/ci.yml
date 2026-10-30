@@ -16,9 +16,7 @@ jobs:
       - name: Install tools
         working-directory: tools
         run: npm ci
-      # Report-only for now: the codebase has existing lint errors to clean up first.
-      - name: ESLint (report only)
-        continue-on-error: true
+      - name: ESLint (errors fail the build)
         run: tools/node_modules/.bin/eslint -c tools/eslint.config.js js/*.js api/*.js
       - name: JS syntax check
         run: for f in api/*.js js/*.js; do node --check "$f"; done

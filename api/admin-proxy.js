@@ -94,6 +94,11 @@ module.exports = async function handler(req, res) {
   let url = `${SUPABASE_URL}/rest/v1/${targetPath}`;
   if (targetId) url += `?id=eq.${encodeURIComponent(targetId)}`;
 
+  // The panel re-posts the whole list, so existing rows must be updated instead of rejected as duplicates.
+  // Only this one client preference is passed through.
+  const upsert = req.method === 'POST' &&
+    /(^|,)\s*resolution=merge-duplicates\s*(,|$)/.test(String(req.headers.prefer || ''));
+
   try {
     const fetchRes = await fetch(url, {
       method: req.method,
@@ -101,7 +106,7 @@ module.exports = async function handler(req, res) {
         'apikey': SUPABASE_KEY,
         'Authorization': `Bearer ${SUPABASE_KEY}`,
         'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
+        'Prefer': upsert ? 'resolution=merge-duplicates,return=minimal' : 'return=minimal'
       },
       body: req.method === 'POST' ? JSON.stringify(req.body) : undefined
     });

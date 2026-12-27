@@ -31,7 +31,7 @@ window.handleLogoClick = function () {
 */
 
 window.openAdmin = function () {
-  if (sessionStorage.getItem('admin_ok')) {
+  if (sessionStorage.getItem('admin_ok') && adminPassMemory) {
     showAdminPanel();
   } else {
     openAdminLogin();
@@ -175,31 +175,64 @@ async function getAP() {
   return JSON.parse(localStorage.getItem(AKEY) || '[]');
 }
 
+/* Columns sent on save. A bulk upsert needs the same keys on every row, and rows read back from the
+   database can carry extra server columns (such as timestamps) that new rows do not have. */
+const ROW_KEYS = {
+  projects: ['id', 'num', 'nameEn', 'nameAr', 'descEn', 'descAr', 'cat', 'badge', 'tags', 'gh', 'demo', 'img', 'imgs', 'featuresEn', 'featuresAr', 'tech', 'wip'],
+  certificates: ['id', 'num', 'title', 'issuer', 'date', 'link', 'img'],
+  experiences: ['id', 'num', 'roleEn', 'roleAr', 'company', 'period', 'descEn', 'descAr', 'bulletsEn', 'bulletsAr', 'logo'],
+  skills: ['id', 'num', 'name', 'cat', 'icon']
+};
+
+/* Every write goes through here. Returns false (and says why) when the server did not accept it. */
+async function adminWrite(query, options) {
+  let status = 0;
+  try {
+    const res = await fetch('/api/admin-proxy?' + query, {
+      ...options,
+      headers: { ...(options.headers || {}), 'x-admin-pass': adminPassMemory }
+    });
+    if (res.ok) return true;
+    status = res.status;
+  } catch (e) {
+    console.error('Admin write failed', e);
+  }
+  if (status === 401) {
+    adminPassMemory = '';
+    sessionStorage.removeItem('admin_ok');
+    aToast('⚠️ لم يتم الحفظ: اقفل اللوحة وسجّل الدخول من جديد');
+  } else {
+    aToast('⚠️ لم يتم الحفظ على السيرفر' + (status ? ' (' + status + ')' : ''));
+  }
+  return false;
+}
+
+function upsertRows(table, items) {
+  const rows = items.map(item => ROW_KEYS[table].reduce((row, key) => {
+    row[key] = item[key] === undefined ? null : item[key];
+    return row;
+  }, {}));
+  return adminWrite('path=' + table, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' },
+    body: JSON.stringify(rows)
+  });
+}
+
+/* Admin projects are numbered after the built-in cards */
+function projectNum(index) {
+  const builtIn = document.querySelectorAll('.proj-grid > .proj-card').length;
+  return String(builtIn + index + 1).padStart(2, '0');
+}
+
 async function saveAP(ps) {
+  let saved = true;
   if (useSupabase && SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
-    try {
-      // Supabase UPSERT (requires matching schema and primary key)
-      const res = await fetch(`/api/admin-proxy?path=projects`, {
-        method: 'POST',
-        headers: {
-          'x-admin-pass': adminPassMemory,
-          'Content-Type': 'application/json',
-          'Prefer': 'resolution=merge-duplicates'
-        },
-        body: JSON.stringify(ps)
-      });
-      if (!res.ok) {
-        console.error('Supabase save failed, status:', res.status);
-        if (res.status === 401) {
-          aToast('⚠️ مفتاح Supabase غير صحيح (401 Unauthorized)');
-        }
-      }
-    } catch (e) {
-      console.error('Supabase save failed', e);
-    }
+    saved = await upsertRows('projects', ps);
   }
   // Always save to localStorage as fallback
   localStorage.setItem(AKEY, JSON.stringify(ps));
+  return saved;
 }
 function badgeLbl(c) { return ({ data: 'Data Analysis', frontend: 'Frontend', web: 'Web App', fullstack: 'Full Stack', mobile: 'Mobile', backend: 'Backend', csharp: 'C# Console', ai: 'AI / ML' })[c] || c; }
 
@@ -285,11 +318,10 @@ async function adminSubmit() {
         wip
       };
     }
-    aToast('تم حفظ التعديلات ✓');
   } else {
     ps.push({
       id: Date.now(),
-      num: String(7 + ps.length).padStart(2, '0'),
+      num: projectNum(ps.length),
       nameEn: en,
       nameAr: ar,
       descEn: den,
@@ -306,9 +338,10 @@ async function adminSubmit() {
       tech,
       wip
     });
-    aToast('تم إضافة البروجكت ✓');
   }
-  await saveAP(ps);
+  const wasEditing = Boolean(editingId);
+  if (!(await saveAP(ps))) return; // keep the form filled so it can be retried
+  aToast(wasEditing ? 'تم حفظ التعديلات ✓' : 'تم إضافة البروجكت ✓');
   await renderAdminList();
   await renderExtraProjects();
   resetAdminForm();
@@ -325,25 +358,16 @@ async function adminDelete(id) {
   if (!confirm('هل أنت متأكد من الحذف؟')) return;
   
   if (useSupabase && SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
-    try {
-      await fetch(`/api/admin-proxy?path=projects&id=${id}`, {
-        method: 'DELETE',
-        headers: {
-          'x-admin-pass': adminPassMemory
-        }
-      });
-    } catch (e) {
-      console.error('Supabase delete failed', e);
-    }
+    if (!(await adminWrite('path=projects&id=' + id, { method: 'DELETE' }))) return;
   }
 
   var ps = (await getAP()).filter(p => String(p.id) !== String(id));
-  ps.forEach((p, i) => p.num = String(7 + i).padStart(2, '0'));
-  await saveAP(ps);
+  ps.forEach((p, i) => p.num = projectNum(i));
+  const renumbered = await saveAP(ps);
   if (editingId === id) resetAdminForm();
   await renderAdminList();
   await renderExtraProjects();
-  aToast('تم المسح');
+  if (renumbered) aToast('تم المسح');
 }
 
 async function renderAdminList() {
@@ -394,7 +418,7 @@ async function renderAdminList() {
         psArr.splice(evt.newIndex, 0, movedItem);
 
         // Recalculate num
-        psArr.forEach((p, i) => p.num = String(7 + i).padStart(2, '0'));
+        psArr.forEach((p, i) => p.num = projectNum(i));
 
         await saveAP(psArr);
         await renderExtraProjects();
@@ -404,115 +428,7 @@ async function renderAdminList() {
 }
 
 async function renderExtraProjects() {
-  var grid = document.getElementById('extra-projects');
-  if (!grid) return;
-  grid.innerHTML = '';
-
-  const template = document.getElementById('extra-project-template');
-  if (!template) return;
-
-  (await getAP()).forEach(p => {
-    const clone = template.content.cloneNode(true);
-    const card = clone.querySelector('.proj-card');
-    card.dataset.cat = p.cat;
-
-    const img = clone.querySelector('.proj-img-element');
-    const noimg = clone.querySelector('.proj-noimg-element');
-    if (p.img && /^https?:\/\//i.test(p.img)) {
-      img.src = p.img;
-      img.alt = p.nameEn;
-      img.style.display = 'block';
-      noimg.style.display = 'none';
-    } else {
-      img.style.display = 'none';
-      noimg.style.display = 'flex';
-      noimg.textContent = p.nameEn;
-    }
-
-    clone.querySelector('.badge-text').textContent = p.badge;
-    if (p.wip) {
-      clone.querySelector('.wip-badge').style.display = 'inline-flex';
-    }
-
-    const isAr = document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl';
-    const numEl = clone.querySelector('.num-text');
-    if (numEl) {
-      numEl.textContent = isAr
-        ? (window.translateNum ? window.translateNum(p.num, true) : p.num) + ' / مشروع'
-        : p.num + ' / PROJECT';
-    }
-
-    const nameText = clone.querySelector('.name-text');
-    const upperEn = p.nameEn.toUpperCase();
-    const upperAr = (p.nameAr || p.nameEn).toUpperCase();
-    nameText.dataset.en = upperEn;
-    nameText.dataset.ar = upperAr;
-    nameText.textContent = isAr ? upperAr : upperEn;
-
-    const descText = clone.querySelector('.desc-text');
-    let descEnSafe = p.descEn || '';
-    let descArSafe = p.descAr || p.descEn || '';
-    if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
-      descEnSafe = DOMPurify.sanitize(marked.parseInline(descEnSafe));
-      descArSafe = DOMPurify.sanitize(marked.parseInline(descArSafe));
-    }
-    descText.dataset.en = descEnSafe;
-    descText.dataset.ar = descArSafe;
-    descText.innerHTML = DOMPurify.sanitize((document.documentElement.dir === 'rtl') ? descArSafe : descEnSafe);
-
-    const tagsContainer = clone.querySelector('.tags-container');
-    (p.tags || []).forEach(t => {
-      if (t.trim()) {
-        const span = document.createElement('span');
-        span.className = 'ptag';
-        span.textContent = t.trim();
-        tagsContainer.appendChild(span);
-      }
-    });
-
-    const ghLink = clone.querySelector('.gh-link');
-    if (p.gh) {
-      try {
-        var ghUrl = new URL(p.gh, window.location.href);
-        if (ghUrl.protocol === 'http:' || ghUrl.protocol === 'https:') {
-          ghLink.href = ghUrl.href;
-          ghLink.rel = 'noopener noreferrer';
-          ghLink.style.display = 'inline-flex';
-        }
-      } catch (error) { /* ignore: storage or parsing unavailable */ }
-    }
-
-    const viewBtn = clone.querySelector('.view-btn');
-    if (viewBtn) {
-      viewBtn.style.display = 'inline-flex';
-      viewBtn.addEventListener('click', () => {
-        if (typeof projectData !== 'undefined') {
-          projectData[p.id] = {
-            cat: { en: p.badge || badgeLbl(p.cat), ar: p.badge || badgeLbl(p.cat) },
-            title: { en: p.nameEn, ar: p.nameAr || p.nameEn },
-            desc: { en: p.descEn, ar: p.descAr || p.descEn },
-            features: {
-              en: (p.featuresEn && p.featuresEn.length) ? p.featuresEn : [p.descEn],
-              ar: (p.featuresAr && p.featuresAr.length) ? p.featuresAr : [p.descAr || p.descEn]
-            },
-            tags: p.tags || [],
-            github: p.gh || '',
-            demo: p.demo || '',
-            imgs: (p.imgs && p.imgs.length) ? p.imgs : (p.img ? [p.img] : [])
-          };
-        }
-        if (typeof openProjModal === 'function') {
-          openProjModal(p.id);
-        }
-      });
-    }
-
-    grid.appendChild(clone);
-  });
-
-  const obs2 = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible') }); }, { threshold: .1 });
-  grid.querySelectorAll('.reveal').forEach(el => obs2.observe(el));
-  if (typeof lucide !== 'undefined') lucide.createIcons();
+  if (window.CMS) window.CMS.render('projects', await getAP());
 }
 
 function aToast(msg) {
@@ -598,37 +514,19 @@ async function getTableData(table, fallbackKey) {
 }
 
 async function saveTableData(table, fallbackKey, items) {
+  let saved = true;
   if (useSupabase && SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
-    try {
-      await fetch(`/api/admin-proxy?path=${table}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Prefer': 'resolution=merge-duplicates',
-          'x-admin-pass': adminPassMemory
-        },
-        body: JSON.stringify(items)
-      });
-    } catch (e) {
-      console.error('Supabase save failed for ' + table, e);
-    }
+    saved = await upsertRows(table, items);
   }
   localStorage.setItem(fallbackKey, JSON.stringify(items));
+  return saved;
 }
 
 async function deleteTableItem(table, id) {
   if (useSupabase && SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
-    try {
-      await fetch(`/api/admin-proxy?path=${table}&id=${id}`, {
-        method: 'DELETE',
-        headers: {
-          'x-admin-pass': adminPassMemory
-        }
-      });
-    } catch (e) {
-      console.error('Supabase delete failed for ' + table, e);
-    }
+    return adminWrite('path=' + table + '&id=' + id, { method: 'DELETE' });
   }
+  return true;
 }
 
 // 3. CERTIFICATES CRUD
@@ -655,7 +553,7 @@ async function submitCert() {
     items.push({ id, num: String(items.length).padStart(2, '0'), title, issuer, date, link, img });
   }
 
-  await saveTableData('certificates', 'C_DATA', items);
+  if (!(await saveTableData('certificates', 'C_DATA', items))) return;
   resetCertForm();
   await renderAdminListGeneric('certs');
   if (typeof renderExtraCertificates === 'function') renderExtraCertificates();
@@ -718,7 +616,7 @@ async function submitExp() {
     items.push({ id, num: String(items.length).padStart(2, '0'), roleEn, roleAr, company, period, descEn, descAr, bulletsEn, bulletsAr, logo });
   }
 
-  await saveTableData('experiences', 'E_DATA', items);
+  if (!(await saveTableData('experiences', 'E_DATA', items))) return;
   resetExpForm();
   await renderAdminListGeneric('exp');
   if (typeof renderExtraExperiences === 'function') renderExtraExperiences();
@@ -776,7 +674,7 @@ async function submitSkill() {
     items.push({ id, num: String(items.length).padStart(2, '0'), name, cat, icon });
   }
 
-  await saveTableData('skills', 'S_DATA', items);
+  if (!(await saveTableData('skills', 'S_DATA', items))) return;
   resetSkillForm();
   await renderAdminListGeneric('skills');
   if (typeof renderExtraSkills === 'function') renderExtraSkills();
@@ -853,10 +751,10 @@ async function renderAdminListGeneric(type) {
     clone.querySelector('.admin-item-edit-btn').addEventListener('click', () => editFn(item.id, items));
     clone.querySelector('.admin-item-del-btn').addEventListener('click', async () => {
       if (!confirm('هل أنت متأكد من الحذف؟')) return;
-      await deleteTableItem(table, item.id);
+      if (!(await deleteTableItem(table, item.id))) return;
       const filtered = items.filter(x => x.id !== item.id);
       filtered.forEach((x, i) => x.num = String(i).padStart(2, '0'));
-      await saveTableData(table, fbKey, filtered);
+      const renumbered = await saveTableData(table, fbKey, filtered);
       
       if ((type === 'certs' && editingCertId === item.id) || 
           (type === 'exp' && editingExpId === item.id) || 
@@ -868,7 +766,7 @@ async function renderAdminListGeneric(type) {
       if (type === 'certs' && typeof renderExtraCertificates === 'function') renderExtraCertificates();
       if (type === 'exp' && typeof renderExtraExperiences === 'function') renderExtraExperiences();
       if (type === 'skills' && typeof renderExtraSkills === 'function') renderExtraSkills();
-      aToast('تم المسح بنجاح!');
+      if (renumbered) aToast('تم المسح بنجاح!');
     });
 
     list.appendChild(clone);
@@ -895,104 +793,13 @@ async function renderAdminListGeneric(type) {
   }
 }
 async function renderExtraExperiences() {
-  const exps = await getTableData('experiences', 'E_DATA');
-  if (!exps || !exps.length) return;
-  const tl = document.querySelector('.exp-timeline');
-  if (!tl) return;
-  
-  // Remove previously added extra nodes to prevent duplicates
-  document.querySelectorAll('.extra-exp-item').forEach(e => e.remove());
-
-  const isAr = document.documentElement.lang === 'ar';
-  const esc = (str) => {
-    if (!str) return '';
-    return String(str).replace(/[&<>'"]/g, t => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'}[t]));
-  };
-  
-  exps.forEach((p, idx) => {
-    const item = document.createElement('div');
-    item.className = 'exp-item extra-exp-item reveal reveal-right active'; // Make them visible initially
-    const role = esc(isAr ? (p.roleAr || p.roleEn) : p.roleEn);
-    const desc = esc(isAr ? (p.descAr || p.descEn) : p.descEn);
-    const bullets = isAr ? (p.bulletsAr && p.bulletsAr.length ? p.bulletsAr : p.bulletsEn) : p.bulletsEn;
-    const comp = esc(p.company);
-    const period = esc(p.period);
-    
-    let bulletsHtml = '';
-    if (bullets && bullets.length) {
-      bulletsHtml = '<div class="exp-bullets">' + bullets.map(b => 
-        '<div class="exp-bullet"><i data-lucide="check" class="exp-bullet-icon"></i><span>' + esc(b) + '</span></div>'
-      ).join('') + '</div>';
-    }
-
-    item.innerHTML = DOMPurify.sanitize(`
-      <div class="exp-dot"></div>
-      <div class="exp-card">
-        <div class="exp-head">
-          <div class="exp-head-row">
-            <div class="exp-logo-wrap">
-              ${p.logo ? `<img src="${esc(p.logo)}" alt="Logo" loading="lazy" width="64" height="64">` : ''}
-            </div>
-            <div style="flex: 1; min-width: 0;">
-              <div class="exp-period">
-                <i data-lucide="calendar" class="exp-period-icon"></i>
-                <span>${period}</span>
-              </div>
-              <div class="exp-role"><span>${role}</span></div>
-              <div class="exp-company">${comp}</div>
-            </div>
-          </div>
-        </div>
-        ${desc ? `<p class="exp-desc"><span>${desc}</span></p>` : ''}
-        ${bulletsHtml}
-      </div>
-    `);
-    tl.appendChild(item);
-  });
-  if (window.lucide) lucide.createIcons();
+  if (window.CMS) window.CMS.render('experiences', await getTableData('experiences', 'E_DATA'));
 }
 
 async function renderExtraSkills() {
-  const skills = await getTableData('skills', 'S_DATA');
-  if (!skills || !skills.length) return;
-  
-  document.querySelectorAll('.extra-skill-item').forEach(e => e.remove());
-
-  const esc = (str) => {
-    if (!str) return '';
-    return String(str).replace(/[&<>'"]/g, t => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'}[t]));
-  };
-
-  skills.forEach(p => {
-    let gridSelector = '';
-    if (p.cat === 'frontend') gridSelector = '#skills .skills-grid .skill-category:nth-child(1) .skill-list';
-    else if (p.cat === 'backend') gridSelector = '#skills .skills-grid .skill-category:nth-child(2) .skill-list';
-    else if (p.cat === 'tools') gridSelector = '#skills .skills-grid .skill-category:nth-child(3) .skill-list';
-    else gridSelector = '#skills .skills-grid .skill-category:nth-child(4) .skill-list';
-
-    const list = document.querySelector(gridSelector);
-    if (!list) return;
-
-    const li = document.createElement('li');
-    li.className = 'extra-skill-item';
-    let iconHtml = '';
-    if (p.icon && (p.icon.startsWith('http') || p.icon.startsWith('data:'))) {
-      iconHtml = `<img src="${esc(p.icon)}" style="width:20px;height:20px;object-fit:contain" />`;
-    } else {
-      iconHtml = `<i data-lucide="${esc(p.icon || 'code')}"></i>`;
-    }
-    
-    li.innerHTML = DOMPurify.sanitize(`<div class="skill-name">${iconHtml}<span>${esc(p.name)}</span></div>`);
-    list.appendChild(li);
-  });
-  if (window.lucide) lucide.createIcons();
+  if (window.CMS) window.CMS.render('skills', await getTableData('skills', 'S_DATA'));
 }
 
-// Ensure these render on page load
-document.addEventListener('DOMContentLoaded', () => {
-  if (typeof renderExtraExperiences === 'function') renderExtraExperiences();
-  if (typeof renderExtraSkills === 'function') renderExtraSkills();
-});
 async function renderExtraCertificates() {
   const certs = await getTableData('certificates', 'C_DATA');
   if (!certs || !certs.length) return;

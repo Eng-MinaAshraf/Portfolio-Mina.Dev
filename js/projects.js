@@ -8,7 +8,7 @@
       btn.setAttribute('aria-pressed', 'true');
       let visibleIdx = 0;
       document.querySelectorAll('.proj-card').forEach(c => {
-        const isMatch = (cat === 'all' || c.dataset.cat === cat);
+        const isMatch = cat === 'all' || (c.dataset.cat || '').split(' ').includes(cat);
         if (!isMatch) {
           c.style.opacity = '0';
           c.style.transform = 'scale(0.85) translateY(15px)';
@@ -110,7 +110,7 @@
         },
         tags: ["Python", "Pandas", "Matplotlib", "Seaborn", "Jupyter"],
         github: "https://github.com/Eng-MinaAshraf/sales-data-analysis",
-        demo: "https://github.com/Eng-MinaAshraf/sales-data-analysis",
+        demo: null,
         imgs: [
           "https://i.ibb.co/d0XbhHjy/Data-Analysis-with-Python.webp",
           "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
@@ -140,7 +140,7 @@
         },
         tags: ["Power BI", "DAX", "Data Modeling", "Excel", "ETL"],
         github: "https://github.com/Eng-MinaAshraf/Superstore-data-analysis",
-        demo: "https://github.com/Eng-MinaAshraf/Superstore-data-analysis",
+        demo: null,
         imgs: [
           "https://i.ibb.co/kgpWT6f2/Data-2.png",
           "https://i.ibb.co/ZpR3K2FZ/Data-2-1.png",
@@ -170,7 +170,7 @@
         },
         tags: ["VBA", "Macros", "Excel", "Automation", "Dashboard"],
         github: "https://github.com/Eng-MinaAshraf/Sales-Performance-Analysis-System",
-        demo: "https://github.com/Eng-MinaAshraf/Sales-Performance-Analysis-System",
+        demo: null,
         imgs: [
           "https://i.ibb.co/DHmB18Cj/Data2.png",
           "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=600&q=80",
@@ -200,7 +200,7 @@
         },
         tags: ["Flutter", "Dart", "UI/UX", "Mobile Dev", "Responsive"],
         github: "https://github.com/Eng-MinaAshraf/Flutter-UI",
-        demo: "https://github.com/Eng-MinaAshraf/Flutter-UI",
+        demo: null,
         imgs: [
           "https://i.ibb.co/rGGtdSBS/Flutter1-1.png",
           "https://i.ibb.co/dwGGygNN/Flutter1-2.png"
@@ -229,7 +229,7 @@
         },
         tags: ["Next.js", "Prisma", "MySQL", "Tailwind CSS", "AI Integration"],
         github: "https://github.com/Eng-MinaAshraf/Dental-ERP.git",
-        demo: "https://github.com/Eng-MinaAshraf/Dental-ERP.git",
+        demo: null,
         imgs: [
           "https://i.ibb.co/XxFMm2ZX/dental_erp_cover.png",
           "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80",
@@ -259,7 +259,7 @@
         },
         tags: ["Flutter", "Dart", "E-commerce", "State Management", "REST API"],
         github: "https://github.com/Eng-MinaAshraf/Flutter-E-commerce-Fashion",
-        demo: "https://github.com/Eng-MinaAshraf/Flutter-E-commerce-Fashion",
+        demo: null,
         imgs: [
           "https://i.ibb.co/XxPv0ZqD/Flutter2.png",
           "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80"
@@ -288,7 +288,7 @@
         },
         tags: ["HTML", "CSS", "JavaScript", "SQL", "Full-Stack"],
         github: "https://github.com/Eng-MinaAshraf/Tabibak",
-        demo: "https://github.com/Eng-MinaAshraf/Tabibak",
+        demo: null,
         imgs: [
           "https://i.ibb.co/sfypL6d/full1.png",
           "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
@@ -368,65 +368,3 @@
     }
     window.openVideoModal = openVideoModal;
     window.closeVideoModal = closeVideoModal;
-
-    (function loadPublicExtraProjects() {
-      const grid = document.getElementById('extra-projects');
-      if (!grid) return;
-      const template = document.getElementById('extra-project-template');
-      if (!template) return;
-      const SUPABASE_URL = 'https://lhzqvrdopycmzlzilfrr.supabase.co';
-      const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxoenF2cmRvcHljbXpsemlsZnJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxODQ3NjAsImV4cCI6MjEwMjc2MDc2MH0.Y3Nqhf9cfzrcH9Oec3BcrHsSOEgIa5VGFPsxK6zHcBg';
-
-      fetch(SUPABASE_URL + '/rest/v1/projects?select=*&order=num.asc', {
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY
-        }
-      }).then(function (res) {
-        if (!res.ok) return [];
-        return res.json();
-      }).then(function (rows) {
-        if (!Array.isArray(rows) || !rows.length) return;
-        const isArActive = document.documentElement.lang === 'ar';
-        grid.replaceChildren();
-        rows.forEach(function (p) {
-          const clone = template.content.cloneNode(true);
-          const card = clone.querySelector('.proj-card');
-          if (card && p.cat) card.dataset.cat = p.cat;
-          const img = clone.querySelector('.proj-img-element');
-          const noimg = clone.querySelector('.proj-noimg-element');
-          if (img && p.img && /^https?:\/\//i.test(p.img)) {
-            img.src = p.img;
-            img.alt = (isArActive ? (p.nameAr || p.nameEn) : p.nameEn) || 'Project';
-            img.style.display = 'block';
-            if (noimg) noimg.style.display = 'none';
-          }
-          const badge = clone.querySelector('.badge-text');
-          if (badge) badge.textContent = p.badge || '';
-          const num = clone.querySelector('.num-text');
-          if (num) {
-            const rawNum = p.num || '';
-            num.textContent = isArActive
-              ? (window.translateNum ? window.translateNum(rawNum, true) : rawNum) + ' / مشروع'
-              : rawNum + ' / PROJECT';
-          }
-          const nameText = clone.querySelector('.name-text');
-          if (nameText) {
-            const upperEn = (p.nameEn || '').toUpperCase();
-            const upperAr = (p.nameAr || p.nameEn || '').toUpperCase();
-            nameText.dataset.en = upperEn;
-            nameText.dataset.ar = upperAr;
-            nameText.textContent = isArActive ? upperAr : upperEn;
-          }
-          const descText = clone.querySelector('.desc-text');
-          if (descText) {
-            const descEn = p.descEn || '';
-            const descAr = p.descAr || p.descEn || '';
-            descText.dataset.en = descEn;
-            descText.dataset.ar = descAr;
-            descText.textContent = isArActive ? descAr : descEn;
-          }
-          grid.appendChild(clone);
-        });
-      }).catch(function (err) { console.warn('[projects] Supabase fetch failed:', err); });
-    })();

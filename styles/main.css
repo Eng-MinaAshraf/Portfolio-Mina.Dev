@@ -3305,6 +3305,11 @@ html[lang="ar"] .card-footer {
       }
     }
 
+    /* Admin-added cards join the same grid as the built-in ones */
+    #extra-projects {
+      display: contents;
+    }
+
     .proj-card {
       background: var(--card);
       border: 1px solid var(--brd2);
@@ -6104,6 +6109,13 @@ html[lang="ar"] .card-footer {
 
       --item-text-color: var(--text-primary);
       --item-text-shadow: 0 0 8px rgba(var(--glow-color), 0.4);
+    }
+
+    /* Cards with admin-added skills need more room than the built-in rows */
+    .skill-cat.has-extra.expanded,
+    .skill-cat.has-extra.active-intro,
+    .skill-cat.has-extra:not(.expanded):not(.active-intro):hover {
+      --sub-max-height: 520px;
     }
 
     html[lang="ar"] .skill-cat.active-intro {

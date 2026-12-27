@@ -43,25 +43,12 @@
       localStorage.setItem('portfolio_visited', 'true');
     }
 
-    const cvButtons = document.querySelectorAll('a[href*=".pdf"], .btn-cv');
-    cvButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        incrementStat('cv_downloads');
-      });
-    });
-
-    const modalDemoBtn = document.getElementById('modal-btn-demo');
-    if (modalDemoBtn) {
-      modalDemoBtn.addEventListener('click', () => {
-        incrementStat('demo_clicks');
-      });
-    }
-
-    const liveLinks = document.querySelectorAll('a[href*="vercel.app"], a[href*="github.com"]');
-    liveLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        incrementStat('demo_clicks');
-      });
+    /* Delegated, so links rendered later (admin-added projects) are counted too */
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest ? e.target.closest('a') : null;
+      if (!link) return;
+      if (link.matches('[data-cv], .btn-cv, a[href*=".pdf"]')) incrementStat('cv_downloads');
+      else if (link.id === 'modal-btn-demo' || link.matches('a[href*="vercel.app"], a[href*="github.com"]')) incrementStat('demo_clicks');
     });
 
     document.querySelectorAll('a[target="_blank"]').forEach(function (a) {

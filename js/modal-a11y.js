@@ -97,6 +97,7 @@
     }
 
     function safeHttpUrl(url) {
+      if (!url) return '';
       try {
         var parsed = new URL(url, window.location.href);
         if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return parsed.href;

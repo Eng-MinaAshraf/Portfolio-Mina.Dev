@@ -266,7 +266,8 @@
 
   function load(table) {
     fetch(SUPABASE_URL + '/rest/v1/' + table + '?select=*&order=num.asc', {
-      headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY }
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY },
+      priority: 'low' /* never compete with the fonts and styles of the first screen */
     })
       .then(function (res) { return res.ok ? res.json() : []; })
       .then(function (rows) {

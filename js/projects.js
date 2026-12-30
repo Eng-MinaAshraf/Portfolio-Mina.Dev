@@ -91,21 +91,21 @@
         cat: { en: "Data Analysis", ar: "تحليل البيانات" },
         title: { en: "Sales Data Analysis", ar: "تحليل بيانات المبيعات" },
         desc: {
-          en: "An end-to-end Python data analysis pipeline focused on sales transaction databases. Processes dirty raw data, runs advanced exploratory data analysis (EDA), aggregates performance indicators, and generates polished reports to identify high-margin regions and seasonal purchasing patterns.",
-          ar: "نظام متكامل لتحليل بيانات المبيعات باستخدام لغة بايثون. يقوم بمعالجة البيانات الخام، وإجراء استكشافات متقدمة للبيانات، وتجميع مؤشرات الأداء، وإنشاء تقارير تفصيلية لتحديد المناطق الجغرافية الأكثر ربحية والأنماط الموسمية للشراء."
+          en: "Python analysis of sales data with Pandas, Matplotlib and Seaborn: data cleaning, exploratory analysis, and finding the top products and customer segments.",
+          ar: "تحليل بيانات مبيعات بلغة Python باستخدام Pandas و Matplotlib و Seaborn: تنظيف البيانات، والتحليل الاستكشافي، وتحديد أفضل المنتجات وشرائح العملاء."
         },
         features: {
           en: [
-            "Data cleaning and missing value handling with Pandas",
-            "Statistical correlation and exploratory analysis",
-            "Visual distribution of product sales using Seaborn",
-            "Automated PDF reporting for business stakeholders"
+            "Data cleaning and missing-value handling with Pandas",
+            "Exploratory data analysis",
+            "Charts with Matplotlib and Seaborn",
+            "Top products and customer segments"
           ],
           ar: [
-            "تنظيف ومعالجة البيانات والقيم المفقودة باستخدام Pandas",
-            "إجراء التحليل الإحصائي وارتباط المتغيرات",
-            "تصور بياني لتوزيع مبيعات المنتجات باستخدام Seaborn",
-            "توليد تقارير تلقائية بصيغة PDF لأصحاب الأعمال"
+            "تنظيف البيانات ومعالجة القيم المفقودة باستخدام Pandas",
+            "تحليل استكشافي للبيانات",
+            "رسوم بيانية بـ Matplotlib و Seaborn",
+            "أفضل المنتجات وشرائح العملاء"
           ]
         },
         tags: ["Python", "Pandas", "Matplotlib", "Seaborn", "Jupyter"],
@@ -121,21 +121,21 @@
         cat: { en: "BI & Analytics", ar: "ذكاء الأعمال والتحليلات" },
         title: { en: "Superstore Dashboard", ar: "لوحة بيانات المتجر" },
         desc: {
-          en: "A professional, interactive Power BI business intelligence dashboard tracking sales, profit margins, and order fulfillment. Implements dynamic cohort filtering, geospatial sales distribution, and customer acquisition metrics utilizing custom DAX formulas.",
-          ar: "لوحة معلومات تفاعلية احترافية بـ Power BI لتتبع المبيعات وهامش الأرباح وتلبية الطلبات. يوفر تصفية ديناميكية للمجموعات، وتوزيع مبيعات جغرافي، ومؤشرات اكتساب العملاء باستخدام معادلات DAX متقدمة."
+          en: "An interactive Power BI report over about 9,800 sales records, in four pages: overview, geography, customer segments and product performance.",
+          ar: "تقرير Power BI تفاعلي على نحو 9,800 سجل مبيعات، في أربع صفحات: نظرة عامة، والمناطق الجغرافية، وشرائح العملاء، وأداء المنتجات."
         },
         features: {
           en: [
-            "Interactive geospatial sales distribution maps",
-            "Dynamic cohort and customer category filtering",
-            "Optimized star-schema relational data model",
-            "Advanced DAX measures for profit margin tracking"
+            "Sales map by US state",
+            "Slicers by date, year and region",
+            "Star-schema data model",
+            "DAX measures, including Pareto share of sales"
           ],
           ar: [
-            "خرائط تفاعلية للتوزيع الجغرافي للمبيعات",
-            "تصفية ديناميكية لمجموعات وفئات العملاء",
-            "نموذج بيانات علائقي محسن (Star-Schema)",
-            "معايير DAX متقدمة لحساب وتتبع هوامش الأرباح"
+            "خريطة للمبيعات حسب الولاية الأمريكية",
+            "فلترة حسب التاريخ والسنة والمنطقة",
+            "نموذج بيانات بتصميم Star Schema",
+            "مقاييس DAX، منها تحليل Pareto للمبيعات"
           ]
         },
         tags: ["Power BI", "DAX", "Data Modeling", "Excel", "ETL"],
@@ -151,21 +151,21 @@
         cat: { en: "Excel Automation", ar: "أتمتة إكسل" },
         title: { en: "Sales Performance System", ar: "نظام أداء المبيعات" },
         desc: {
-          en: "An automated sales tracking and analytics system designed directly inside Microsoft Excel using VBA macros. Automates repetitive data importing tasks, generates clean interactive chart sheets, and compiles representative KPIs to optimize management decision speeds.",
-          ar: "نظام مؤتمت بالكامل لتتبع وتحليل المبيعات مبني داخل Microsoft Excel باستخدام ماكرو VBA. يسهل استيراد البيانات، ويقوم بتوليد مخططات ورسوم بيانية تفاعلية، ويجمع مؤشرات الأداء الرئيسية لتسريع القرارات الإدارية."
+          en: "A sales system built inside Excel with VBA: entry forms for invoices, customers and sales reps, cash and credit sales, collections, returns and discounts, and pivot-table dashboards with slicers.",
+          ar: "نظام مبيعات داخل Excel باستخدام VBA: نماذج إدخال للفواتير والعملاء والمندوبين، وبيع نقدي وآجل، وتحصيل ومرتجعات وخصومات، ولوحات محورية بأدوات تصفية (Slicers)."
         },
         features: {
           en: [
-            "Fully automated data extraction and cleaning via VBA",
-            "Dynamic interactive KPI dashboard tabs",
-            "One-click PDF invoice generation and export",
-            "Optimized Excel speed utilizing custom macros"
+            "Add, edit, search and delete invoices, customers and sales reps",
+            "Cash and credit sales, collections, discounts and returns",
+            "Dashboards by region, sales rep, customer and product",
+            "Invoice printing"
           ],
           ar: [
-            "استخراج وتنظيف تلقائي للبيانات بضغطة زر عبر VBA",
-            "لوحات تفاعلية ديناميكية لمؤشرات الأداء",
-            "توليد وتصدير الفواتير بصيغة PDF بنقرة واحدة",
-            "تحسين سرعة معالجة الملفات الكبيرة بماكرو خاص"
+            "إضافة وتعديل وبحث وحذف للفواتير والعملاء والمندوبين",
+            "بيع نقدي وآجل، وتحصيل وخصومات ومرتجعات",
+            "لوحات حسب المنطقة والمندوب والعميل والمنتج",
+            "طباعة الفواتير"
           ]
         },
         tags: ["VBA", "Macros", "Excel", "Automation", "Dashboard"],
@@ -181,24 +181,24 @@
         cat: { en: "Mobile App Development", ar: "تطوير تطبيقات الهاتف" },
         title: { en: "Flutter UI Templates", ar: "قوالب واجهات فلاتر" },
         desc: {
-          en: "A robust and reusable collection of high-fidelity Flutter mobile UI components and templates. Engineered with responsive widgets, customizable animations, clean theme variables (dark/light), and clean layout structures to bootstrap development speeds.",
-          ar: "مجموعة شاملة وقابلة لإعادة الاستخدام من قوالب وواجهات مستخدم Flutter عالية الدقة. مصممة بـ widgets مرنة، وتأثيرات حركية مخصصة، ومتغيرات ثيمات واضحة (داكن/فاتح)، لرفع سرعة تطوير التطبيقات."
+          en: "Flutter screens based on the open-source Best-Flutter-UI-Templates by Mitesh Chodvadiya (MIT): hotel booking, fitness app, design course and onboarding animation.",
+          ar: "شاشات Flutter مبنية على مشروع Best-Flutter-UI-Templates مفتوح المصدر لـ Mitesh Chodvadiya (رخصة MIT): حجز فنادق، وتطبيق لياقة، ودورات تصميم، وحركة تعريفية."
         },
         features: {
           en: [
-            "Modular, clean and reusable design systems",
-            "Responsive widget layouts for both phone and tablet",
-            "Dynamic theme switching support built-in",
-            "Fluid animations and smooth page transitions"
+            "Hotel booking screens",
+            "Fitness app screens",
+            "Design course screens",
+            "Onboarding animation and custom drawer"
           ],
           ar: [
-            "نظام تصميم مجزأ ونظيف وقابل لإعادة الاستخدام",
-            "واجهات متجاوبة بالكامل للهواتف والأجهزة اللوحية",
-            "دعم مدمج للتبديل الديناميكي بين المظهر الداكن والفاتح",
-            "تأثيرات حركية انسيابية وانتقالات صفحات فائقة النعومة"
+            "شاشات حجز فنادق",
+            "شاشات تطبيق لياقة بدنية",
+            "شاشات دورات تصميم",
+            "حركة تعريفية (Onboarding) وقائمة جانبية مخصصة"
           ]
         },
-        tags: ["Flutter", "Dart", "UI/UX", "Mobile Dev", "Responsive"],
+        tags: ["Flutter", "Dart", "UI/UX", "Mobile Dev"],
         github: "https://github.com/Eng-MinaAshraf/Flutter-UI",
         demo: null,
         imgs: [
@@ -210,21 +210,21 @@
         cat: { en: "Enterprise Systems", ar: "أنظمة المؤسسات" },
         title: { en: "Dental-ERP", ar: "نظام Dental-ERP" },
         desc: {
-          en: "An advanced, web-based Dental Hospital Enterprise Resource Planning (ERP) platform. Designed for appointment scheduling, patient records maintenance, inventory management, billing, and integrated AI tools for smart appointment recommendations.",
-          ar: "منصة ويب متقدمة لإدارة موارد مستشفيات وعيادات الأسنان (ERP). تتيح حجز وجدولة المواعيد، وإدارة السجلات الطبية للمرضى، وتتبع المستلزمات الطبية، والفوترة، مع دمج أدوات ذكاء اصطناعي ذكية للتوصيات."
+          en: "A web ERP for dental clinics built with Next.js, TypeScript, Prisma and MySQL: appointments, patient records and dental charting, inventory, billing, and AI-assisted tools.",
+          ar: "نظام ERP على الويب لعيادات الأسنان مبني بـ Next.js و TypeScript و Prisma و MySQL: المواعيد، وسجلات المرضى ومخططات الأسنان، والمخزون، والفواتير، وأدوات مدعومة بالذكاء الاصطناعي."
         },
         features: {
           en: [
-            "AI-driven appointment availability matching",
-            "Comprehensive patient medical history profiles",
-            "Inventory tracking with real-time low-stock alerts",
-            "Secure billing systems with invoice generation"
+            "Appointment scheduling with AI no-show risk scoring",
+            "Patient records, medical history and dental charting",
+            "Inventory, purchase orders and low-stock alerts",
+            "Invoices, payments and insurance claims"
           ],
           ar: [
-            "تنسيق ذكي للمواعيد المتاحة باستخدام الذكاء الاصطناعي",
-            "سجلات طبية وتاريخ مرضي شامل لكل مريض",
-            "تتبع المستودعات والمستلزمات مع تنبيهات نقص المخزون",
-            "نظام فوترة آمن ومتطور مع إصدار فوري للفواتير"
+            "جدولة المواعيد مع تقدير احتمال الغياب بالذكاء الاصطناعي",
+            "سجلات المرضى والتاريخ المرضي ومخطط الأسنان",
+            "المخزون وأوامر الشراء وتنبيهات النقص",
+            "الفواتير والمدفوعات ومطالبات التأمين"
           ]
         },
         tags: ["Next.js", "Prisma", "MySQL", "Tailwind CSS", "AI Integration"],
@@ -240,24 +240,24 @@
         cat: { en: "Mobile App Development", ar: "تطوير تطبيقات الهاتف" },
         title: { en: "Fashion E-commerce App", ar: "تطبيق متجر أزياء" },
         desc: {
-          en: "A modern, responsive e-commerce mobile application built on Flutter. Implements elegant product listing grids, visual shopping carts, profile management, and smooth payment gateway checkouts optimized for mobile touch inputs.",
-          ar: "تطبيق تجارة إلكترونية عصري ومتجاوب للهواتف مبني بـ Flutter. يوفر قوائم منتجات مميزة، وسلة تسوق ذكية، وإدارة الملف الشخصي، مع تدفق سلس لإتمام عمليات الدفع الإلكتروني."
+          en: "A fashion-store app flow in Flutter: home and category tabs, product details, cart, delivery addresses, checkout and order screens, using sample product data.",
+          ar: "تطبيق متجر أزياء بـ Flutter: الصفحة الرئيسية والأقسام، وتفاصيل المنتج، والسلة، وعناوين التوصيل، وشاشات الدفع والطلبات، ببيانات منتجات تجريبية."
         },
         features: {
           en: [
-            "Sleek visual product search and grid layout",
-            "Stateful dynamic shopping cart and wishlist management",
-            "Secure, responsive user authentication",
-            "Smooth animations on product category switching"
+            "Category browsing, product details and recently viewed items",
+            "Shopping cart limited by the quantity in stock",
+            "Delivery address, checkout and order screens",
+            "State management with Provider"
           ],
           ar: [
-            "عرض وتصفح أنيق للمنتجات مع بحث سريع",
-            "إدارة ديناميكية لسلة المشتريات وقائمة الرغبات",
-            "تسجيل دخول ومصادقة مستخدمين آمنة ومتجاوبة",
-            "حركات انتقالية انسيابية عند التبديل بين فئات الأزياء"
+            "تصفح الأقسام وتفاصيل المنتج والمنتجات التي شوهدت مؤخراً",
+            "سلة مشتريات تراعي الكمية المتاحة بالمخزون",
+            "شاشات العنوان وإتمام الطلب ومتابعة الطلبات",
+            "إدارة الحالة باستخدام Provider"
           ]
         },
-        tags: ["Flutter", "Dart", "E-commerce", "State Management", "REST API"],
+        tags: ["Flutter", "Dart", "E-commerce", "Provider"],
         github: "https://github.com/Eng-MinaAshraf/Flutter-E-commerce-Fashion",
         demo: null,
         imgs: [
@@ -266,27 +266,27 @@
         ]
       },
       7: {
-        cat: { en: "Full-Stack Development", ar: "تطوير الفول ستاك" },
+        cat: { en: "Front-End Development", ar: "تطوير الواجهات الأمامية" },
         title: { en: "Tabibak System", ar: "نظام طبيبك" },
         desc: {
-          en: "A comprehensive medical appointment booking system linking patients with specialized clinics and doctors. Enables medical appointment bookings, physician panel management, custom clinical scheduling, and detailed patient record tracking.",
-          ar: "نظام متكامل لحجز المواعيد الطبية يربط المرضى بالعيادات والأطباء المتخصصين. يتيح جدولة المواعيد، وإدارة جداول عمل الأطباء، وتتبع زيارات المرضى وسجلاتهم الطبية."
+          en: "An Arabic, right-to-left medical booking front end in a single HTML file. Patients search doctors by specialty, book a time slot and track it by booking number, and a dashboard manages appointments and doctors. Data is stored in the browser (localStorage).",
+          ar: "واجهة عربية لحجز المواعيد الطبية في ملف HTML واحد. يبحث المريض عن الأطباء حسب التخصص ويحجز موعداً ويتابعه برقم الحجز، وتدير لوحة التحكم المواعيد والأطباء. تُحفظ البيانات داخل المتصفح (localStorage)."
         },
         features: {
           en: [
-            "Patient registration and dashboard management",
-            "Interactive calendars showing real-time doctor availability",
-            "Secure medical prescription distribution",
-            "Clean, responsive front-end dashboard UI"
+            "Doctor search and filtering by specialty",
+            "Time-slot booking with patient details and payment method",
+            "Booking tracking by number",
+            "Dashboard for appointments and for adding or removing doctors"
           ],
           ar: [
-            "تسجيل حسابات المرضى وإدارة لوحة التحكم الخاصة بهم",
-            "جداول تقويم تفاعلية تعرض المواعيد المتاحة للأطباء لحظياً",
-            "توزيع وإصدار الوصفات الطبية بشكل آمن",
-            "واجهة مستخدم متجاوبة ونظيفة تماماً للوحة التحكم"
+            "البحث عن الأطباء والفلترة حسب التخصص",
+            "حجز موعد ببيانات المريض وطريقة الدفع",
+            "متابعة حالة الحجز برقم الحجز",
+            "لوحة لإدارة المواعيد وإضافة الأطباء وحذفهم"
           ]
         },
-        tags: ["HTML", "CSS", "JavaScript", "SQL", "Full-Stack"],
+        tags: ["HTML", "CSS", "JavaScript", "localStorage"],
         github: "https://github.com/Eng-MinaAshraf/Tabibak",
         demo: null,
         imgs: [
@@ -298,21 +298,21 @@
         cat: { en: "Full-Stack Development", ar: "تطوير الفول ستاك" },
         title: { en: "AqarX — Real Estate", ar: "AqarX — منصة إدارة العقارات" },
         desc: {
-          en: "A full-featured, role-based real estate web platform built with ASP.NET Core MVC. Connecting Owners, Tenants, and Admins in one integrated ecosystem for listing, discovering, booking, and managing properties.",
-          ar: "تطبيق ويب متكامل لإدارة العقارات مبني بـ ASP.NET Core MVC، يربط بين الملاك والمستأجرين والمسؤولين في نظام واحد متكامل لعرض واستكشاف وحجز وإدارة العقارات."
+          en: "A role-based real estate web app built with ASP.NET Core MVC, EF Core and SQL Server. Owners list properties with photos, admins approve them before they are published, and tenants search them or save a search to be notified of new matches.",
+          ar: "تطبيق ويب عقاري بصلاحيات متعددة مبني بـ ASP.NET Core MVC و EF Core و SQL Server. يعرض الملاك عقاراتهم بالصور، ويعتمدها المسؤول قبل النشر، ويبحث المستأجرون فيها أو يحفظون بحثهم ليصلهم تنبيه بالمطابق الجديد."
         },
         features: {
           en: [
-            "Advanced multi-criteria property search and filtering",
-            "Secure owner and agent profile portals",
-            "Interactive property image upload and management",
-            "Highly optimized SQL queries for rapid search times"
+            "ASP.NET Core Identity with Admin, Owner and Tenant roles",
+            "Search by property type, purpose, location and price range",
+            "Admin approval before a listing is published",
+            "Saved-search alerts that notify tenants of new matches"
           ],
           ar: [
-            "بحث وفلترة عقارات متطورة بعدة معايير تصفية",
-            "بوابات حسابات آمنة للملاك والوكلاء العقاريين",
-            "رفع وإدارة صور العقارات بشكل متكامل وتفاعلي",
-            "استعلامات SQL محسنة لضمان استجابة وعرض فوري"
+            "صلاحيات المسؤول والمالك والمستأجر عبر ASP.NET Core Identity",
+            "بحث بنوع العقار والغرض والموقع ونطاق السعر",
+            "اعتماد المسؤول للإعلان قبل نشره",
+            "تنبيهات للبحث المحفوظ تبلّغ المستأجر بالعقارات الجديدة المطابقة"
           ]
         },
         tags: ["ASP.NET Core MVC", "SQL Server", "EF Core", "C#", "Bootstrap"],
@@ -320,10 +320,8 @@
         demo: null,
         video: "https://player.vimeo.com/video/1214271400?badge=0&autopause=0&autoplay=1&muted=1&loop=1",
         imgs: [
-          "https://i.ibb.co/WN0w7RL2/Logo.png",
-          "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=80",
-          "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=600&q=80"
+          "assets/projects/aqarx-landing.webp",
+          "https://i.ibb.co/WN0w7RL2/Logo.png"
         ]
       }
     };

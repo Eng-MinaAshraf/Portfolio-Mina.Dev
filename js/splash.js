@@ -76,10 +76,15 @@
         var targetBounds = navMark.getBoundingClientRect();
         var start = { x: source.left + (source.width / 2), y: source.top + (source.height / 2) };
         var target = { x: targetBounds.left + (targetBounds.width / 2), y: targetBounds.top + (targetBounds.height / 2) };
+        /* the logo sits top-left in English and top-right in Arabic: mirror the whole flight */
+        var side = target.x > window.innerWidth / 2 ? -1 : 1;
+        var edge = Math.max(68, window.innerWidth * 0.09);
         var corner = {
-          x: window.innerWidth - Math.max(68, window.innerWidth * 0.09),
+          x: side === 1 ? window.innerWidth - edge : edge,
           y: window.innerHeight - Math.max(82, window.innerHeight * 0.13)
         };
+        var lift = { x: corner.x - (12 * side), y: corner.y - 210 };
+        var approach = { x: target.x + (160 * side), y: target.y + 36 };
         var originalWidth = source.width;
         var firstDuration = 650;
         var secondDuration = 960;
@@ -110,20 +115,8 @@
             scale = 1 - (0.38 * eased);
           } else {
             var u = clamp((elapsed - firstDuration) / secondDuration, 0, 1);
-            point = cubicPoint(
-              corner,
-              { x: corner.x - 12, y: corner.y - 210 },
-              { x: target.x + 160, y: target.y + 36 },
-              target,
-              u
-            );
-            tangent = cubicTangent(
-              corner,
-              { x: corner.x - 12, y: corner.y - 210 },
-              { x: target.x + 160, y: target.y + 36 },
-              target,
-              u
-            );
+            point = cubicPoint(corner, lift, approach, target, u);
+            tangent = cubicTangent(corner, lift, approach, target, u);
             scale = 0.62 + ((targetBounds.width / originalWidth - 0.62) * u);
           }
 

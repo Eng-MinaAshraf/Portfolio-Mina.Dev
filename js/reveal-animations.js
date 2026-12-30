@@ -224,7 +224,11 @@
         charIndex++;
       }
 
-      roleContainer.innerHTML = currentRole.substring(0, charIndex) + '<span class="typing-cursor">|</span>';
+      const shown = currentRole.substring(0, charIndex);
+      const cursor = '<span class="typing-cursor">|</span>';
+      const latinAt = isArActive ? shown.search(/[A-Za-z.]/) : -1;
+      roleContainer.innerHTML = latinAt < 0 ? shown + cursor
+        : shown.slice(0, latinAt) + '<bdi dir="ltr">' + shown.slice(latinAt) + cursor + '</bdi>';
 
       let typingSpeed = 80;
       if (isDeleting) {
